@@ -1,0 +1,638 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   GOT Atlas — Dark-Theme Design Token System
+   Tailwind CSS v4
+   ========================================================================== */
+
+:root {
+  /* --- Base Dark Surfaces --- */
+  --bg-abyss: #0a0a0f;
+  --bg-base: #111116;
+  --bg-surface: #1a1a22;
+  --bg-elevated: #22222c;
+  --bg-overlay: #2a2a36;
+  --bg-highlight: #333340;
+
+  /* --- Gold / Bronze Metallic (The Astrolabe) --- */
+  --gold-dim: #8B7441;
+  --gold-muted: #A57D02;
+  --gold-primary: #C8A951;
+  --gold-bright: #D5B038;
+  --gold-light: #E8D08C;
+  --gold-glow: #FFD700;
+
+  /* --- Steel / Ice --- */
+  --steel-dark: #3B4252;
+  --steel-mid: #4C566A;
+  --steel-light: #8892A4;
+  --steel-bright: #A1B1C4;
+  --steel-ice: #D8DEE9;
+
+  /* --- Blood / Fire (audit-corrected) --- */
+  --blood-dark: #64000D;
+  --blood-primary: #8B0000;
+  --blood-mid: #B22222;
+  --blood-bright: #E05A4A;
+  --blood-flame: #E54141;
+
+  /* --- Text (audit-corrected) --- */
+  --text-primary: #E8E6E1;
+  --text-secondary: #A8A5A0;
+  --text-tertiary: #8A8784;
+  --text-disabled: #666360;
+  --text-gold: #E8D08C;
+
+  /* --- Accent system (house theming — default: gold) --- */
+  --accent-primary: #C8A951;
+  --accent-bright: #D5B038;
+  --accent-dim: #8B7441;
+  --accent-glow: rgba(200, 169, 81, 0.3);
+
+  /* --- Borders --- */
+  --border-subtle: rgba(200, 169, 81, 0.1);
+  --border-medium: rgba(200, 169, 81, 0.2);
+  --border-strong: rgba(200, 169, 81, 0.4);
+
+  /* --- Typography scale (1.333 perfect fourth) --- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.333rem;
+  --text-xl: 1.777rem;
+  --text-2xl: 2.369rem;
+  --text-3xl: 3.157rem;
+
+  /* --- Spacing scale (4px base) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+
+  /* --- Z-index hierarchy --- */
+  --z-base: 0;
+  --z-overlay: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-dropdown: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+  --z-command-palette: 80;
+}
+
+/* ==========================================================================
+   House Themes
+   ========================================================================== */
+
+[data-house="stark"] {
+  --accent-primary: #81A1C1;
+  --accent-bright: #88C0D0;
+  --accent-dim: #4C566A;
+  --accent-glow: rgba(129, 161, 193, 0.3);
+}
+
+[data-house="targaryen"] {
+  --accent-primary: #E05A4A;
+  --accent-bright: #E54141;
+  --accent-dim: #785353;
+  --accent-glow: rgba(224, 90, 74, 0.3);
+}
+
+[data-house="lannister"] {
+  --accent-primary: #EAB64D;
+  --accent-bright: #F0D878;
+  --accent-dim: #8B6914;
+  --accent-glow: rgba(234, 182, 77, 0.3);
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+html {
+  background-color: var(--bg-abyss);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+/* Gold gradient heading */
+.heading-gold {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 40%, var(--gold-bright) 70%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(26, 26, 34, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+/* Ornate gold divider */
+.divider-ornate {
+  height: 1px;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold-dim) 20%,
+    var(--gold-primary) 50%,
+    var(--gold-dim) 80%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background-color: var(--gold-primary);
+  color: var(--bg-abyss);
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background-color: transparent;
+  color: var(--steel-bright);
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  border: 1px solid var(--steel-mid);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--steel-light);
+  color: var(--steel-ice);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background-color: var(--blood-primary);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-danger:hover {
+  background-color: var(--blood-mid);
+  transform: translateY(-1px);
+}
+
+.btn-danger:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Card
+   ========================================================================== */
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--gold-primary);
+  border-radius: 12px;
+  padding: var(--space-5);
+}
+
+/* ==========================================================================
+   Scrollbar Styling
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) var(--bg-surface);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--gold-dim);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gold-muted);
+}
+
+/* ==========================================================================
+   Selection Styling
+   ========================================================================== */
+
+::selection {
+  background: rgba(200, 169, 81, 0.35);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: rgba(200, 169, 81, 0.35);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Leaflet Dark Theme Overrides
+   ========================================================================== */
+
+.leaflet-container {
+  background-color: var(--bg-abyss);
+  font-family: "Inter", sans-serif;
+}
+
+.leaflet-control-zoom a,
+.leaflet-control-layers {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-medium) !important;
+}
+
+.leaflet-control-zoom a:hover,
+.leaflet-control-layers:hover {
+  background-color: var(--bg-overlay) !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(17, 17, 22, 0.8) !important;
+  color: var(--text-tertiary) !important;
+  font-size: 0.65rem;
+}
+
+.leaflet-control-attribution a {
+  color: var(--gold-dim) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-popup-tip {
+  background-color: var(--bg-elevated);
+}
+
+.leaflet-bar {
+  border: 1px solid var(--border-medium) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.leaflet-bar a {
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+/* Custom place marker — strip Leaflet's default div-icon box */
+.got-place-marker {
+  background: transparent !important;
+  border: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.got-place-marker:hover {
+  transform: translateY(-2px);
+  z-index: 1000 !important;
+}
+
+/* Marker wrapper — holds the SVG icon */
+.got-marker-wrapper {
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+/* Selected marker glow pulse */
+.got-marker-selected .got-marker-wrapper {
+  animation: got-marker-selected-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes got-marker-selected-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255,215,0,0.5)); transform: scale(1); }
+  50%      { filter: drop-shadow(0 0 16px rgba(255,215,0,0.7)); transform: scale(1.08); }
+}
+
+/* Pulsing torchlight glow for major cities */
+.got-marker-pulse .got-marker-wrapper {
+  animation: got-torchlight 3s ease-in-out infinite;
+}
+
+@keyframes got-torchlight {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255,180,60,0.2)); }
+  50%      { filter: drop-shadow(0 0 10px rgba(255,180,60,0.4)); }
+}
+
+/* Marker text label beneath the icon */
+.got-marker-label {
+  white-space: nowrap;
+  color: var(--text-primary);
+  text-shadow:
+    0 0 4px var(--bg-abyss),
+    0 0 8px var(--bg-abyss),
+    0 1px 2px rgba(0,0,0,0.8);
+  pointer-events: none;
+  margin-top: 1px;
+  line-height: 1.2;
+}
+
+/* Battle marker ember glow */
+.got-battle-marker .got-marker-wrapper {
+  animation: got-ember-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes got-ember-glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(224,90,74,0.3)); }
+  50%      { filter: drop-shadow(0 0 12px rgba(224,90,74,0.5)); }
+}
+
+/* ==========================================================================
+   Map Tooltip — GOT themed
+   ========================================================================== */
+
+.got-tooltip {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,169,81,0.05) !important;
+  padding: 8px 12px !important;
+  font-family: "Inter", sans-serif;
+  backdrop-filter: blur(8px);
+}
+
+.got-tooltip::before {
+  border-top-color: var(--bg-elevated) !important;
+}
+
+.got-battle-tooltip {
+  border-color: rgba(224,90,74,0.3) !important;
+}
+
+/* Empty place marker — geographic reference only, not clickable */
+.got-empty-place-marker {
+  cursor: default !important;
+}
+
+.got-empty-place-marker:hover {
+  transform: none;
+}
+
+.got-empty-place-marker .got-marker-wrapper {
+  transition: none;
+}
+
+/* Dim tooltip for empty places */
+.got-tooltip-dim {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+  padding: 4px 10px !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 12px !important;
+}
+.got-tooltip-dim .leaflet-tooltip-top::before,
+.got-tooltip-dim::before {
+  border-top-color: var(--bg-elevated) !important;
+}
+
+/* Override Leaflet tooltip arrow */
+.leaflet-tooltip.got-tooltip {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+}
+
+.leaflet-tooltip-top.got-tooltip::before {
+  border-top-color: var(--border-medium);
+}
+
+/* ==========================================================================
+   Map Fog / Mist Overlay — edges of the known world
+   ========================================================================== */
+
+.got-fog-overlay {
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(10,10,15,0.6) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 15%, rgba(10,10,15,0.5) 0%, transparent 35%),
+    radial-gradient(ellipse at 5% 85%, rgba(10,10,15,0.5) 0%, transparent 30%),
+    radial-gradient(ellipse at 95% 90%, rgba(10,10,15,0.6) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 5%, rgba(10,10,15,0.4) 0%, transparent 25%);
+  animation: got-fog-breathe 8s ease-in-out infinite;
+}
+
+@keyframes got-fog-breathe {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 0.7; }
+}
+
+/* ==========================================================================
+   Map — Fly-To Indicator
+   ========================================================================== */
+
+.got-fly-indicator-outer {
+  animation: got-fly-pulse 1.5s ease-in-out infinite;
+}
+
+.got-fly-indicator-mid {
+  animation: got-fly-pulse 1.5s ease-in-out 0.3s infinite;
+}
+
+.got-fly-indicator-inner {
+  animation: got-fly-glow 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #FFD700) drop-shadow(0 0 16px #C8A951);
+}
+
+@keyframes got-fly-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+@keyframes got-fly-glow {
+  0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 6px #FFD700); }
+  50%      { opacity: 1; filter: drop-shadow(0 0 14px #FFD700) drop-shadow(0 0 24px #C8A951); }
+}
+
+.got-fly-label {
+  background: none !important;
+  border: none !important;
+}
+
+.got-fly-label-text {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFD700;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(200, 169, 81, 0.8), 0 2px 6px rgba(0,0,0,0.9);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  animation: got-fly-label-fade 0.6s ease-out forwards;
+}
+
+@keyframes got-fly-label-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Detail Panel — Bottom Sheet Animation
+   ========================================================================== */
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 250ms ease-out;
+}
+
+/* ==========================================================================
+   Atmospheric Particles
+   ========================================================================== */
+
+@keyframes particle-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: var(--particle-opacity, 0.15);
+  }
+  25% {
+    transform: translate(30px, -40px) scale(1.2);
+    opacity: calc(var(--particle-opacity, 0.15) * 1.5);
+  }
+  50% {
+    transform: translate(-20px, -80px) scale(0.8);
+    opacity: var(--particle-opacity, 0.15);
+  }
+  75% {
+    transform: translate(40px, -30px) scale(1.1);
+    opacity: calc(var(--particle-opacity, 0.15) * 0.7);
+  }
+}
+
+/* ==========================================================================
+   Loading Screen
+   ========================================================================== */
+
+@keyframes loading-bar {
+  0% {
+    width: 0%;
+    opacity: 0.4;
+  }
+  50% {
+    width: 100%;
+    opacity: 1;
+  }
+  100% {
+    width: 0%;
+    opacity: 0.4;
+  }
+}
+
+.loading-bar-fill {
+  animation: loading-bar 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   View Transitions
+   ========================================================================== */
+
+.view-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.view-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms ease, transform 200ms ease;
+}

@@ -1,0 +1,71 @@
+.house-explorer {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.house-explorer__crest {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(109, 27, 39, 0.12);
+  object-fit: contain;
+  background:
+    radial-gradient(circle at top left, rgba(109, 27, 39, 0.12), transparent 42%),
+    linear-gradient(160deg, rgba(255, 247, 235, 0.98), rgba(243, 224, 189, 0.88));
+  box-shadow: 0 20px 40px rgba(62, 30, 20, 0.16);
+}
+
+.house-explorer__header-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.house-explorer__source {
+  flex: none;
+  padding: 0.58rem 0.92rem;
+  border: 1px solid rgba(109, 27, 39, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 248, 237, 0.84);
+  color: var(--claret);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.house-explorer__hero {
+  position: relative;
+  z-index: 1;
+}
+
+.house-explorer__hero .profile-card {
+  margin-top: 0;
+}
+
+.house-explorer__section {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+}
+
+.house-explorer__section-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.house-explorer__section-title h3 {
+  flex: 1;
+}
+
+.house-explorer__empty {
+  padding: 12px 0;
+}
+
+@media (max-width: 720px) {
+  .house-explorer {
+    padding: 18px;
+  }
+}

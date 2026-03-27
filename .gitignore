@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.log
+.playwright-cli/
+.claude/
+docs/
+*.md
+!README.md
+src/data/

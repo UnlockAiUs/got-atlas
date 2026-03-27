@@ -1,0 +1,884 @@
+{
+  "locations": {
+    "place:King%27s_Landing": {
+      "description": "The sprawling capital of the Seven Kingdoms rises from the shores of Blackwater Bay, a teeming labyrinth of cobbled streets, gilded towers, and festering slums. From the heights of Aegon's Hill to the squalid depths of Flea Bottom, the city pulses with intrigue, ambition, and the stench of half a million souls packed behind its walls.",
+      "significance": "Seat of the Iron Throne and center of political power in Westeros. Nearly every major power struggle in the realm converges here, from Robert's Rebellion to the War of the Five Kings.",
+      "notableEvents": ["Ned Stark's execution at the Great Sept of Baelor", "Battle of the Blackwater", "Purple Wedding of Joffrey Baratheon", "Destruction of the Great Sept of Baelor by wildfire", "Siege and burning by Daenerys Targaryen"],
+      "notableResidents": ["Cersei Lannister", "Joffrey Baratheon", "Tyrion Lannister", "Varys", "Petyr Baelish"],
+      "region": "The Crownlands",
+      "type": "city",
+      "culture": "A cosmopolitan melting pot where highborn lords rub shoulders with cutpurses and foreign merchants. The court thrives on whispered secrets, while the common folk scrape by in the shadow of the Red Keep. The Faith of the Seven holds enormous sway from the Great Sept of Baelor.",
+      "aliases": ["KL"]
+    },
+    "place:Winterfell": {
+      "description": "Ancient seat of House Stark, Winterfell is a vast fortress of dark granite walls and hot springs whose geothermal waters flow through the walls to keep the castle warm even in the deepest winter. The godswood harbors a great heart tree with a carved weirwood face, and the crypts beneath the castle hold the bones of Stark kings stretching back eight thousand years.",
+      "significance": "The ancestral home of House Stark and the political heart of the North. Its fall to Theon Greyjoy and later the Boltons marked devastating turning points in the War of the Five Kings, and its reclamation united the North once more.",
+      "notableEvents": ["Bran Stark pushed from the tower by Jaime Lannister", "Theon Greyjoy's capture and burning of Winterfell", "Battle of the Bastards", "The Battle of Winterfell against the Army of the Dead"],
+      "notableResidents": ["Eddard Stark", "Catelyn Stark", "Jon Snow", "Sansa Stark", "Bran Stark", "Arya Stark"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The Starks and their bannermen follow the Old Gods and keep the customs of the First Men. Hospitality is sacred, oaths are iron, and the words of House Stark serve as both motto and warning: Winter Is Coming. Life here is hardy, honest, and shaped by the long seasons.",
+      "aliases": []
+    },
+    "place:Castle_Black": {
+      "description": "The primary fortress of the Night's Watch clings to the southern face of the Wall, a collection of tumbledown towers and timber halls dwarfed by the colossal barrier of ice looming seven hundred feet above. Once home to thousands of black brothers, it has dwindled to a skeleton garrison guarding the realms of men from what lies beyond.",
+      "significance": "Headquarters of the Night's Watch and the main passage through the Wall. Jon Snow's leadership here and the battles fought at its gates shaped the fate of Westeros against the threat of the White Walkers.",
+      "notableEvents": ["Jon Snow elected Lord Commander", "Battle of Castle Black against the wildling army", "Jon Snow's assassination and resurrection", "The wildlings granted passage south through Castle Black"],
+      "notableResidents": ["Jon Snow", "Samwell Tarly", "Maester Aemon", "Alliser Thorne", "Eddison Tollett"],
+      "region": "The Wall",
+      "type": "castle",
+      "culture": "The Night's Watch forswears lands, titles, and families. Men of every origin serve side by side -- highborn lords, thieves, murderers, and bastards -- bound by a single oath. Life is austere and brutal, governed by duty and the ever-present cold.",
+      "aliases": ["The Black Castle"]
+    },
+    "place:Dragonstone": {
+      "description": "A fortress of black stone carved into the shape of dragons perches atop a volcanic island in Blackwater Bay. Its walls are fused dragonstone, raised by Valyrian sorcery long before the Doom, and the halls echo with the legacy of the Targaryen dynasty that used it as their first foothold in Westeros.",
+      "significance": "The ancestral Targaryen stronghold before Aegon's Conquest and the traditional seat of the heir to the Iron Throne. Stannis Baratheon launched his campaign for the crown from here, and Daenerys Targaryen returned to it upon her arrival in Westeros.",
+      "notableEvents": ["Birth of Daenerys Targaryen during a great storm", "Stannis Baratheon's war council and shadow-birth with Melisandre", "Daenerys's return to Westeros and war planning"],
+      "notableResidents": ["Stannis Baratheon", "Daenerys Targaryen", "Melisandre", "Davos Seaworth"],
+      "region": "The Crownlands",
+      "type": "castle",
+      "culture": "Steeped in Valyrian heritage, Dragonstone's very architecture speaks of fire and blood. Dragon carvings adorn every arch and gate. The island's smallfolk are hardy fisherfolk who live in the shadow of the Dragonmont volcano, and the garrison has long served whichever Targaryen -- or Baratheon -- claims the seat.",
+      "aliases": []
+    },
+    "place:Eyrie": {
+      "description": "Perched impossibly high in the Mountains of the Moon, the Eyrie is a small but exquisite castle of pale stone that seems to float among the clouds. Accessible only by a treacherous mountain path guarded by three waycastles, its crescent-shaped main hall opens onto the sky, and the infamous Moon Door offers a six-hundred-foot drop to the stones below.",
+      "significance": "Seat of House Arryn and the Wardenship of the East. Its impregnable position made it a key stronghold during Littlefinger's scheming to control the Vale, and its Moon Door became synonymous with Petyr Baelish's ruthless method of eliminating rivals.",
+      "notableEvents": ["Tyrion Lannister's imprisonment and trial by combat", "Lysa Arryn pushed through the Moon Door by Petyr Baelish", "Sansa Stark sheltered under Littlefinger's protection"],
+      "notableResidents": ["Jon Arryn", "Lysa Arryn", "Robin Arryn", "Petyr Baelish"],
+      "region": "The Vale of Arryn",
+      "type": "castle",
+      "culture": "The Vale is isolated and proud, its knights among the finest in the realm. The Arryns trace their lineage to the Andal kings, and the culture of chivalry runs deep. The mountain clans that roam the surrounding peaks are savage and lawless, a sharp contrast to the courtly refinement within the Eyrie's walls.",
+      "aliases": ["The Eyrie"]
+    },
+    "place:Riverrun": {
+      "description": "Seat of House Tully, Riverrun sits at the junction of the Red Fork and the Tumblestone, a triangular castle that can flood its surrounding moat to become a true island fortress. Its sandstone walls glow warm in the sun, and the sound of rushing water is ever-present, a soothing backdrop to a house whose words speak of family, duty, and honor.",
+      "significance": "Strategic heart of the Riverlands and staging ground for Robb Stark's campaign during the War of the Five Kings. Its siege by the Freys and Lannisters and eventual surrender marked the end of Tully independence.",
+      "notableEvents": ["Robb Stark's war councils and coronation as King in the North", "Siege of Riverrun by Jaime Lannister", "Edmure Tully's surrender of the castle", "The Blackfish's defiance"],
+      "notableResidents": ["Hoster Tully", "Edmure Tully", "Brynden 'the Blackfish' Tully", "Catelyn Stark"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "The Riverlands are the crossroads of Westeros, and Riverrun reflects that -- welcoming, pragmatic, and perpetually caught between warring neighbors. The Tullys value loyalty and honor, though the region's geography makes it the perennial battlefield of the realm.",
+      "aliases": []
+    },
+    "place:Casterly_Rock": {
+      "description": "A colossal rock formation jutting into the Sunset Sea, Casterly Rock is both natural wonder and impregnable fortress. Hollowed out over millennia, its halls, mines, and galleries extend deep into the stone, and the golden veins that once ran through it funded the Lannister dynasty's rise to become the wealthiest house in Westeros.",
+      "significance": "Ancestral seat of House Lannister and symbol of their immense wealth and power. Though the gold mines have run dry, the Rock's reputation as unconquerable endures -- until Daenerys's forces seized it in a daring assault.",
+      "notableEvents": ["Tyrion's infiltration through the sewers during Daenerys's campaign", "Historical seat of Lann the Clever, who legendarily swindled it from the Casterlys"],
+      "notableResidents": ["Tywin Lannister", "Cersei Lannister", "Jaime Lannister", "Tyrion Lannister"],
+      "region": "The Westerlands",
+      "type": "castle",
+      "culture": "Gold and pride define the Westerlands. The Lannisters and their bannermen are wealthy, ambitious, and ruthless. A Lannister always pays his debts -- the unofficial motto speaks to a culture where reputation and financial power are wielded as surely as any sword.",
+      "aliases": ["The Rock"]
+    },
+    "place:Highgarden": {
+      "description": "The seat of House Tyrell is a palace of terraced gardens, fountains, and groves where the air is thick with the scent of golden roses and the songs of a hundred birds. Whitewashed walls gleam in the southern sun, and the surrounding Reach stretches out in an endless patchwork of fertile fields -- the breadbasket of the Seven Kingdoms.",
+      "significance": "Center of power in the Reach and the wealthiest agricultural region in Westeros. The Tyrells leveraged their food supplies and vast armies to become kingmakers during the War of the Five Kings, allying first with Renly, then the Lannisters.",
+      "notableEvents": ["Olenna Tyrell's poisoning of Joffrey Baratheon planned here", "Sack of Highgarden by Jaime Lannister's forces", "Olenna Tyrell's death and confession"],
+      "notableResidents": ["Mace Tyrell", "Olenna Tyrell", "Margaery Tyrell", "Loras Tyrell"],
+      "region": "The Reach",
+      "type": "castle",
+      "culture": "Chivalry, beauty, and abundance define the Reach. Tournaments are frequent, troubadours are celebrated, and the knightly tradition is stronger here than anywhere in Westeros. The Tyrells are master politicians who prefer roses to swords -- though they wield both with equal skill.",
+      "aliases": []
+    },
+    "place:Sunspear": {
+      "description": "The seat of House Martell sprawls along the coast of Dorne, a cluster of mud-brick towers crowned by the slender Spear Tower and the great golden dome of the Tower of the Sun. The shadow city spills from its walls in a maze of bazaars, pillow houses, and winding alleys where the Rhoynish influence lingers in every archway and mosaic.",
+      "significance": "Capital of Dorne and center of Martell power. Dorne's fierce independence and unique succession laws -- born of its Rhoynish heritage -- made it the last kingdom to join the Seven Kingdoms, and only through marriage rather than conquest.",
+      "notableEvents": ["Oberyn Martell's departure to seek justice for Elia", "The Sand Snakes' coup against Doran Martell", "Dorne's alliance with Daenerys Targaryen"],
+      "notableResidents": ["Doran Martell", "Oberyn Martell", "Ellaria Sand", "Arianne Martell"],
+      "region": "Dorne",
+      "type": "castle",
+      "culture": "Dornish culture is passionate, proud, and fiercely egalitarian. Women inherit equally with men, paramours are accepted openly, and the people carry the blood of the Rhoynar who crossed the narrow sea with Nymeria. Spicy food, fine wine, and a burning desire for vengeance characterize this sun-scorched land.",
+      "aliases": []
+    },
+    "place:Storm%27s_End": {
+      "description": "A single massive drum tower of pale grey stone stands against the fury of Shipbreaker Bay, its walls impossibly thick and smooth, said to be woven with spells by Brandon the Builder himself. No storm has ever breached it, no army has ever taken it by force, and the crash of waves against its seaward face is an unceasing thunder.",
+      "significance": "Ancestral seat of the Baratheon dynasty and one of the strongest fortresses in Westeros. Its legendary resistance to siege -- including Stannis's near-starvation during Robert's Rebellion -- embodies the Baratheon words: Ours is the Fury.",
+      "notableEvents": ["Stannis Baratheon's legendary siege survival during Robert's Rebellion", "Birth of Melisandre's shadow assassin that killed Renly Baratheon", "Siege by Mace Tyrell during Robert's Rebellion"],
+      "notableResidents": ["Robert Baratheon", "Stannis Baratheon", "Renly Baratheon"],
+      "region": "The Stormlands",
+      "type": "castle",
+      "culture": "The Stormlanders are a tough, martial people shaped by the relentless gales that batter their coast. Their lords are proud warriors and skilled sailors, accustomed to hardship. The region breeds fierce loyalty and fiercer tempers.",
+      "aliases": []
+    },
+    "place:Pyke": {
+      "description": "The seat of House Greyjoy clings to a chain of sea-battered stacks connected by swaying rope bridges above the churning Ironman's Bay. Towers lean at precarious angles, eaten away by salt and storm, and the crash of waves is so constant it becomes the heartbeat of the fortress. What stands is a monument to defiance against the very sea itself.",
+      "significance": "Capital of the Iron Islands and seat of the Greyjoy lords who style themselves rulers of the Ironborn. From here, Balon Greyjoy launched two rebellions, and the Kingsmoot tradition saw Euron Greyjoy crowned king with terrifying ambitions.",
+      "notableEvents": ["Greyjoy Rebellion and its aftermath", "Balon Greyjoy's declaration of independence during the War of the Five Kings", "Euron Greyjoy's return and the Kingsmoot"],
+      "notableResidents": ["Balon Greyjoy", "Theon Greyjoy", "Yara Greyjoy", "Euron Greyjoy"],
+      "region": "Iron Islands",
+      "type": "castle",
+      "culture": "The Ironborn follow the Old Way and worship the Drowned God. They take what they want through reaving and raiding, paying the iron price rather than the gold. Their culture is harsh and maritime, valuing strength on the sea above all else.",
+      "aliases": []
+    },
+    "place:Twins": {
+      "description": "Two identical squat stone castles straddle the Green Fork of the Trident, connected by a massive fortified bridge and a water wheel that turns endlessly between them. The Freys command the only crossing for miles, and they have grown fat on the tolls of every army, merchant, and traveler who must pass through their domain.",
+      "significance": "Seat of House Frey and site of the infamous Red Wedding, one of the most devastating betrayals in Westerosi history. The Freys' control of the river crossing gave them outsized political leverage throughout the War of the Five Kings.",
+      "notableEvents": ["The Red Wedding -- massacre of Robb Stark, Catelyn Stark, and the Northern army", "Arya Stark's revenge and the poisoning of Walder Frey's sons", "Robb Stark's initial bargain for passage"],
+      "notableResidents": ["Walder Frey", "Lothar Frey", "Black Walder Frey"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "House Frey is legendarily numerous, petty, and opportunistic. Late Lord Walder's countless offspring jockey for position and inheritance. The Freys are despised throughout the realm for their treachery, yet their strategic position ensures they remain relevant.",
+      "aliases": ["The Crossing"]
+    },
+    "place:Harrenhal": {
+      "description": "The largest castle ever built in Westeros is also its greatest ruin. Five titanic towers -- their tops melted and twisted like candle wax by dragonfire -- loom over the God's Eye lake. Its halls could swallow armies whole, and a dark curse seems to follow every lord who claims it, for none have held Harrenhal long without meeting a grim end.",
+      "significance": "Symbol of the futility of resisting dragonfire and of hubris in general. It has changed hands more than any castle in Westeros and served as a pivotal location during the War of the Five Kings, particularly under Tywin Lannister's occupation.",
+      "notableEvents": ["Destruction by Aegon the Conqueror's dragons", "Arya Stark's captivity and service to Tywin Lannister", "The Tournament at Harrenhal where Rhaegar crowned Lyanna", "Roose Bolton's command of the castle"],
+      "notableResidents": ["Harren the Black (original builder)", "Tywin Lannister (wartime)", "Roose Bolton (wartime)", "Arya Stark (captive)"],
+      "region": "The Riverlands",
+      "type": "ruin",
+      "culture": "Harrenhal is more legend than home. No lord can maintain it properly -- its sheer size demands a fortune in upkeep. Servants whisper of ghosts in the burned towers, and a superstitious dread clings to every stone. The castle is granted as a poisoned gift to those the crown wishes to elevate -- or doom.",
+      "aliases": []
+    },
+    "place:Oldtown": {
+      "description": "The oldest city in Westeros rises from the mouth of the Honeywine, crowned by the Hightower -- a great lighthouse of pale stone that has burned for thousands of years. The Citadel sprawls along the river, its libraries holding the accumulated knowledge of ages, and the cobbled streets buzz with scholars, sailors, and merchants from across the known world.",
+      "significance": "Center of learning and faith in Westeros. Home to the Citadel where maesters are trained and the Starry Sept where the Faith of the Seven was once headquartered. Samwell Tarly came here seeking knowledge to fight the White Walkers.",
+      "notableEvents": ["Samwell Tarly's training at the Citadel", "Discovery of dragonglass deposits on Dragonstone through Citadel records", "Historical seat of the High Septon before the Faith moved to King's Landing"],
+      "notableResidents": ["Samwell Tarly (student)", "Archmaester Ebrose", "Leyton Hightower"],
+      "region": "The Reach",
+      "type": "city",
+      "culture": "Oldtown is Westeros's intellectual capital. The Citadel draws curious minds from every corner of the realm, and the city buzzes with debate, scholarship, and the quiet scratch of quill on parchment. Despite its learned reputation, it also harbors dark alleys and ancient mysteries.",
+      "aliases": []
+    },
+    "place:Braavos": {
+      "description": "The Secret City rises from a hundred islands in a grey-green lagoon, its canals serving as streets and its great Titan standing sentinel at the harbor mouth -- a colossus of bronze and iron whose legs straddle the entrance to the port. Founded by escaped slaves from Valyria, Braavos is a city of mist, intrigue, and coin, home to the Iron Bank and the mysterious House of Black and White.",
+      "significance": "The wealthiest and most powerful of the Free Cities, whose Iron Bank can make or break kings. It is also home to the Faceless Men, the deadliest assassins in the known world, where Arya Stark trained to become No One.",
+      "notableEvents": ["Arya Stark's training with the Faceless Men", "The Iron Bank's financing of Stannis Baratheon's war", "Syrio Forel's origins as First Sword of Braavos"],
+      "notableResidents": ["Arya Stark (trainee)", "Jaqen H'ghar", "The Sealord of Braavos", "Syrio Forel"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Braavosi culture prizes freedom above all -- slavery is forbidden, and the city's founding myth celebrates liberation. Water dancers duel with slender blades, mummers perform on every corner, and the Iron Bank conducts its business with cold, mathematical precision. Every man must serve -- or pay.",
+      "aliases": ["The Secret City", "The Titan's city"]
+    },
+    "place:Pentos": {
+      "description": "A prosperous Free City on the western coast of Essos, Pentos gleams with the pale stone manses of its merchant princes, whose gardens and terraces overlook the Bay of Pentos. Though slavery is officially banned -- a concession wrung from Braavos -- the city's wealthy elite keep 'servants' in all but name, and the trade in human flesh continues in every shadow.",
+      "significance": "Where Daenerys and Viserys Targaryen sheltered under Illyrio Mopatis's protection before Daenerys was wed to Khal Drogo, setting in motion the chain of events that would change the world.",
+      "notableEvents": ["Daenerys Targaryen's betrothal and marriage to Khal Drogo", "Illyrio Mopatis's conspiracy to restore the Targaryens", "Tyrion Lannister's arrival after fleeing King's Landing"],
+      "notableResidents": ["Illyrio Mopatis", "Viserys Targaryen (exile)", "Daenerys Targaryen (exile)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Pentoshi culture is a veneer of Braavosi-imposed civility over deep Essosi mercantilism. The merchant princes live in opulent luxury, entertaining foreign dignitaries in sprawling manses. Cheese, trade, and political scheming are the city's primary exports.",
+      "aliases": []
+    },
+    "place:Meereen": {
+      "description": "The greatest of the three slaver cities of Slaver's Bay, Meereen is a vast city of colored bricks -- its great pyramid rising above all, and its streets lined with the bronze harpies that symbolize the old slave masters. The fighting pits echo with the roar of crowds, and the Great Pyramid once housed the ruling family of the Good Masters before a silver-haired queen claimed it for her own.",
+      "significance": "The city where Daenerys Targaryen chose to stay and rule rather than march on Westeros, attempting to end slavery and prove she could govern. Her struggle against the Sons of the Harpy tested her resolve and her dragons.",
+      "notableEvents": ["Daenerys's conquest and liberation of the slaves", "Uprising of the Sons of the Harpy", "Drogon's rescue of Daenerys in the fighting pits", "Tyrion Lannister's governance in Daenerys's absence"],
+      "notableResidents": ["Daenerys Targaryen", "Missandei", "Grey Worm", "Daario Naharis", "Hizdahr zo Loraq"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Meereenese culture was built on slavery for centuries. The Great Masters ruled from their pyramids, staging blood sport in the fighting pits. Under Daenerys, the city became a battleground between old traditions and new freedoms, a simmering cauldron of resentment and hope.",
+      "aliases": []
+    },
+    "place:Vaes_Dothrak": {
+      "description": "The only city of the Dothraki is no city at all by Westerosi standards -- a sprawling, open expanse of carved monuments, looted statues, and winding paths surrounding the Mother of Mountains. There are no walls, for the Dothraki fear no enemy, and the great market of the Western and Eastern bazaars stretches endlessly beneath open sky.",
+      "significance": "Sacred city of the Dothraki where all khalasars may gather in peace. It was here that the Dosh Khaleen prophesied Daenerys's son would be the Stallion Who Mounts the World, and here that Daenerys later burned the khals and united all the Dothraki under her banner.",
+      "notableEvents": ["Daenerys eats the stallion's heart and receives prophecy", "Viserys Targaryen's golden crown death", "Daenerys burns the Temple of the Dosh Khaleen and unites the khalasars"],
+      "notableResidents": ["The Dosh Khaleen (crone council)", "Khal Drogo (visitor)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "The Dothraki are nomadic horse lords who despise fixed walls and stone buildings. Violence is forbidden within Vaes Dothrak -- the only law the Dothraki observe. The city is a museum of conquest, filled with plundered gods and monuments from every civilization the horselords have trampled.",
+      "aliases": ["The City of the Horselords"]
+    },
+    "place:Qarth": {
+      "description": "Called the greatest city that ever was or will be by its inhabitants, Qarth sits at the gateway between the Summer Sea and the Jade Sea, its triple walls adorned with carvings of animals, war, and lovemaking. Jeweled towers catch the light, and the docks teem with ships from every corner of the known world. Behind its beauty, the Thirteen, the Tourmaline Brotherhood, and the Pureborn vie for supremacy.",
+      "significance": "A crucial stop on Daenerys Targaryen's journey, where she sought ships and allies but found treachery. The warlock Pyat Pree attempted to imprison her dragons in the House of the Undying, and Xaro Xhoan Daxos proved a false friend.",
+      "notableEvents": ["Daenerys's visions in the House of the Undying", "Theft of Daenerys's dragons by Pyat Pree", "Xaro Xhoan Daxos locked in his own vault"],
+      "notableResidents": ["Xaro Xhoan Daxos", "Pyat Pree", "The Pureborn"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Qartheen culture is extravagant and theatrical. The elite dress in silks that leave one breast exposed as a sign of beauty, and hospitality is performed with elaborate ritual. Beneath the perfumed exterior lies a society of ruthless merchants and shadowy sorcerers who will do anything to control the dragons.",
+      "aliases": ["The Greatest City That Ever Was or Will Be"]
+    },
+    "place:Astapor": {
+      "description": "A red-brick city baking under the Essosi sun, Astapor is defined by a single terrible commodity: the Unsullied. For generations, the Good Masters bred and brutalized slave-soldiers in its barracks, producing the most disciplined fighting force in the world. A great bronze harpy stands at its gates, and the stink of the slave pens clings to every wall.",
+      "significance": "Where Daenerys Targaryen acquired her army of Unsullied in one of her most audacious and celebrated gambits, trading a dragon for an army -- then ordering that army to sack its former masters.",
+      "notableEvents": ["Daenerys trades Drogon for the Unsullied and destroys the Good Masters", "Kraznys mo Nakloz burned alive by Drogon", "Collapse into chaos after Daenerys's departure"],
+      "notableResidents": ["Kraznys mo Nakloz", "Grey Worm (enslaved here)", "Missandei (enslaved here)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Astapor's entire economy was built on the slave trade, particularly the creation and sale of Unsullied warriors. The Good Masters lived in decadent comfort atop pyramids while thousands suffered below. After Daenerys's liberation, the city struggled to build a new identity.",
+      "aliases": ["The Red City"]
+    },
+    "place:Yunkai": {
+      "description": "The Yellow City sits between Astapor and Meereen along Slaver's Bay, its stepped pyramids of ochre brick rising from the dusty plains. The Wise Masters of Yunkai deal primarily in pleasure slaves rather than soldiers, and the city has a reputation for hedonism and soft cruelty that persists even after Daenerys's conquest.",
+      "significance": "The second slave city conquered by Daenerys on her march through Slaver's Bay. The Wise Masters quickly bent the knee but proved treacherous, later funding the Sons of the Harpy insurgency against Daenerys in Meereen.",
+      "notableEvents": ["Daenerys's siege and liberation of the slaves", "The Wise Masters' capitulation and later betrayal", "Funding of the Sons of the Harpy against Meereen"],
+      "notableResidents": ["The Wise Masters", "Razdal mo Eraz"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Yunkai is known for its bed slaves and its masters' fondness for luxury. The Wise Masters style themselves cultured and refined, but their wealth is built on human misery. The city's resistance to Daenerys's reforms showed how deeply slavery was woven into its identity.",
+      "aliases": ["The Yellow City"]
+    },
+    "place:Volantis": {
+      "description": "The oldest and proudest of the Free Cities sprawls across both banks of the Rhoyne where it meets the sea, connected by the Long Bridge -- a massive structure lined with shops, taverns, and dwellings. The Black Walls of the Old City stand as they have for thousands of years, and within them, the Old Blood families trace their lineage back to Valyria itself.",
+      "significance": "A major power in Essos whose internal politics -- the struggle between the elephant and tiger triarchs -- reflect tensions about expansion and war. The city's enormous slave population later rallied to Daenerys's cause.",
+      "notableEvents": ["Tyrion and Jorah Mormont's passage through the city", "R'hllor worship spreading among the slaves", "The red priests proclaiming Daenerys as Azor Ahai reborn"],
+      "notableResidents": ["The Triarchs", "Benerro (High Priest of R'hllor)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Volantis is a city of stark contrasts. Behind the Black Walls, the Old Blood live in splendor, claiming pure Valyrian descent. Outside, five slaves toil for every free man. The worship of R'hllor has surged among the enslaved, and the promise of a liberator from across the sea stirs dangerous hopes.",
+      "aliases": ["The First Daughter of Valyria"]
+    },
+    "place:Moat_Cailin": {
+      "description": "Once a magnificent fortress of the Children of the Forest, Moat Cailin is now little more than three crumbling towers rising from an impassable bog at the narrowest point of the Neck. Yet these ruins remain the key to the North -- any army marching up the Kingsroad must pass through, and the swamps make flanking impossible.",
+      "significance": "The gateway to the North whose strategic importance has been proven in every major war. Its capture by the Ironborn during the War of the Five Kings trapped the Northern army south of the Neck, and its recapture was essential for the Bolton consolidation of the North.",
+      "notableEvents": ["Ironborn occupation during the War of the Five Kings", "Ramsay Bolton's use of Theon to recapture it", "Historical repelling of every southron invasion for thousands of years"],
+      "notableResidents": [],
+      "region": "The North",
+      "type": "ruin",
+      "culture": "The crannogmen of the Neck -- small, secretive, and deadly -- are the true guardians of Moat Cailin's approaches. They use poisoned arrows and knowledge of the treacherous bogs to destroy any invader foolish enough to enter their domain.",
+      "aliases": []
+    },
+    "place:Dreadfort": {
+      "description": "The seat of House Bolton is a grim, forbidding fortress whose very name speaks to the dark practices of its lords. Thick walls of dark stone surround a keep where the flayed man banner hangs with unsettling pride, and the dungeons below are said to have seen horrors that would make even hardened warriors weep.",
+      "significance": "Ancestral seat of House Bolton, whose sigil -- the flayed man -- advertises their ancient and terrible tradition. From here Roose and Ramsay Bolton plotted the betrayal of the Starks and their rise to Wardens of the North.",
+      "notableEvents": ["Ramsay Bolton's torture of Theon Greyjoy", "Planning of the Red Wedding conspiracy with the Lannisters", "Roose Bolton's rise to Warden of the North"],
+      "notableResidents": ["Roose Bolton", "Ramsay Bolton", "Theon Greyjoy (prisoner)"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The Boltons have always been feared in the North. Their ancient practice of flaying enemies alive was supposedly abandoned generations ago, but Ramsay's sadistic cruelty proved the old ways never truly died. Dreadfort servants live in perpetual terror of their masters.",
+      "aliases": []
+    },
+    "place:White_Harbor": {
+      "description": "The only true city in the North, White Harbor is a clean, prosperous port built of whitewashed stone around a busy harbor. The New Castle of House Manderly overlooks the harbor from its hill, and the city's merman sigil flies from every mast. It is the North's window to the wider world, handling trade from Braavos to King's Landing.",
+      "significance": "The wealthiest Northern city and seat of House Manderly, whose secret loyalty to the Starks proved crucial. Lord Wyman Manderly's famous mummer's farce -- feigning loyalty to the Boltons while plotting vengeance -- made White Harbor a center of Northern resistance.",
+      "notableEvents": ["Wyman Manderly's secret plot to restore the Starks", "Davos Seaworth's mission to secure Northern alliance", "The Frey pies served at Winterfell"],
+      "notableResidents": ["Wyman Manderly", "Wylla Manderly"],
+      "region": "The North",
+      "type": "city",
+      "culture": "The Manderlys are transplanted Southerners who worship the Seven, yet they have become fiercely Northern in loyalty. White Harbor is orderly and mercantile, a city of honest trade and good food -- Lord Manderly's appetite is legendary.",
+      "aliases": []
+    },
+    "place:Deepwood_Motte": {
+      "description": "A modest motte-and-bailey fortress deep in the Wolfswood, Deepwood Motte is the seat of House Glover. Surrounded by ancient sentinel pines and ironwoods, it sits in one of the most densely forested regions of the North, where the old ways of the First Men persist in every grove and stream.",
+      "significance": "Captured by the Ironborn under Asha Greyjoy during their invasion of the North, its liberation by Stannis Baratheon's forces was a key moment in rallying the Northern mountain clans to his cause.",
+      "notableEvents": ["Asha Greyjoy's capture and occupation", "Liberation by Stannis Baratheon and the Northern mountain clans"],
+      "notableResidents": ["Galbart Glover", "Robett Glover", "Asha Greyjoy (occupier)"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The Glovers are steadfast Northern lords who keep the Old Gods and guard the vast Wolfswood. Life here is rustic and practical, shaped by timber and the hunt.",
+      "aliases": []
+    },
+    "place:Last_Hearth": {
+      "description": "The northernmost noble seat in the Seven Kingdoms, Last Hearth stands as a bulwark against the frozen wilderness beyond. The Umbers who hold it are giant men with voices like thunder, and their hall rings with boisterous feasts and tall tales of battles against wildlings on the northern frontier.",
+      "significance": "Seat of House Umber, fierce warriors whose proximity to the Wall made them the first line of defense against wildling incursions. The Smalljon Umber's betrayal of Rickon Stark to the Boltons was a shocking turn.",
+      "notableEvents": ["Smalljon Umber delivers Rickon Stark and Osha to Ramsay Bolton", "Ned Umber's death and resurrection as a wight during the Long Night"],
+      "notableResidents": ["Greatjon Umber", "Smalljon Umber", "Ned Umber"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The Umbers are among the most formidable warriors in the North, with a well-earned reputation for ferocity and plain speaking. They live close to danger and have little patience for the intrigues of the South.",
+      "aliases": []
+    },
+    "place:Karhold": {
+      "description": "A stern fortress in the far northeast of the North, Karhold was carved from the lands granted to a younger Stark son thousands of years ago. The Karstarks who hold it carry Stark blood in their veins, and their warriors are among the hardiest in the realm, tempered by bitter winters and wildling raids.",
+      "significance": "Seat of House Karstark, whose lord Rickard was executed by Robb Stark for killing Lannister prisoners -- a decision that cost Robb half his Northern forces and contributed to his ultimate downfall.",
+      "notableEvents": ["Rickard Karstark's execution by Robb Stark", "Harald Karstark's alliance with the Boltons", "Restoration to Stark loyalty after the Battle of the Bastards"],
+      "notableResidents": ["Rickard Karstark", "Alys Karstark", "Harald Karstark"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The Karstarks are dour, proud, and fiercely martial. Their Stark blood makes them consider themselves nearly equal to Winterfell, and slights -- real or perceived -- fester across generations.",
+      "aliases": ["Karl's Hold"]
+    },
+    "place:Greywater_Watch": {
+      "description": "No raven has ever found Greywater Watch, for the seat of House Reed moves through the swamps of the Neck like a living thing -- a crannog fortress built on a floating island that drifts among the bogs, pools, and endless green of the marshlands. It is a place of mystery, where the old magic of the Children of the Forest lingers strongest.",
+      "significance": "Home of Howland Reed, one of Ned Stark's most loyal companions and the only surviving witness to the events at the Tower of Joy. The secret he carries about Jon Snow's parentage is among the most consequential in the realm.",
+      "notableEvents": ["Howland Reed's safeguarding of the secret of Jon Snow's parentage", "Jojen and Meera Reed departing to aid Bran Stark"],
+      "notableResidents": ["Howland Reed", "Jojen Reed", "Meera Reed"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The crannogmen are the most enigmatic people in the North -- small, quiet, and profoundly connected to the old magic. They eat frogs, use poisoned weapons, and are regarded with suspicion by other Northerners, but their loyalty to House Stark is absolute and ancient.",
+      "aliases": []
+    },
+    "place:Bloody_Gate": {
+      "description": "A narrow defile in the Mountains of the Moon where the rocky walls close to little more than a wagon's width, the Bloody Gate has been the Vale's first and most formidable defense for millennia. A stout gatehouse blocks the pass, and the bones of ten thousand invaders line the approach, a grim testament to the Gate's reputation.",
+      "significance": "The only practical land approach to the Vale of Arryn, making the entire region nearly impregnable. Catelyn Stark brought Tyrion Lannister through here as her prisoner, and the Hound and Arya were turned away after Lysa Arryn's death.",
+      "notableEvents": ["Catelyn Stark's passage with Tyrion as prisoner", "The Hound and Arya turned away upon learning of Lysa's death"],
+      "notableResidents": [],
+      "region": "The Vale of Arryn",
+      "type": "landmark",
+      "culture": "The Knights of the Vale guard this passage with solemn duty. The traditional challenge -- 'Who would pass the Bloody Gate?' -- has been spoken for thousands of years by every captain who holds this ancient post.",
+      "aliases": []
+    },
+    "place:Crossroads_Inn": {
+      "description": "Standing at the junction of the Kingsroad, the River Road, and the High Road, this ancient inn has been burned, rebuilt, and renamed a dozen times across the centuries. Its common room has hosted some of the most pivotal encounters in recent history, proof that in Westeros, all roads -- and all trouble -- converge at the crossroads.",
+      "significance": "A recurring flashpoint where characters collide. Catelyn's seizure of Tyrion here ignited the War of the Five Kings, and Brienne, the Hound, Arya, and Hot Pie all passed through at critical moments.",
+      "notableEvents": ["Catelyn Stark's arrest of Tyrion Lannister", "Brienne of Tarth's encounters while searching for the Stark girls", "Arya's reunion with Hot Pie"],
+      "notableResidents": ["Hot Pie (cook)"],
+      "region": "The Riverlands",
+      "type": "landmark",
+      "culture": "The inn changes hands and names with every war that sweeps through the Riverlands, but it endures. It represents the common folk's resilience -- and their curse of living at the crossroads of every lord's ambition.",
+      "aliases": ["Inn at the Crossroads"]
+    },
+    "place:Stoney_Sept": {
+      "description": "A modest Riverlands town centered on its ancient sept with a great bronze bell, Stoney Sept earned its place in history during Robert's Rebellion. The narrow streets and stone buildings provided cover for a fugitive Robert Baratheon, and the town's bell became the signal that launched one of the war's most important battles.",
+      "significance": "Site of the Battle of the Bells during Robert's Rebellion, where Ned Stark and Hoster Tully arrived just in time to save Robert Baratheon from Jon Connington's search through the town.",
+      "notableEvents": ["Battle of the Bells during Robert's Rebellion", "Robert Baratheon hidden by the townsfolk from Jon Connington"],
+      "notableResidents": [],
+      "region": "The Riverlands",
+      "type": "town",
+      "culture": "A typical Riverlands market town whose people have learned to endure the passage of armies with grim stoicism. The great bell of the sept is their most famous feature -- and their most traumatic memory.",
+      "aliases": []
+    },
+    "place:Seagard": {
+      "description": "A coastal fortress overlooking Ironman's Bay, Seagard was built specifically to defend the western Riverlands from Ironborn raiders. Its great Booming Tower holds a massive bronze bell that rings to warn of approaching longships, and the Mallisters who hold it are among the most martial houses in the region.",
+      "significance": "Seat of House Mallister, one of the staunchest defenders against Ironborn aggression. Jason Mallister slew Balon Greyjoy's eldest son during the Greyjoy Rebellion, earning eternal enmity from the Iron Islands.",
+      "notableEvents": ["Jason Mallister slays Rodrik Greyjoy during the Greyjoy Rebellion", "Theon Greyjoy passes through during the War of the Five Kings"],
+      "notableResidents": ["Jason Mallister"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "The Mallisters are proud warriors with a long tradition of coastal defense. Seagard's people live with one eye always on the sea, ready for the next Ironborn raid.",
+      "aliases": []
+    },
+    "place:Raventree_Hall": {
+      "description": "The seat of House Blackwood stands in a clearing dominated by a massive dead weirwood tree -- the largest known -- whose pale branches spread like bone-white fingers against the sky. Ravens by the thousands roost in its limbs despite its lifelessness, lending the hall its name and an eerie, primordial atmosphere.",
+      "significance": "Seat of House Blackwood, one of the few Riverlands houses that still follows the Old Gods. Their ancient feud with House Bracken of Stone Hedge is the longest-running rivalry in Westeros, predating the arrival of the Andals.",
+      "notableEvents": ["Ancient feud with House Bracken spanning millennia", "Tytos Blackwood's resistance during the War of the Five Kings"],
+      "notableResidents": ["Tytos Blackwood"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "The Blackwoods are stubborn, honorable, and proudly adherent to the Old Gods in a region that long ago converted to the Seven. The dead weirwood in their yard is a symbol of their ancient defiance.",
+      "aliases": []
+    },
+    "place:Stone_Hedge": {
+      "description": "The seat of House Bracken sits across the border from Raventree Hall, its lands perpetually disputed with the Blackwoods in a feud that has raged since before recorded history. The castle is solid and unpretentious, much like the Brackens themselves -- pragmatic, ambitious, and always ready to press their claim.",
+      "significance": "Center of the ancient Bracken-Blackwood feud, one of the defining rivalries of the Riverlands. The Brackens have historically allied with the crown to gain advantage over their neighbors.",
+      "notableEvents": ["Millennia-long territorial feud with House Blackwood", "Various border skirmishes throughout the centuries"],
+      "notableResidents": ["Jonos Bracken"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "The Brackens are ambitious lords who worship the Seven and consider themselves the rightful rulers of the Riverlands from ancient times. Their feud with the Blackwoods is as much about pride as territory.",
+      "aliases": []
+    },
+    "place:Golden_Tooth": {
+      "description": "A fortress commanding the primary mountain pass between the Westerlands and the Riverlands, the Golden Tooth is named for the rich gold deposits once found in the surrounding hills. Its strategic position makes it the lock on the Westerlands' eastern door, and any army wishing to invade Lannister territory must first crack this nut.",
+      "significance": "Key defensive position controlling access to the Westerlands. Its capture or bypass has been essential in every major conflict involving the Lannisters, including Robb Stark's brilliant flanking maneuver during the War of the Five Kings.",
+      "notableEvents": ["Robb Stark's feint at the Golden Tooth while his real army struck at the Whispering Wood", "Jaime Lannister's initial victories here during the War of the Five Kings"],
+      "notableResidents": ["Leo Lefford"],
+      "region": "The Westerlands",
+      "type": "castle",
+      "culture": "A military outpost first and foremost, the Golden Tooth's garrison is always on alert. The Leffords who hold it are loyal Lannister bannermen who take their duty as gatekeepers of the West seriously.",
+      "aliases": []
+    },
+    "place:Horn_Hill": {
+      "description": "The seat of House Tarly rises amid the rolling green hills of the northern Reach, a handsome castle surrounded by rich hunting grounds. Its lords have long been renowned as the finest soldiers in the Reach, and the great Valyrian steel sword Heartsbane hung above the mantle for generations -- until Samwell Tarly relieved his father of it.",
+      "significance": "Home of Samwell Tarly and his fearsome father Randyll. Sam's visit here with Gilly revealed the depth of Randyll Tarly's cruelty and led to Sam stealing the family's Valyrian steel blade Heartsbane.",
+      "notableEvents": ["Samwell Tarly returns home with Gilly", "Sam steals Heartsbane, the family Valyrian steel sword", "Randyll Tarly's execution by Daenerys's dragons"],
+      "notableResidents": ["Randyll Tarly", "Samwell Tarly", "Dickon Tarly"],
+      "region": "The Reach",
+      "type": "castle",
+      "culture": "The Tarlys are stern military men who value martial prowess above all. Randyll Tarly was considered one of the finest generals in the Seven Kingdoms, and his household reflected his rigid, uncompromising nature.",
+      "aliases": []
+    },
+    "place:Nightfort": {
+      "description": "The oldest and largest castle on the Wall, the Nightfort is now an abandoned ruin haunted by terrible legends. Its vast halls echo with stories of the Night's King who took a corpse bride, the Rat Cook who served a guest his own son in a pie, and the Seventy-Nine Sentinels who were entombed alive in the ice. A secret passage -- the Black Gate -- leads through the Wall itself.",
+      "significance": "Though abandoned, the Nightfort's Black Gate provided Bran Stark, Hodor, and the Reeds a crucial passage through the Wall. Its legends also illuminate the deep, dark history of the Night's Watch.",
+      "notableEvents": ["Bran Stark's passage through the Black Gate beneath the Wall", "Sam and Gilly's emergence from the north through the Black Gate"],
+      "notableResidents": [],
+      "region": "The Wall",
+      "type": "ruin",
+      "culture": "The Nightfort represents the Night's Watch at its most ancient and terrible. Its legends serve as cautionary tales about the corruption of duty and the violation of sacred guest right. Even other black brothers feared to man its walls.",
+      "aliases": []
+    },
+    "place:Eastwatch-by-the-Sea": {
+      "description": "The easternmost castle of the Night's Watch perches where the Wall meets the grey waters of the Bay of Seals. Its docks are the Watch's only port, receiving supplies by ship and serving as the embarkation point for ranging parties. The Wall itself ends here in a ragged cliff of ice dropping into cold, choppy waters.",
+      "significance": "Key entry point where Jon Snow's ranging party departed for the mission to capture a wight beyond the Wall. It was also where the Night King's army, led by the undead dragon Viserion, breached the Wall.",
+      "notableEvents": ["Jon Snow's expedition to capture a wight departs from here", "The Night King's army breaches the Wall near Eastwatch using undead Viserion", "Wildlings granted passage through by Jon Snow"],
+      "notableResidents": ["Cotter Pyke (commander)"],
+      "region": "The Wall",
+      "type": "castle",
+      "culture": "Eastwatch's garrison are hardened sailors and fighters who patrol the Bay of Seals. They have more contact with wildling traders than most Watch outposts and tend to be more pragmatic about dealings with the Free Folk.",
+      "aliases": []
+    },
+    "place:Shadow_Tower": {
+      "description": "Guarding the western end of the Wall where it meets the Gorge and the Bridge of Skulls, the Shadow Tower watches over the most mountainous and treacherous approach from the lands beyond. The Skirling Pass through the Frostfangs lies within its patrol range, making it a vital early warning post against wildling incursions from the west.",
+      "significance": "One of three manned castles on the Wall and guardian of its western approaches. Qhorin Halfhand, one of the Watch's most legendary rangers, operated from here.",
+      "notableEvents": ["Qhorin Halfhand's rangings from the Shadow Tower", "Mance Rayder's army passing through the mountains nearby"],
+      "notableResidents": ["Denys Mallister (commander)", "Qhorin Halfhand"],
+      "region": "The Wall",
+      "type": "castle",
+      "culture": "The Shadow Tower's rangers are considered the toughest in the Watch, patrolling some of the most dangerous terrain along the Wall. They are mountaineers as much as warriors.",
+      "aliases": []
+    },
+    "place:Fist_of_the_First_Men": {
+      "description": "A barren, rocky hill rising from the haunted forest beyond the Wall, crowned by a ring of ancient stones placed by the First Men thousands of years ago. The summit offers commanding views of the surrounding wilderness -- which made it an ideal defensive position for the Night's Watch, and a perfect killing ground for the army of the dead.",
+      "significance": "Site of the devastating Battle of the Fist of the First Men, where the White Walkers and their wight army annihilated a large Night's Watch ranging party, marking the return of the Others as a mortal threat to the living.",
+      "notableEvents": ["Battle of the Fist of the First Men -- massacre of Night's Watch rangers by wights", "Discovery of the dragonglass cache buried on the Fist"],
+      "notableResidents": [],
+      "region": "Beyond the Wall",
+      "type": "landmark",
+      "culture": "An ancient site of the First Men, its stone ring suggests it once held ritual significance. Now it is remembered only as a place of slaughter, where the dead proved they were more than legend.",
+      "aliases": ["The Fist"]
+    },
+    "place:Hardhome": {
+      "description": "A ruined settlement on the coast of the Shivering Sea beyond the Wall, Hardhome was once a thriving wildling town before a mysterious catastrophe destroyed it six hundred years ago -- fires burned so bright they were seen from the Wall, and the charred ruins have been shunned ever since. Screams are said to echo from its caves on still nights.",
+      "significance": "Site of the desperate evacuation of wildlings by Jon Snow and the Night's Watch, which became a horrific battle when the Night King and his army of the dead attacked, raising thousands of freshly killed wildlings as wights in one of the story's most terrifying sequences.",
+      "notableEvents": ["Massacre at Hardhome by the White Walkers and wight army", "Jon Snow kills a White Walker with Longclaw (Valyrian steel)", "Night King raises the dead before Jon Snow's eyes"],
+      "notableResidents": [],
+      "region": "Beyond the Wall",
+      "type": "ruin",
+      "culture": "Hardhome was the closest the Free Folk ever came to building a true settlement. Its destruction -- both ancient and recent -- symbolizes the fragility of civilization in the frozen north.",
+      "aliases": []
+    },
+    "place:Craster%27s_Keep": {
+      "description": "A squalid compound of a single timber hall surrounded by a midden heap in the haunted forest beyond the Wall. Craster, a wildling who married his own daughters and sacrificed his sons to the White Walkers, hosted the Night's Watch rangers here with grudging hospitality -- offering shelter in exchange for being left alone with his unspeakable practices.",
+      "significance": "A critical waypoint for Night's Watch rangers beyond the Wall. The mutiny at Craster's Keep after the Battle of the Fist saw Lord Commander Mormont murdered by his own men, plunging the Watch into chaos.",
+      "notableEvents": ["Mutiny and murder of Lord Commander Jeor Mormont", "Revelation that Craster sacrifices his sons to the White Walkers", "Karl Tanner's brief brutal rule and Jon Snow's retaking of the keep"],
+      "notableResidents": ["Craster", "Gilly"],
+      "region": "Beyond the Wall",
+      "type": "landmark",
+      "culture": "Craster lived by his own vile laws, taking each daughter as a wife and offering each son to the cold. The Night's Watch tolerated him because his hall was the only shelter for hundreds of miles.",
+      "aliases": []
+    },
+    "place:Tower_of_Joy": {
+      "description": "A small, lonely tower standing in the red mountains of Dorne near the Prince's Pass. Three stones stacked in a harsh landscape, unremarkable to look at, yet this modest structure sheltered the single most consequential secret in the history of the Seven Kingdoms -- the true parentage of Jon Snow.",
+      "significance": "Where Lyanna Stark died after giving birth to Aegon Targaryen (Jon Snow), attended by Ned Stark who had just fought and defeated the Kingsguard stationed to protect her. The events here set in motion Robert's Rebellion and the entire Targaryen succession crisis.",
+      "notableEvents": ["Ned Stark and Howland Reed fight Arthur Dayne and the Kingsguard", "Death of Lyanna Stark after giving birth to Jon Snow", "Ned's promise to Lyanna"],
+      "notableResidents": ["Lyanna Stark", "Arthur Dayne", "Gerold Hightower"],
+      "region": "Dorne",
+      "type": "landmark",
+      "culture": "A place of grief and secrets. Ned Stark dismantled the tower after Lyanna's death and used the stones to build cairns for the fallen. The tower lives on only in memory and vision.",
+      "aliases": []
+    },
+    "place:Summerhall": {
+      "description": "Once a splendid Targaryen pleasure palace in the Dornish Marches, Summerhall is now a blackened ruin destroyed by a mysterious fire that killed King Aegon V and others. The tragedy of Summerhall -- an attempt to hatch dragon eggs through sorcery gone wrong -- is remembered as one of the great calamities of the Targaryen dynasty. Rhaegar Targaryen was born here that same night.",
+      "significance": "The site of a devastating fire that killed King Aegon V Targaryen and shaped the succession of the Iron Throne. Rhaegar Targaryen was deeply moved by the ruins and often visited to play his harp in solitude.",
+      "notableEvents": ["The Tragedy of Summerhall -- fire kills King Aegon V", "Birth of Rhaegar Targaryen on the same night", "Rhaegar's pilgrimages to play his harp among the ruins"],
+      "notableResidents": ["Aegon V Targaryen (deceased here)", "Rhaegar Targaryen (born here)"],
+      "region": "The Stormlands",
+      "type": "ruin",
+      "culture": "Summerhall was meant to be a retreat from the burdens of kingship, a place of beauty and ease. Its destruction transformed it into a symbol of Targaryen tragedy and the dangers of reaching for power through fire and magic.",
+      "aliases": []
+    },
+    "place:Valyria": {
+      "description": "Once the center of the greatest civilization the world has ever known, Valyria is now a shattered, smoking wasteland of twisted stone and poisoned air. The Doom -- a cataclysm of volcanic eruptions and seismic upheaval -- shattered the Valyrian peninsula into a chain of volcanic islands shrouded in eternal grey haze. Demons are said to walk its ruins, and no ship that sails into the Smoking Sea returns.",
+      "significance": "The ancestral homeland of the Targaryens and the source of dragons, Valyrian steel, and the greatest magic the world has ever known. Its destruction reshaped the entire political landscape of the known world and elevated the Targaryens from minor dragonlords to the rulers of Westeros.",
+      "notableEvents": ["The Doom of Valyria -- destruction of the Freehold", "Jorah Mormont and Tyrion Lannister sail through its ruins and encounter Stone Men"],
+      "notableResidents": [],
+      "region": "Essos",
+      "type": "ruin",
+      "culture": "Valyrian culture was built on dragonlords, blood magic, and slave labor on a massive scale. Their engineering, metallurgy, and sorcery have never been matched. What remains are ruins, legends, and the Valyrian steel blades scattered across the world -- each one priceless.",
+      "aliases": ["The Freehold of Valyria", "Old Valyria"]
+    },
+    "place:Lys": {
+      "description": "A verdant island city in the Narrow Sea famed for its pleasure houses, its perfumes, and the extraordinary beauty of its people. The Lyseni claim the purest Valyrian blood outside the Targaryens, and their fair hair and pale eyes lend credence to the boast. The city thrives on the trade in luxury goods, poisons, and the services of its renowned pillow houses.",
+      "significance": "A powerful Free City whose political intrigues often ripple across the Narrow Sea. Varys was reportedly mutilated by a sorcerer here, and Lyseni pirates and sellswords feature in conflicts throughout the known world.",
+      "notableEvents": ["Varys's childhood mutilation by a sorcerer", "Various Lyseni involvement in Westerosi conflicts as mercenaries"],
+      "notableResidents": ["Salladhor Saan (pirate prince)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Lyseni culture is hedonistic and mercantile. The city is famous for its pleasure houses, its love potions (the tears of Lys being a legendary poison), and its slave markets. Beauty is prized above all.",
+      "aliases": []
+    },
+    "place:Myr": {
+      "description": "A Free City renowned throughout the known world for its artisans, particularly its glassmakers and lens-grinders. Myrish lenses are prized from Westeros to Yi Ti, and Myrish lace and tapestries adorn the halls of every lord who can afford them. The city sits on the coast of the Sea of Myrth, wealthy from trade and craft.",
+      "significance": "A major trade partner with Westeros whose goods -- especially far-eyes (telescopes) and crossbows -- appear throughout the story. Myrish sellsword companies frequently fight in the wars of the Free Cities and beyond.",
+      "notableEvents": ["Production of the far-eyes used by characters throughout the series", "Frequent involvement in the Disputed Lands wars"],
+      "notableResidents": ["Thoros of Myr (originally from here)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Myrish culture values craft and precision. The city's artisans are the finest in the world, and their guilds wield enormous economic power. Myrish lace, Myrish glass, and Myrish crossbows are luxury exports known across two continents.",
+      "aliases": []
+    },
+    "place:Tyrosh": {
+      "description": "A Free City perched on an island at the mouth of the Stepstones, Tyrosh is known for its dye-makers, its sellswords, and the flamboyant fashion sense of its people, who dye their hair and beards in every color of the rainbow. The city controls a lucrative trade in dyes and maintains a powerful fleet to guard its interests in the Stepstones.",
+      "significance": "A significant Free City whose political machinations and mercenary companies frequently affect Westerosi affairs. Daario Naharis hailed from Tyrosh, as did several notable sellsword captains.",
+      "notableEvents": ["Frequent wars over the Stepstones and Disputed Lands", "Origin of numerous sellsword companies"],
+      "notableResidents": ["Daario Naharis (originally from here)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Tyroshi are flamboyant and warlike. Their love of colorful dyed hair and beards makes them instantly recognizable, and their sellsword companies are among the fiercest in Essos. Trade in dyes, slaves, and mercenary contracts fuels their economy.",
+      "aliases": []
+    },
+    "place:Norvos": {
+      "description": "A Free City of the interior perched above the Noyne river, Norvos is ruled by its bearded priests who keep three great bells whose names are said in whisper. The city straddles two levels -- a hilltop citadel of the religious elite and a lower city of merchants and laborers. Its people are austere compared to other Free Cities, shaped by the mysterious faith of their priests.",
+      "significance": "Notable as the birthplace of Mellario, wife of Doran Martell, whose unhappy marriage influenced Dornish politics. Norvoshi culture and religion add to the rich tapestry of Essosi civilization.",
+      "notableEvents": ["Mellario of Norvos's marriage to Doran Martell and subsequent estrangement"],
+      "notableResidents": ["Mellario of Norvos"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Norvoshi culture is shaped by its enigmatic priestly order. Women must veil themselves in public, men shave their heads but grow long mustaches, and the three great bells rule the rhythms of daily life. The priests keep their rituals secret from outsiders.",
+      "aliases": []
+    },
+    "place:Qohor": {
+      "description": "Deep in the vast Forest of Qohor, this Free City is famous for two things: the finest smiths in the world -- the only ones who can rework Valyrian steel -- and its devotion to the Black Goat, a dark deity that demands daily blood sacrifice. The city's gates are guarded by Unsullied warriors, a tradition born from the legendary defense where three thousand Unsullied held against twenty-five thousand Dothraki.",
+      "significance": "The only place in the known world where smiths can rework Valyrian steel, making Qohor crucial to anyone seeking to reforge these priceless blades. Tywin Lannister had Ice reforged here into two swords.",
+      "notableEvents": ["The legendary stand of 3,000 Unsullied against 25,000 Dothraki", "Reforging of Valyrian steel blades including Ned Stark's Ice into Oathkeeper and Widow's Wail"],
+      "notableResidents": ["Tobho Mott (trained here)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Qohor's culture is dark and secretive. The Black Goat demands blood, and the temple's red-stained altar is never dry. Despite this grim religion, the city's smiths are artists without peer, and their mastery of Valyrian steel makes them invaluable to the powerful.",
+      "aliases": ["The City of Sorcerers"]
+    },
+    "place:Lorath": {
+      "description": "The most remote and least powerful of the Free Cities, Lorath huddles on a cluster of islands in the Shivering Sea, its people keeping largely to themselves. The city's mazelike architecture reflects its founding by a mysterious cult of maze-makers, and the Lorathi speak in a distinctive third-person manner that sets them apart from all other Essosi.",
+      "significance": "Notable primarily as the homeland of Jaqen H'ghar, the enigmatic Faceless Man who set Arya Stark on her path. The Lorathi speech pattern -- referring to oneself as 'a man' -- is Jaqen's signature.",
+      "notableEvents": ["Origin of Jaqen H'ghar"],
+      "notableResidents": ["Jaqen H'ghar (originally from here)"],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Lorathi culture is insular and peculiar. The distinctive habit of speaking in the third person -- 'a man' instead of 'I' -- reflects their founding philosophy of selflessness. The city's mazes, both physical and metaphorical, define its character.",
+      "aliases": []
+    },
+    "place:Starfall": {
+      "description": "The ancestral seat of House Dayne sits on an island at the mouth of the Torrentine in western Dorne, a pale castle of white stone that catches the starlight. Its lords carry the name of one of the most storied houses in Westeros, famous for their ancestral sword Dawn -- forged from a fallen star -- which may only be wielded by a knight worthy of the title Sword of the Morning.",
+      "significance": "Home of the legendary Arthur Dayne, the greatest knight of his age, who died at the Tower of Joy protecting Lyanna Stark. The mystery of the sword Dawn and the title Sword of the Morning weave through the deepest lore of the series.",
+      "notableEvents": ["Ned Stark returns Dawn to Starfall after the Tower of Joy", "Ashara Dayne's suicide by throwing herself from the tower"],
+      "notableResidents": ["Arthur Dayne", "Ashara Dayne", "Edric Dayne"],
+      "region": "Dorne",
+      "type": "castle",
+      "culture": "The Daynes are an ancient house with Valyrian features despite no known Valyrian blood -- their purple eyes and silver hair predate the dragonlords. Their culture blends Dornish passion with an almost mystical reverence for the sword Dawn and the title it bestows.",
+      "aliases": []
+    },
+    "place:Yronwood": {
+      "description": "The largest castle in Dorne, Yronwood guards the Boneway -- the main land route into Dorne through the Red Mountains. The Yronwoods style themselves the Bloodroyal, tracing their line to the ancient High Kings of Dorne who ruled before Nymeria's arrival, and their pride and power make them the Martells' most potent rivals within their own kingdom.",
+      "significance": "Seat of the most powerful Dornish house after the Martells, whose ambitions and rivalries shape Dornish politics. Quentyn Martell was fostered here, and the Yronwoods' resentment of Martell supremacy is a constant undercurrent.",
+      "notableEvents": ["Quentyn Martell fostered at Yronwood", "Historical rivalry with House Martell for supremacy in Dorne"],
+      "notableResidents": ["Anders Yronwood"],
+      "region": "Dorne",
+      "type": "castle",
+      "culture": "The Yronwoods are proud, martial, and ancient. They remember their lineage as kings and consider themselves equal or superior to the Martells. Their control of the Boneway makes them the guardians of Dorne's most important land border.",
+      "aliases": []
+    },
+    "place:Water_Gardens": {
+      "description": "A palace of pools, fountains, and shaded terraces built beside the sea near Sunspear, the Water Gardens were created by a Martell prince for his Targaryen bride. Children of every station -- noble and common alike -- splash together in the pools, a tradition that embodies the unique Dornish belief in equality. It is here that the ailing Doran Martell retreats to watch and plan.",
+      "significance": "Prince Doran Martell's preferred residence where he conceals his true plans behind a facade of inaction. The Water Gardens represent his patient, long-game approach to vengeance for the murder of his sister Elia.",
+      "notableEvents": ["Doran Martell reveals his secret plan for Targaryen restoration", "The Sand Snakes' confrontation with Doran"],
+      "notableResidents": ["Doran Martell", "Areo Hotah"],
+      "region": "Dorne",
+      "type": "castle",
+      "culture": "The Water Gardens embody the finest Dornish ideals -- children of lords and fishermen play together, and the gentle sound of fountains encourages patience and reflection. It is a place of beauty that masks the steel beneath Doran Martell's gentle exterior.",
+      "aliases": []
+    },
+    "place:Blackhaven": {
+      "description": "A strong castle in the Dornish Marches held by House Dondarrion, whose lightning-bolt sigil flies above walls that have weathered countless Dornish raids over the centuries. The Lords of Blackhaven are marcher lords -- frontier warriors charged with defending the border, and their martial tradition produced the famous Beric Dondarrion.",
+      "significance": "Seat of House Dondarrion, whose lord Beric was sent by Ned Stark to bring the Mountain to justice and became the undying leader of the Brotherhood Without Banners, dying and being resurrected six times by the Lord of Light.",
+      "notableEvents": ["Beric Dondarrion rides out to bring Gregor Clegane to justice", "The founding of the Brotherhood Without Banners"],
+      "notableResidents": ["Beric Dondarrion"],
+      "region": "The Stormlands",
+      "type": "castle",
+      "culture": "The marcher lords of the Stormlands are perpetual border warriors, hardened by generations of conflict with Dorne. Their castles are built for war, and their lords earn their honors on the frontier.",
+      "aliases": []
+    },
+    "place:Nightsong": {
+      "description": "A fortress of the Dornish Marches held by House Caron, Nightsong guards one of the passes through the Red Mountains. The Carons style themselves Lords of the Marches, and their castle is said to ring with music -- for the family has a long tradition of minstrelsy alongside their martial duties.",
+      "significance": "A key Stormlands castle whose strategic position in the Marches makes it essential for border defense. During the War of the Five Kings, it was seized by forces loyal to the Lannisters.",
+      "notableEvents": ["Seizure during the War of the Five Kings", "Historical border conflicts with Dorne"],
+      "notableResidents": ["Bryce Caron"],
+      "region": "The Stormlands",
+      "type": "castle",
+      "culture": "The Carons combine warrior tradition with an unusual love of song and music, making Nightsong unique among marcher castles. Their hall rings with ballads even as their walls bristle with defenses.",
+      "aliases": []
+    },
+    "place:Runestone": {
+      "description": "An ancient fortress of dark stone carved with runes of the First Men, Runestone is the seat of House Royce -- one of the oldest and most powerful families in the Vale. The Bronze Kings of old once ruled a vast domain from here, and their descendants still carry bronze armor inscribed with protective runes into battle.",
+      "significance": "Seat of House Royce, whose members play key roles throughout the story. Waymar Royce was among the first to encounter the White Walkers, and Yohn Royce became a critical political player in the Vale.",
+      "notableEvents": ["Waymar Royce slain by White Walkers in the prologue", "Yohn Royce's political maneuvering in the Vale"],
+      "notableResidents": ["Yohn Royce", "Waymar Royce"],
+      "region": "The Vale of Arryn",
+      "type": "castle",
+      "culture": "The Royces are proud descendants of the First Men who still carry the runic traditions of their ancestors. Their bronze armor is ancient and ceremonial, a link to a time before the Andals when the First Men ruled the Vale.",
+      "aliases": []
+    },
+    "place:Gulltown": {
+      "description": "The largest port in the Vale of Arryn, Gulltown sits at the head of a sheltered bay, its busy docks handling trade from across the Narrow Sea. The Graftons who hold it are wealthy from commerce, and the city is the Vale's primary connection to the outside world -- a bustling, mercantile counterpoint to the isolated mountain fastnesses of the interior.",
+      "significance": "A key port whose control determines the Vale's access to trade and communication. During Robert's Rebellion, the Battle of Gulltown was one of the first engagements when loyalist forces tried to prevent Robert Baratheon from reaching the North.",
+      "notableEvents": ["Battle of Gulltown during Robert's Rebellion", "Petyr Baelish's early financial scheming as a customs officer here"],
+      "notableResidents": ["Gerold Grafton"],
+      "region": "The Vale of Arryn",
+      "type": "city",
+      "culture": "Gulltown is the Vale's cosmopolitan heart -- a trading city where merchants, sailors, and adventurers mix freely. It contrasts sharply with the isolated, traditional mountain culture of the interior Vale.",
+      "aliases": []
+    },
+    "place:Ten_Towers": {
+      "description": "The seat of House Harlaw on Great Wyk in the Iron Islands, Ten Towers is notable as the home of Rodrik Harlaw -- the Reader -- the most learned man in the Iron Islands. Its ten towers of dark stone overlook the grey sea, and within its walls, one room stands apart from all others in the Islands: a library.",
+      "significance": "Home of Rodrik the Reader, uncle to Asha Greyjoy, who represents the intellectual counterpoint to the Iron Islands' warrior culture. His counsel for peace and alliance was tragically ignored during the Kingsmoot.",
+      "notableEvents": ["Asha Greyjoy seeks counsel before the Kingsmoot", "Rodrik the Reader advocates for peace at the Kingsmoot"],
+      "notableResidents": ["Rodrik Harlaw"],
+      "region": "Iron Islands",
+      "type": "castle",
+      "culture": "An anomaly in the Iron Islands, Ten Towers houses a lord who reads books rather than reaving. Rodrik Harlaw is mocked by some Ironborn for his learning, but his wisdom is respected by the more thoughtful among them.",
+      "aliases": []
+    },
+    "place:Oldstones": {
+      "description": "The crumbling ruins of a once-proud castle atop a hill overlooking the Blue Fork of the Trident, Oldstones was the seat of the ancient Mudd kings -- the last First Men to rule the Riverlands before the Andals came. Nothing remains but tumbled walls, broken towers, and a single intact sepulchre where Rhaegar Targaryen once played his harp and wept.",
+      "significance": "A place of melancholy beauty that embodies the theme of lost glory. Robb Stark secretly married Jeyne Westerling here, a decision that would cost him the Frey alliance and ultimately his life.",
+      "notableEvents": ["Robb Stark's secret marriage to Jeyne Westerling", "Tom o' Sevens sings Jenny's Song here", "Rhaegar Targaryen played his harp among the ruins"],
+      "notableResidents": [],
+      "region": "The Riverlands",
+      "type": "ruin",
+      "culture": "Oldstones is a haunted place of memory and loss. The song 'Jenny of Oldstones' -- about a prince who gave up his crown for a common woman -- resonates through the history of Westeros as a tale of love and sacrifice.",
+      "aliases": []
+    },
+    "place:High_Heart": {
+      "description": "A lonely hilltop in the Riverlands crowned by the stumps of thirty-one weirwood trees, cut down by the Andals thousands of years ago. A tiny old woman -- the Ghost of High Heart -- haunts the hill, exchanging prophetic dreams for the songs of Tom o' Sevens. The air here crackles with old magic.",
+      "significance": "A deeply mystical location where the Ghost of High Heart delivers cryptic prophecies that foreshadow major events including the Red Wedding, the Purple Wedding, and other pivotal moments in the story.",
+      "notableEvents": ["Arya and the Brotherhood Without Banners receive prophecies here", "The Ghost of High Heart's visions of the Red Wedding and Purple Wedding"],
+      "notableResidents": ["The Ghost of High Heart"],
+      "region": "The Riverlands",
+      "type": "landmark",
+      "culture": "High Heart is sacred to the Children of the Forest and those who keep the old ways. The weirwood stumps weep red sap, and the hill is avoided by the pious and the fearful alike. Only those who seek forbidden knowledge climb its slopes.",
+      "aliases": []
+    },
+    "place:Quiet_Isle": {
+      "description": "A tidal island in the Bay of Crabs where the brothers of a small monastic order tend their gardens, brew mead, and nurse the wounded back to health in silence. The island is accessible only at low tide, and its tranquil atmosphere offers a stark contrast to the war-ravaged Riverlands surrounding it. A massive warhorse grazes contentedly in its pastures.",
+      "significance": "Where the Elder Brother suggests to Brienne that the Hound is dead -- yet the presence of Sandor Clegane's horse Stranger hints that the man himself may have found peace here. It represents the possibility of redemption and new beginnings.",
+      "notableEvents": ["Brienne of Tarth visits seeking the Hound", "The Elder Brother's speech about death and rebirth", "Sandor Clegane's implied recovery (the Gravedigger theory)"],
+      "notableResidents": ["The Elder Brother", "The Gravedigger"],
+      "region": "The Riverlands",
+      "type": "landmark",
+      "culture": "The brothers of the Quiet Isle have taken vows of silence and dedicate themselves to peaceful labor. Many are former soldiers seeking to atone for violence. The island is a sanctuary from the endless wars of the Riverlands.",
+      "aliases": []
+    },
+    "place:Maidenpool": {
+      "description": "A port town on the Bay of Crabs in the Riverlands, Maidenpool takes its name from the legendary pool where Florian the Fool first spied Jonquil bathing. The town has been battered by the War of the Five Kings, and the castle above it -- held by House Mooton -- bears the scars of multiple sieges.",
+      "significance": "A frequent waypoint for characters traveling through the Riverlands by sea. Brienne of Tarth passed through here in her search for Sansa Stark, and the town's woes illustrate the devastating toll of the war on common folk.",
+      "notableEvents": ["Brienne of Tarth's passage during her quest", "Multiple sieges during the War of the Five Kings"],
+      "notableResidents": ["William Mooton"],
+      "region": "The Riverlands",
+      "type": "town",
+      "culture": "A once-prosperous port town reduced to misery by war. The legend of Florian and Jonquil gives it a romantic reputation that clashes bitterly with its present reality of burned buildings and desperate refugees.",
+      "aliases": []
+    },
+    "place:Saltpans": {
+      "description": "A small Riverlands port at the mouth of the Trident, Saltpans became infamous when raiders -- wearing the Hound's stolen helm -- sacked the town in an orgy of violence that shocked even war-hardened Westeros. The town's modest sept and harbor were devastated, and the atrocity drew Brienne of Tarth into the hunt for the raiders.",
+      "significance": "The sack of Saltpans by Rorge wearing the Hound's helm was one of the most brutal civilian massacres of the war, and it spurred Brienne's continued pursuit of justice in the war-torn Riverlands.",
+      "notableEvents": ["Sack of Saltpans by Rorge and other outlaws", "Brienne of Tarth's pursuit of the raiders"],
+      "notableResidents": [],
+      "region": "The Riverlands",
+      "type": "town",
+      "culture": "A simple fishing and salt-harvesting community whose people had no part in the wars of the great lords but suffered the worst of their consequences.",
+      "aliases": []
+    },
+    "place:Darry": {
+      "description": "A modest castle in the Riverlands held by the diminished House Darry, whose lords once served as faithful retainers to House Targaryen. The castle's walls still bore a faded mural of the Trident's battle -- a reminder of the house's doomed loyalty to the dragonlords.",
+      "significance": "Scene of the early confrontation between the Starks and Lannisters when Arya's direwolf Nymeria bit Joffrey. The incident at Darry foreshadowed the coming war between the two houses.",
+      "notableEvents": ["Incident between Arya, Joffrey, and Nymeria along the Trident near Darry", "Lady the direwolf executed on Cersei's orders"],
+      "notableResidents": ["The Darry family (diminished)"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "House Darry's loyalty to the Targaryens cost them dearly after Robert's Rebellion. The house was reduced to near-insignificance, a cautionary tale about the price of backing the losing side.",
+      "aliases": []
+    },
+    "place:Duskendale": {
+      "description": "A port town on the coast of the Crownlands northeast of King's Landing, Duskendale was once a thriving rival to the capital before Aegon's Conquest. The Defiance of Duskendale -- when its lord imprisoned the Mad King Aerys -- was a pivotal event that accelerated Aerys's descent into paranoia and madness.",
+      "significance": "The Defiance of Duskendale was the catalyst for the Mad King's final spiral into insanity. His imprisonment here transformed him from an eccentric king into a genuinely dangerous tyrant, setting the stage for Robert's Rebellion.",
+      "notableEvents": ["The Defiance of Duskendale -- imprisonment of King Aerys II", "Barristan Selmy's legendary solo rescue of the Mad King"],
+      "notableResidents": ["House Darklyn (destroyed)", "House Rykker (current holders)"],
+      "region": "The Crownlands",
+      "type": "town",
+      "culture": "Once a proud trading port that rivaled King's Landing, Duskendale has never recovered from the Defiance and the destruction of House Darklyn. It serves as a reminder that defying the Iron Throne carries the ultimate price.",
+      "aliases": []
+    },
+    "place:Lhazar": {
+      "description": "A region of the Dothraki Sea inhabited by the Lhazareen -- peaceful shepherds whom the Dothraki call the Lamb Men and raid mercilessly. Their simple mud-brick towns dot the brown grasslands, and their people endure a cycle of violence from the horse lords that has lasted generations.",
+      "significance": "Where Daenerys first attempted to protect the innocent from Dothraki violence, ordering the Lhazareen women saved from rape. The witch Mirri Maz Duur -- a Lhazareen healer -- repaid this mercy with betrayal, costing Daenerys her husband and son.",
+      "notableEvents": ["Khal Drogo's raid and Daenerys's intervention to protect women", "Mirri Maz Duur's betrayal -- killing Drogo and Rhaego", "Daenerys's funeral pyre and the birth of the dragons"],
+      "notableResidents": ["Mirri Maz Duur"],
+      "region": "Essos",
+      "type": "region",
+      "culture": "The Lhazareen are gentle shepherds and healers who worship a god called the Great Shepherd. Their pacifism makes them perpetual victims of the Dothraki, yet their knowledge of healing arts is deep and sometimes dark.",
+      "aliases": ["Land of the Lamb Men"]
+    },
+    "place:Sorrows": {
+      "description": "A stretch of the Rhoyne river shrouded in perpetual grey mist, where the ruins of the ancient Rhoynar civilization crumble into the water. The broken palaces and toppled statues loom from the fog, and the Stone Men -- victims of greyscale driven mad by the disease -- haunt the bridges and waterways, attacking any who dare pass through.",
+      "significance": "Tyrion Lannister and Jorah Mormont passed through the Sorrows on their journey to Daenerys, and Jorah contracted greyscale here from a Stone Man's touch -- a death sentence he carried in secret.",
+      "notableEvents": ["Jorah Mormont contracts greyscale from a Stone Man", "Tyrion nearly drowned by Stone Men", "Passage through the ancient Rhoynar ruins"],
+      "notableResidents": ["The Stone Men"],
+      "region": "Essos",
+      "type": "ruin",
+      "culture": "Once the heart of the Rhoynar river civilization, the Sorrows are now a place of disease and despair. The water magic of the Rhoynar -- who called down a curse of greyscale upon the Valyrians -- seems to linger in the mists.",
+      "aliases": ["The Sorrows"]
+    },
+    "place:New_Ghis": {
+      "description": "Built on an island in the Gulf of Grief, New Ghis is a city that clings to the memory of the ancient Ghiscari Empire destroyed by Valyria thousands of years ago. Its legions train in the old style, its citizens wear the tokars of their ancestors, and its politics are driven by resentment of both Valyria's memory and Daenerys's disruption of the slave trade.",
+      "significance": "A power in Slaver's Bay that opposed Daenerys's liberation of the slave cities. New Ghis contributed legions to the coalition fighting against Meereen, seeking to preserve the institution of slavery.",
+      "notableEvents": ["Opposition to Daenerys's anti-slavery campaign", "Contributing forces to the siege of Meereen"],
+      "notableResidents": [],
+      "region": "Essos",
+      "type": "city",
+      "culture": "New Ghis is obsessed with its ancient heritage, modeling its legions on the old Ghiscari style. The city's people are proud but backward-looking, more interested in reclaiming past glory than building a new future.",
+      "aliases": []
+    },
+    "place:Evenfall_Hall": {
+      "description": "The seat of House Tarth on the island of Tarth -- the Sapphire Isle -- off the coast of the Stormlands. The island earns its name not from gemstones but from the stunning blue of its surrounding waters. Evenfall Hall overlooks these sapphire seas, and the castle is home to the house that produced one of the truest knights in all the Seven Kingdoms.",
+      "significance": "Homeland of Brienne of Tarth, the Maid of Tarth, whose journey from mocked outsider to honored knight is one of the most compelling arcs in the story. The island's beauty contrasts with the cruelty Brienne faced for defying gender expectations.",
+      "notableEvents": ["Brienne's departure to serve Renly Baratheon", "Jaime Lannister's lie about 'sapphire mines' to save Brienne"],
+      "notableResidents": ["Selwyn Tarth", "Brienne of Tarth"],
+      "region": "The Stormlands",
+      "type": "castle",
+      "culture": "Tarth is known for its natural beauty and the honor of its lords. The island's people are loyal to the Baratheons and the crown, and their most famous daughter -- Brienne -- embodies their ideals of duty and honor, even when the world mocks her for it.",
+      "aliases": ["The Sapphire Isle"]
+    },
+    "place:Greenstone": {
+      "description": "The seat of House Estermont on an island in the Stormlands, Greenstone is a modest fortress on a verdant island notable primarily for its connection to the Baratheon dynasty -- the Estermonts are maternal kin to Robert, Stannis, and Renly Baratheon.",
+      "significance": "Ancestral home of the Baratheon brothers' mother, making the Estermonts close kin to the royal house. The castle saw political maneuvering during the War of the Five Kings as its lords chose which Baratheon to support.",
+      "notableEvents": ["Estermont involvement in the War of the Five Kings"],
+      "notableResidents": ["Eldon Estermont"],
+      "region": "The Stormlands",
+      "type": "castle",
+      "culture": "The Estermonts are a stolid Stormlander house with close blood ties to the Baratheons. Their island seat is modest but well-defended, and their loyalty has been tested by the competing claims of their royal cousins.",
+      "aliases": []
+    },
+    "place:Harvest_Hall": {
+      "description": "The seat of House Selmy in the Stormlands, a castle whose name evokes the agricultural wealth of the Dornish Marches. The Selmys are a respected knightly house whose greatest son -- Barristan the Bold -- became Lord Commander of the Kingsguard and one of the most legendary warriors in Westerosi history.",
+      "significance": "Home of Barristan Selmy, whose storied career as a knight spanned the reigns of multiple kings and whose service to Daenerys Targaryen in Meereen brought his story full circle.",
+      "notableEvents": ["Barristan Selmy's youth and early feats of arms", "The Selmy lands during the War of the Five Kings"],
+      "notableResidents": ["Barristan Selmy"],
+      "region": "The Stormlands",
+      "type": "castle",
+      "culture": "House Selmy exemplifies the knightly tradition of the Stormlands. Barristan's legendary honor and skill at arms are the family's greatest pride, and Harvest Hall benefits from the reflected glory of his name.",
+      "aliases": []
+    },
+    "place:Barrowton": {
+      "description": "The seat of House Dustin in the western North, Barrowton sits among the great barrows -- ancient burial mounds of the First Kings who ruled before the Starks unified the North. The town is the largest settlement in the Barrowlands, and the Great Barrow at its center is said to hold the grave of the First King himself.",
+      "significance": "Home of Lady Barbrey Dustin, whose bitter hatred of the Starks -- born of Ned's failure to return her husband's bones from the Tower of Joy -- made her a dangerous figure during the Bolton occupation of the North.",
+      "notableEvents": ["Lady Dustin's collaboration with the Boltons", "Barbrey Dustin's bitter speech about Ned Stark and the Starks' treatment of her husband"],
+      "notableResidents": ["Barbrey Dustin"],
+      "region": "The North",
+      "type": "town",
+      "culture": "The Barrowlands are steeped in the most ancient Northern traditions. The great burial mounds remind every inhabitant that kings walked here before the Starks, and the memory of the First Men runs deeper here than almost anywhere else.",
+      "aliases": []
+    },
+    "place:Torrhen%27s_Square": {
+      "description": "A fortress in the western North held by House Tallhart, Torrhen's Square is named for the square tower at its center. Its position in the Wolfswood makes it a target for any invader approaching from the coast, and its capture by the Ironborn was a key element of Theon Greyjoy's ill-fated campaign.",
+      "significance": "Captured by Dagmer Cleftjaw as a diversion during Theon's seizure of Winterfell. The castle's fall drew the Stark garrison away from Winterfell, enabling Theon's audacious strike.",
+      "notableEvents": ["Ironborn capture as part of Theon Greyjoy's strategy", "Garrison drawn away from Winterfell enabling Theon's attack"],
+      "notableResidents": ["Helman Tallhart", "Benfred Tallhart"],
+      "region": "The North",
+      "type": "castle",
+      "culture": "The Tallharts are reliable Northern bannermen, steady and unpretentious. Their castle is functional rather than grand, built to withstand the region's harsh climate and occasional Ironborn raids.",
+      "aliases": []
+    },
+    "place:Mole%27s_Town": {
+      "description": "A small village south of Castle Black whose most notable feature is not what stands above ground but what lies below -- a network of underground tunnels and cellars where the true life of the village takes place, including a brothel that the Night's Watch men visit in flagrant violation of their vows.",
+      "significance": "The closest settlement to Castle Black and a constant temptation for the men of the Night's Watch. It was devastated during the wildling attack on the Wall, its people either killed or driven to shelter at Castle Black.",
+      "notableEvents": ["Wildling raid on Mole's Town by Tormund and Ygritte's warband", "Gilly sheltered here before the attack", "Night's Watch brothers' illicit visits"],
+      "notableResidents": ["Gilly (temporarily)"],
+      "region": "The Wall",
+      "type": "town",
+      "culture": "Mole's Town exists to serve the needs the Night's Watch cannot officially acknowledge. Its underground tunnels provide warmth and secrecy, and its population is a mix of hardy frontier folk and those who profit from the Watch's loneliness.",
+      "aliases": []
+    },
+    "place:Whitetree": {
+      "description": "An abandoned wildling village beyond the Wall, distinguished by an enormous weirwood tree at its center whose carved face is a gaping mouth large enough for a child to stand in. When the Night's Watch ranging party found it empty, with no sign of where the inhabitants went, it was an early warning that something terrible was gathering in the far north.",
+      "significance": "One of the first signs that the wildlings were abandoning their settlements and gathering under Mance Rayder. The empty village's eerie silence foreshadowed the apocalyptic threat building beyond the Wall.",
+      "notableEvents": ["Night's Watch ranging party finds the village abandoned", "Early sign of Mance Rayder gathering the wildlings"],
+      "notableResidents": [],
+      "region": "Beyond the Wall",
+      "type": "town",
+      "culture": "A typical Free Folk settlement centered on a weirwood heart tree. The wildlings who lived here worshipped the Old Gods and lived simple, brutal lives beyond the reach of any king's law.",
+      "aliases": []
+    },
+    "place:Nagga%27s_Hill": {
+      "description": "On the windswept shores of Old Wyk in the Iron Islands, the petrified ribs of the sea dragon Nagga arch from the ground like the bones of a cathedral built by giants. Here the Grey King slew Nagga and warmed his hall with her living fire, or so the legends say. It is the holiest site in the Iron Islands, where Kingsmoots have been held since the dawn of the Ironborn.",
+      "significance": "Sacred site where the Ironborn held their Kingsmoot to choose a new king after Balon Greyjoy's death. Euron Greyjoy won the crown here with promises of dragons and conquest that would change the course of the war.",
+      "notableEvents": ["The Kingsmoot that crowned Euron Greyjoy", "Asha Greyjoy's claim for the throne rejected", "Historical site of ancient Ironborn kings"],
+      "notableResidents": [],
+      "region": "Iron Islands",
+      "type": "landmark",
+      "culture": "Nagga's Hill is the spiritual center of Ironborn civilization. The Drowned God's priests consecrate new kings here, and the bones of the sea dragon connect the present to a mythic past of sea monsters and Grey Kings.",
+      "aliases": []
+    },
+    "place:Vaes_Tolorro": {
+      "description": "A dead city in the Red Waste of Essos, its crumbling walls and dried fountains offering meager shelter in an otherwise merciless landscape. When Daenerys's starving khalasar stumbled upon it after crossing the Red Waste, the city's single functioning well and scattered fruit trees were all that stood between them and death.",
+      "significance": "A crucial rest stop where Daenerys's depleted khalasar recovered after the punishing crossing of the Red Waste. From here, she sent riders in three directions seeking civilization, which eventually led her to Qarth.",
+      "notableEvents": ["Daenerys's khalasar finds water and shelter after the Red Waste crossing", "Scouts dispatched to find allies and a path forward"],
+      "notableResidents": [],
+      "region": "Essos",
+      "type": "ruin",
+      "culture": "Whatever civilization built Vaes Tolorro has been lost to the sands of time. The Dothraki call it the City of Bones, and it serves as a grim reminder of how quickly the desert reclaims what man has built.",
+      "aliases": ["The City of Bones"]
+    },
+    "place:Mantarys": {
+      "description": "A city on the demon road between Volantis and Meereen, Mantarys has a foul reputation for breeding monsters and deformity. Travelers avoid it when possible, and those who must pass through speak of twisted inhabitants and dark practices. The city sits in the shadow of Valyria's destruction, and the corruption of the land seems to have seeped into its people.",
+      "significance": "A waypoint on the overland route to Meereen that most travelers -- and armies -- prefer to avoid. Its sinister reputation adds to the sense of danger in the eastern reaches of Essos.",
+      "notableEvents": ["Various armies forced to choose between the demon road through Mantarys or the sea route"],
+      "notableResidents": [],
+      "region": "Essos",
+      "type": "city",
+      "culture": "Mantarys is shunned by the wider world. Its people are said to be twisted by the lingering effects of the Doom, and the city's reputation for producing deformed offspring makes it a place of horror in Essosi folklore.",
+      "aliases": ["The City of Monsters"]
+    },
+    "place:Selhorys": {
+      "description": "A walled town on the Rhoyne downstream from Volantis, Selhorys serves as a trading post and waystation along the great river. Its markets bustle with merchants, and the town's brothels and inns cater to travelers making their way along the Mother Rhoyne.",
+      "significance": "A stop on Tyrion and Jorah's journey toward Daenerys, where Jorah captured Tyrion to bring him to the Dragon Queen. The town represents the vast network of river trade that sustains eastern Essos.",
+      "notableEvents": ["Jorah Mormont captures Tyrion Lannister", "Tyrion's journey along the Rhoyne"],
+      "notableResidents": [],
+      "region": "Essos",
+      "type": "town",
+      "culture": "A river trading town that lives and dies by the commerce flowing along the Rhoyne. Its culture is a mix of Volantene influence and Rhoynar heritage, and its people are pragmatic merchants and boatmen.",
+      "aliases": []
+    },
+    "place:Planky_Town": {
+      "description": "A floating shanty town at the mouth of the Greenblood river in Dorne, built on rafts and houseboats lashed together into a ramshackle but vibrant community. The orphans of the Greenblood -- descendants of the Rhoynar who refused to give up their river ways -- live here on their pole boats, trading, fishing, and keeping alive the memories of Mother Rhoyne.",
+      "significance": "Dorne's main port for trade from across the Narrow Sea, and home to the orphans of the Greenblood who preserve Rhoynish culture in its purest form. Arianne Martell plotted to smuggle Myrcella through here.",
+      "notableEvents": ["Arianne Martell's plot to crown Myrcella involved passage through here", "Trade hub connecting Dorne to Essos"],
+      "notableResidents": ["The orphans of the Greenblood"],
+      "region": "Dorne",
+      "type": "town",
+      "culture": "The orphans of the Greenblood are the last true Rhoynar, living on the water as their ancestors did along the Rhoyne. They speak a bastard tongue of High Rhoynish, practice water magic, and answer to no lord.",
+      "aliases": []
+    },
+    "place:Skyreach": {
+      "description": "A castle commanding the Prince's Pass -- the western land route into Dorne through the Red Mountains -- Skyreach is held by House Fowler, the Wardens of the Prince's Pass. Its position high in the mountains gives it sweeping views of the approaches from both sides, making it a formidable chokepoint.",
+      "significance": "One of the two key passes into Dorne (alongside the Boneway), making Skyreach essential to Dornish defense. The Fowlers have guarded this pass for millennia, and no invading army can enter western Dorne without dealing with them.",
+      "notableEvents": ["Historical defense of the Prince's Pass across multiple wars"],
+      "notableResidents": ["The Fowler family"],
+      "region": "Dorne",
+      "type": "castle",
+      "culture": "The Fowlers are ancient mountain lords who take their duty as pass wardens seriously. Their castle is built for defense above all else, and their warriors know every stone and switchback of the Prince's Pass.",
+      "aliases": []
+    },
+    "place:Ghaston_Grey": {
+      "description": "A grim island fortress off the coast of Dorne used as a prison, Ghaston Grey is Dorne's equivalent of the Wall's ice cells -- a place where inconvenient people are sent to rot. The island is barren and windswept, surrounded by treacherous currents, and escape is considered impossible.",
+      "significance": "Used by the Martells to imprison enemies and troublemakers. The Sand Snakes were imprisoned here before being released during the Dornish political upheaval.",
+      "notableEvents": ["Imprisonment of the Sand Snakes by Doran Martell"],
+      "notableResidents": [],
+      "region": "Dorne",
+      "type": "castle",
+      "culture": "A place of punishment and exile. Dornish justice can be as harsh as any in the Seven Kingdoms, and Ghaston Grey represents the iron hand within the silken glove of Martell rule.",
+      "aliases": []
+    },
+    "place:Stony_Shore": {
+      "description": "The rugged, windswept western coast of the North, the Stony Shore is a region of fishing villages and hardscrabble settlements exposed to Ironborn raids from across the grey sea. Its people are among the poorest in the North, scratching a living from the cold waves and rocky soil.",
+      "significance": "Target of Ironborn raids during the War of the Five Kings, when Theon Greyjoy's kinsmen attacked the coast to draw Northern forces away from the main invasion targets. The suffering of its people illustrated the war's toll on the smallfolk.",
+      "notableEvents": ["Ironborn raids during the War of the Five Kings", "Dagmer Cleftjaw's coastal attacks"],
+      "notableResidents": [],
+      "region": "The North",
+      "type": "region",
+      "culture": "The people of the Stony Shore are fisher folk and crofters who endure a hard existence between the cold sea and the vast forests inland. Ironborn raids are a constant threat, and these coast-dwellers are toughened by generations of hardship.",
+      "aliases": []
+    },
+    "place:Oxcross": {
+      "description": "A settlement in the Westerlands that became the site of one of Robb Stark's most decisive victories. The rolling hills provided perfect ground for the Young Wolf's surprise attack on a Lannister army, and the battle proved that the North's king could strike deep into his enemy's heartland.",
+      "significance": "Site of Robb Stark's victory over Stafford Lannister's newly raised host, demonstrating the Young Wolf's tactical brilliance and carrying the war into the Westerlands themselves for the first time.",
+      "notableEvents": ["Battle of Oxcross -- Robb Stark's surprise victory over Stafford Lannister's army", "Grey Wind's terrifying role in stampeding the Lannister horses"],
+      "notableResidents": [],
+      "region": "The Westerlands",
+      "type": "landmark",
+      "culture": "A small Westerlands settlement thrust into history by the fortunes of war. Before and after the battle, it was simply another quiet corner of Lannister territory.",
+      "aliases": []
+    },
+    "place:Pinkmaiden_Castle": {
+      "description": "A Riverlands castle held by House Piper, whose pink maiden sigil -- a dancing woman on a field of pink -- gives the castle its distinctive name. Located in the western Riverlands near the border with the Westerlands, it has frequently been in the path of invading armies.",
+      "significance": "Seat of House Piper, one of the Tully bannermen who rode to war with Robb Stark. The castle's position on the western frontier made it vulnerable during the Lannister invasion of the Riverlands.",
+      "notableEvents": ["Lannister raids on Piper lands during the War of the Five Kings", "Marq Piper's loyalty to the Stark-Tully cause"],
+      "notableResidents": ["Clement Piper", "Marq Piper"],
+      "region": "The Riverlands",
+      "type": "castle",
+      "culture": "The Pipers are a cheerful, brave house whose pink maiden sigil belies their martial spirit. They are loyal Tully bannermen who have suffered greatly for their fidelity during the wars.",
+      "aliases": ["Pinkmaiden"]
+    },
+    "place:Lord_Hewett%27s_Town": {
+      "description": "A small island town in the Shield Islands off the southwestern coast of the Reach, Lord Hewett's Town sits on one of the four islands that guard the mouth of the Mander river. The Shield Islands are the Reach's first defense against Ironborn raiders approaching from the west.",
+      "significance": "Captured by Euron Greyjoy's Ironborn during their devastating raid on the Shield Islands, which demonstrated Euron's ambition to strike far beyond the Iron Islands and threatened the heart of the Reach.",
+      "notableEvents": ["Capture by Euron Greyjoy's Ironborn fleet", "Humiliation of Lord Hewett by the Ironborn"],
+      "notableResidents": ["Lord Hewett"],
+      "region": "The Reach",
+      "type": "town",
+      "culture": "The Shield Islanders are a maritime people who serve as the Reach's coastal guardians. Their capture by the Ironborn shook the entire region and proved that the Reach was not as secure as its lords believed.",
+      "aliases": []
+    }
+  }
+}

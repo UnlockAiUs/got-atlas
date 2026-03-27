@@ -1,0 +1,1478 @@
+{
+  "battles": [
+    {
+      "id": "battle_001",
+      "name": "Battle of the Whispering Wood",
+      "description": "Robb Stark lures Jaime Lannister's forces into a trap in the dense forests near Riverrun. Using a diversionary force at the Green Fork, Robb draws the Kingslayer into pursuit, where the Northern cavalry encircles and overwhelms the Lannister host in the darkness beneath the trees. Jaime Lannister is captured in personal combat, breaking the siege of Riverrun and announcing the Young Wolf as a commander to be feared.",
+      "season": 1,
+      "episode": 9,
+      "episodeTitle": "Baelor",
+      "locationName": "Whispering Wood (near Riverrun)",
+      "locationCoords": { "lat": 24.5, "lng": -130.0 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Stark-Tully forces",
+        "houses": ["House Stark", "House Tully"],
+        "commanders": ["Robb Stark", "Brynden Tully"],
+        "strength": "~6,000 cavalry",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Lannister forces (Jaime's host)",
+        "houses": ["House Lannister"],
+        "commanders": ["Jaime Lannister"],
+        "strength": "~6,000 soldiers",
+        "casualties": "Heavy — entire force routed or captured"
+      },
+      "victor": "Stark-Tully",
+      "outcome": "Jaime Lannister captured. The siege of Riverrun is broken. Robb Stark earns his reputation as the Young Wolf.",
+      "significance": "First major Stark victory. Demonstrated Robb's tactical brilliance and shattered the myth of Lannister invincibility in the field.",
+      "keyMoments": [
+        "Robb divides his army to create a diversion at the Green Fork",
+        "Northern cavalry encircles Jaime's force in the forest",
+        "Jaime Lannister is captured alive",
+        "Siege of Riverrun broken"
+      ],
+      "casualties_estimate": 3000,
+      "importance": 7
+    },
+    {
+      "id": "battle_002",
+      "name": "Battle of the Green Fork",
+      "description": "While Robb Stark springs his trap at the Whispering Wood, a diversionary Stark force under Roose Bolton engages Tywin Lannister's main army at the Green Fork of the Trident. Bolton's infantry clashes with the larger Lannister host in a costly frontal engagement meant to hold Tywin in place. The Stark force is defeated on the field but succeeds in its true purpose — keeping Tywin occupied while Robb crushes Jaime to the west.",
+      "season": 1,
+      "episode": 9,
+      "episodeTitle": "Baelor",
+      "locationName": "Green Fork of the Trident",
+      "locationCoords": { "lat": 38.0, "lng": -118.0 },
+      "type": "field",
+      "attackers": {
+        "name": "Lannister forces (Tywin's host)",
+        "houses": ["House Lannister"],
+        "commanders": ["Tywin Lannister", "Gregor Clegane"],
+        "strength": "~20,000 soldiers",
+        "casualties": "Light to moderate"
+      },
+      "defenders": {
+        "name": "Stark diversionary force",
+        "houses": ["House Stark"],
+        "commanders": ["Roose Bolton"],
+        "strength": "~16,000 infantry",
+        "casualties": "Moderate — strategic retreat conducted"
+      },
+      "victor": "Lannister (tactical) / Stark (strategic)",
+      "outcome": "Bolton's force retreats but the diversion succeeds. Tywin's army is pinned while Robb wins the Whispering Wood.",
+      "significance": "A deliberate sacrifice that enabled Robb's decisive victory elsewhere. Showcased the Stark strategy of splitting forces to outmaneuver a larger enemy.",
+      "keyMoments": [
+        "Tyrion sent into the vanguard with the hill tribes",
+        "Bolton conducts a fighting withdrawal",
+        "Tywin realizes too late he has been deceived"
+      ],
+      "casualties_estimate": 5000,
+      "importance": 6
+    },
+    {
+      "id": "battle_003",
+      "name": "Battle of Oxcross",
+      "description": "Robb Stark's forces surprise a Lannister army under Stafford Lannister at their camp near Oxcross in the Westerlands. Guided by Grey Wind, the Northern army sweeps through the unprepared Lannister levies at dawn. Stafford is killed and his green army is scattered before it can form ranks. The victory opens the Westerlands to Stark raids and demonstrates that the Young Wolf can strike deep into Lannister territory.",
+      "season": 2,
+      "episode": 4,
+      "episodeTitle": "Garden of Bones",
+      "locationName": "Oxcross",
+      "locationCoords": { "lat": 9.15, "lng": -148.51 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Stark forces",
+        "houses": ["House Stark"],
+        "commanders": ["Robb Stark"],
+        "strength": "~6,000 soldiers",
+        "casualties": "Minimal"
+      },
+      "defenders": {
+        "name": "Lannister levy (Stafford's host)",
+        "houses": ["House Lannister"],
+        "commanders": ["Stafford Lannister"],
+        "strength": "~10,000 green recruits",
+        "casualties": "Devastating — army destroyed, Stafford killed"
+      },
+      "victor": "Stark",
+      "outcome": "Stafford Lannister killed. His army annihilated. Robb invades the Westerlands and raids Lannister supply lines.",
+      "significance": "The deepest Stark penetration into Lannister territory. Forced Tywin to respond and showed the Westerlands were not invulnerable.",
+      "keyMoments": [
+        "Grey Wind discovers a hidden goat path into the camp",
+        "Dawn attack catches the Lannister army completely unprepared",
+        "Stafford Lannister slain",
+        "Stark forces capture vast Lannister supplies"
+      ],
+      "casualties_estimate": 6000,
+      "importance": 5
+    },
+    {
+      "id": "battle_004",
+      "name": "Battle of the Blackwater",
+      "description": "Stannis Baratheon's massive fleet sails into Blackwater Bay to seize King's Landing and the Iron Throne. Tyrion Lannister, serving as acting Hand of the King, devises a desperate defense — sending a single unmanned ship packed with wildfire into the heart of the fleet. The resulting detonation engulfs the bay in green hellfire, incinerating hundreds of ships and thousands of men. Stannis presses the attack anyway, breaching the walls, until the combined Lannister-Tyrell cavalry arrives at the last moment to shatter his remaining forces.",
+      "season": 2,
+      "episode": 9,
+      "episodeTitle": "Blackwater",
+      "locationName": "King's Landing",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "siege",
+      "attackers": {
+        "name": "Baratheon forces (Dragonstone)",
+        "houses": ["House Baratheon of Dragonstone"],
+        "commanders": ["Stannis Baratheon", "Davos Seaworth", "Imry Florent"],
+        "strength": "~20,000 soldiers, 200+ warships",
+        "casualties": "Catastrophic — most of the fleet destroyed, thousands burned or drowned"
+      },
+      "defenders": {
+        "name": "Lannister-Tyrell alliance",
+        "houses": ["House Lannister", "House Tyrell", "House Baratheon of King's Landing"],
+        "commanders": ["Tyrion Lannister", "Tywin Lannister", "Loras Tyrell", "Mace Tyrell"],
+        "strength": "~8,000 initially, ~60,000 with Tyrell reinforcements",
+        "casualties": "Moderate"
+      },
+      "victor": "Lannister-Tyrell",
+      "outcome": "Stannis defeated and forced to retreat to Dragonstone with a remnant of his army. Tyrion scarred by a treacherous Kingsguard. The Tyrell-Lannister alliance cemented through Margaery's betrothal to Joffrey.",
+      "significance": "Saved the Lannister hold on the Iron Throne. Tyrion's finest hour as a military commander. The wildfire trap became legendary.",
+      "keyMoments": [
+        "Tyrion's wildfire ship detonates in the bay, destroying Stannis's fleet",
+        "Sandor Clegane refuses to fight after seeing the wildfire and deserts",
+        "Tyrion leads a sortie through the tunnels to flank the attackers",
+        "Cersei nearly poisons Tommen in the throne room",
+        "Tywin and Tyrell cavalry charge arrives to break the siege"
+      ],
+      "casualties_estimate": 12000,
+      "importance": 9
+    },
+    {
+      "id": "battle_005",
+      "name": "Battle at the Fist of the First Men",
+      "description": "The Night's Watch, encamped atop the ancient ringfort known as the Fist of the First Men, is overwhelmed by a massive army of the dead. Thousands of wights and White Walkers assault the hilltop position in a blizzard, tearing through the Watch's defenses. The brothers of the Night's Watch suffer catastrophic losses and are forced into a desperate, disorganized retreat south toward Craster's Keep. It is the first large-scale encounter between the living and the dead in thousands of years.",
+      "season": 3,
+      "episode": 1,
+      "episodeTitle": "Valar Dohaeris",
+      "locationName": "Fist of the First Men",
+      "locationCoords": { "lat": 78.27, "lng": -116.93 },
+      "type": "siege",
+      "attackers": {
+        "name": "Army of the Dead",
+        "houses": ["White Walkers"],
+        "commanders": ["The Night King"],
+        "strength": "Thousands of wights, multiple White Walkers",
+        "casualties": "Negligible — the dead do not stay dead"
+      },
+      "defenders": {
+        "name": "Night's Watch",
+        "houses": ["Night's Watch"],
+        "commanders": ["Jeor Mormont", "Samwell Tarly"],
+        "strength": "~300 rangers",
+        "casualties": "Devastating — majority killed, survivors scattered"
+      },
+      "victor": "Army of the Dead",
+      "outcome": "The Night's Watch Great Ranging is shattered. Survivors flee south. The dead add the fallen brothers to their ranks.",
+      "significance": "Proved the White Walker threat was real and devastating. Began the collapse of the Night's Watch as an effective fighting force.",
+      "keyMoments": [
+        "Wights attack from all directions during a snowstorm",
+        "Sam kills a White Walker with a dragonglass dagger",
+        "The Night's Watch suffers its worst defeat in living memory",
+        "Survivors begin the long retreat to Craster's Keep"
+      ],
+      "casualties_estimate": 200,
+      "importance": 7
+    },
+    {
+      "id": "battle_006",
+      "name": "Sack of Astapor",
+      "description": "Daenerys Targaryen negotiates to purchase the entire Unsullied slave-soldier army of Astapor, offering one of her dragons as payment. When the slave master Kraznys mo Nakloz hands over the whip of command, Daenerys reveals her understanding of Valyrian, orders her new army to slay every master in the city, and commands Drogon to burn Kraznys alive. The Unsullied massacre the Good Masters in disciplined formation while Drogon rains fire on the slavers. Astapor falls in a single afternoon.",
+      "season": 3,
+      "episode": 4,
+      "episodeTitle": "And Now His Watch Is Ended",
+      "locationName": "Astapor",
+      "locationCoords": { "lat": -58.7, "lng": 71.79 },
+      "type": "massacre",
+      "attackers": {
+        "name": "Daenerys Targaryen's forces",
+        "houses": ["House Targaryen"],
+        "commanders": ["Daenerys Targaryen"],
+        "strength": "~8,000 Unsullied, 1 dragon",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Good Masters of Astapor",
+        "houses": ["Slavers of Astapor"],
+        "commanders": ["Kraznys mo Nakloz"],
+        "strength": "Slaver guards and household troops",
+        "casualties": "Total — all masters killed"
+      },
+      "victor": "Targaryen",
+      "outcome": "Daenerys liberates all slaves in Astapor, gains the Unsullied army, and begins her campaign against slavery in Slaver's Bay.",
+      "significance": "Transformed Daenerys from an exile with dragons into a conqueror with an army. Established her reputation as the Breaker of Chains.",
+      "keyMoments": [
+        "Daenerys reveals she speaks Valyrian fluently",
+        "She commands 'Dracarys' and Drogon immolates Kraznys",
+        "The Unsullied turn on their former masters",
+        "Daenerys frees all slaves and offers the Unsullied a choice — all choose to follow her"
+      ],
+      "casualties_estimate": 2000,
+      "importance": 8
+    },
+    {
+      "id": "battle_007",
+      "name": "Red Wedding",
+      "description": "Under the guise of a wedding feast at the Twins, Walder Frey and Roose Bolton orchestrate the massacre of Robb Stark, his mother Catelyn, and the bulk of the Northern army — all at the secret command of Tywin Lannister. As the celebration reaches its height, the musicians reveal crossbows, the doors are barred, and the slaughter begins. Robb is shot with crossbow bolts and stabbed by Roose Bolton. Catelyn's throat is cut. Outside, the Stark camp is attacked by Frey and Bolton forces, and thousands of Northern soldiers are butchered while unarmed and drunk. Grey Wind is killed in his pen.",
+      "season": 3,
+      "episode": 9,
+      "episodeTitle": "The Rains of Castamere",
+      "locationName": "The Twins",
+      "locationCoords": { "lat": 38.6, "lng": -128.73 },
+      "type": "massacre",
+      "attackers": {
+        "name": "Frey-Bolton-Lannister conspiracy",
+        "houses": ["House Frey", "House Bolton", "House Lannister"],
+        "commanders": ["Walder Frey", "Roose Bolton", "Lothar Frey"],
+        "strength": "~4,000 Frey soldiers, Bolton men inside the hall",
+        "casualties": "Minimal"
+      },
+      "defenders": {
+        "name": "Stark-Tully forces (unarmed at feast)",
+        "houses": ["House Stark", "House Tully"],
+        "commanders": ["Robb Stark", "Catelyn Stark"],
+        "strength": "~3,500 soldiers (disarmed at the feast)",
+        "casualties": "Catastrophic — Robb, Catelyn, and most bannermen killed"
+      },
+      "victor": "Frey-Bolton-Lannister",
+      "outcome": "Robb Stark and Catelyn Tully killed. The Northern army destroyed. The War of the Five Kings effectively ends in Lannister victory. Roose Bolton becomes Warden of the North.",
+      "significance": "The most devastating betrayal in the entire war. Destroyed the Northern independence movement and shattered guest right, the most sacred law of Westeros.",
+      "keyMoments": [
+        "The Rains of Castamere begins playing as the doors are sealed",
+        "Talisa Stark is stabbed repeatedly in the abdomen",
+        "Robb is shot with crossbow bolts and Roose Bolton drives a blade into his heart",
+        "Catelyn kills Walder Frey's wife before her own throat is cut",
+        "Grey Wind is killed in his pen and his head sewn onto Robb's body"
+      ],
+      "casualties_estimate": 3500,
+      "importance": 10
+    },
+    {
+      "id": "battle_008",
+      "name": "Fall of Yunkai",
+      "description": "Daenerys Targaryen besieges the slave city of Yunkai with her Unsullied and newly acquired allies. Rather than assault the walls directly, she dispatches Daario Naharis, Jorah Mormont, and Grey Worm to infiltrate the city through the back gate. The three fighters cut through the slave-soldier defenders and open the gates from within, allowing the Unsullied to pour into the city. The Wise Masters surrender as thousands of freed slaves pour out to hail Daenerys as 'Mhysa' — mother.",
+      "season": 3,
+      "episode": 10,
+      "episodeTitle": "Mhysa",
+      "locationName": "Yunkai",
+      "locationCoords": { "lat": -49.78, "lng": 75.48 },
+      "type": "siege",
+      "attackers": {
+        "name": "Targaryen forces",
+        "houses": ["House Targaryen"],
+        "commanders": ["Daenerys Targaryen", "Grey Worm", "Jorah Mormont", "Daario Naharis"],
+        "strength": "~8,000 Unsullied, Second Sons mercenaries",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Wise Masters of Yunkai",
+        "houses": ["Slavers of Yunkai"],
+        "commanders": ["Razdal mo Eraz"],
+        "strength": "~4,000 slave soldiers, mercenary companies",
+        "casualties": "Moderate — garrison surrenders"
+      },
+      "victor": "Targaryen",
+      "outcome": "Yunkai liberated. Slaves freed. Daenerys hailed as Mhysa by the freed people.",
+      "significance": "Second city of Slaver's Bay to fall. Cemented Daenerys's reputation and built her army further.",
+      "keyMoments": [
+        "Daario, Jorah, and Grey Worm infiltrate through the back gate",
+        "The three fight through the garrison in a spectacular close-quarters battle",
+        "Gates opened for the Unsullied assault",
+        "Freed slaves carry Daenerys aloft chanting 'Mhysa'"
+      ],
+      "casualties_estimate": 1500,
+      "importance": 6
+    },
+    {
+      "id": "battle_009",
+      "name": "Mutiny at Craster's Keep",
+      "description": "In the aftermath of the disaster at the Fist, the survivors of the Night's Watch shelter at Craster's Keep. Starving and broken, a group of mutineers led by Karl Tanner murder Lord Commander Jeor Mormont and Craster himself. The mutiny shatters what remains of the Watch's ranging force. Jon Snow later leads a mission to destroy the mutineers before they can reveal Castle Black's vulnerability to Mance Rayder's approaching army.",
+      "season": 3,
+      "episode": 4,
+      "episodeTitle": "And Now His Watch Is Ended",
+      "locationName": "Craster's Keep",
+      "locationCoords": { "lat": 77.52, "lng": -111.53 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Night's Watch mutineers",
+        "houses": ["Night's Watch (mutineers)"],
+        "commanders": ["Karl Tanner", "Rast"],
+        "strength": "~20 mutineers",
+        "casualties": "None initially; all killed later by Jon Snow's raid"
+      },
+      "defenders": {
+        "name": "Night's Watch loyalists",
+        "houses": ["Night's Watch"],
+        "commanders": ["Jeor Mormont"],
+        "strength": "~50 survivors",
+        "casualties": "Jeor Mormont killed, Craster killed"
+      },
+      "victor": "Mutineers (initially)",
+      "outcome": "Lord Commander Mormont murdered. The Watch's chain of command collapses. Survivors scatter toward Castle Black.",
+      "significance": "Destroyed the Night's Watch leadership at the worst possible time, with the Wildling army approaching from the north.",
+      "keyMoments": [
+        "Karl Tanner stabs Lord Commander Mormont in the back",
+        "Craster is killed trying to defend his keep",
+        "Sam flees with Gilly and her newborn son",
+        "The mutineers seize control of the keep"
+      ],
+      "casualties_estimate": 15,
+      "importance": 5
+    },
+    {
+      "id": "battle_010",
+      "name": "Battle of Castle Black",
+      "description": "Mance Rayder's vast wildling army — a hundred thousand strong — launches a two-pronged assault on Castle Black. A small raiding party under Tormund Giantsbane and the Thenns attacks from the south, scaling the Wall's base, while Mance sends mammoths and giants against the gate from the north. Jon Snow takes command of the Wall's defense after Alliser Thorne falls in combat. Through the night, the Watch holds — firing scorpion bolts, dropping barrels of burning oil, and fighting hand-to-hand on the ice and in the tunnels. Ygritte is killed. Dawn brings a brief respite, not victory, as the wildling host still vastly outnumbers the survivors.",
+      "season": 4,
+      "episode": 9,
+      "episodeTitle": "The Watchers on the Wall",
+      "locationName": "Castle Black",
+      "locationCoords": { "lat": 76.27, "lng": -106.7 },
+      "type": "siege",
+      "attackers": {
+        "name": "Free Folk army",
+        "houses": ["Free Folk", "Thenns", "Giants"],
+        "commanders": ["Mance Rayder", "Tormund Giantsbane", "Styr (Magnar of Thenns)", "Mag the Mighty"],
+        "strength": "~100,000 wildlings, giants, mammoths",
+        "casualties": "Heavy at the Wall; main force intact"
+      },
+      "defenders": {
+        "name": "Night's Watch",
+        "houses": ["Night's Watch"],
+        "commanders": ["Jon Snow", "Alliser Thorne", "Grenn", "Eddison Tollett"],
+        "strength": "~102 brothers",
+        "casualties": "Severe — many killed including Pyp and Grenn"
+      },
+      "victor": "Night's Watch (holds the Wall)",
+      "outcome": "Castle Black holds through the night. The wildling southern raiding party is defeated. But the main wildling army remains a threat until Stannis arrives.",
+      "significance": "The Night's Watch's finest stand. Jon Snow emerges as the de facto leader of the Watch. Ygritte's death marks one of the war's most tragic moments.",
+      "keyMoments": [
+        "The giant Mag the Mighty breaches the tunnel gate",
+        "Grenn and five brothers hold the inner gate against the giant, all dying in the process",
+        "Jon Snow kills Styr, the Magnar of Thenns",
+        "Ygritte is killed by Olly's arrow",
+        "Jon drops a massive scythe-anchor that sweeps climbers off the Wall",
+        "Jon decides to go negotiate with Mance alone at dawn"
+      ],
+      "casualties_estimate": 2500,
+      "importance": 9
+    },
+    {
+      "id": "battle_011",
+      "name": "Stannis's Attack on the Wildling Camp",
+      "description": "As Jon Snow parley with Mance Rayder in the wildling camp, Stannis Baratheon's cavalry thunders out of the forest in a devastating double-envelopment. Thousands of mounted knights, having sailed from Dragonstone to Eastwatch-by-the-Sea, smash into the disorganized wildling horde from two sides. The Free Folk, an army of civilians and warriors alike with no formation and no cavalry of their own, are routed in minutes. Mance Rayder is captured and the wildling threat neutralized in a single decisive charge.",
+      "season": 4,
+      "episode": 10,
+      "episodeTitle": "The Children",
+      "locationName": "North of the Wall (Wildling camp)",
+      "locationCoords": { "lat": 77.0, "lng": -107.0 },
+      "type": "field",
+      "attackers": {
+        "name": "Baratheon forces (Stannis)",
+        "houses": ["House Baratheon of Dragonstone"],
+        "commanders": ["Stannis Baratheon", "Davos Seaworth"],
+        "strength": "~4,000 mounted knights",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Free Folk army",
+        "houses": ["Free Folk"],
+        "commanders": ["Mance Rayder"],
+        "strength": "~100,000 (mostly civilians)",
+        "casualties": "Moderate — many surrender, Mance captured"
+      },
+      "victor": "Baratheon",
+      "outcome": "Mance Rayder captured. The wildling army scatters and eventually bends the knee. Stannis claims the moral authority of the realm's defender.",
+      "significance": "Stannis becomes the only king to answer the Watch's call. Repositioned the Baratheon cause from the south to the North.",
+      "keyMoments": [
+        "Baratheon cavalry charges from two directions simultaneously",
+        "Wildling army routed in minutes",
+        "Mance Rayder taken prisoner",
+        "Jon Snow meets Stannis Baratheon for the first time"
+      ],
+      "casualties_estimate": 1000,
+      "importance": 7
+    },
+    {
+      "id": "battle_012",
+      "name": "Massacre at Hardhome",
+      "description": "Jon Snow sails to the wildling settlement of Hardhome to evacuate the Free Folk before the Army of the Dead arrives. The negotiations are interrupted when an unnatural blizzard descends and the dead pour over the cliffs and through the palisade walls in an unstoppable wave. Thousands of wildlings are slaughtered in minutes. Jon discovers that Valyrian steel can destroy White Walkers when Longclaw shatters one in combat. As the survivors flee by boat, the Night King raises his arms and resurrects every fallen defender as a wight, adding thousands to his army in a single terrifying gesture.",
+      "season": 5,
+      "episode": 8,
+      "episodeTitle": "Hardhome",
+      "locationName": "Hardhome",
+      "locationCoords": { "lat": 78.72, "lng": -97.16 },
+      "type": "massacre",
+      "attackers": {
+        "name": "Army of the Dead",
+        "houses": ["White Walkers"],
+        "commanders": ["The Night King"],
+        "strength": "Tens of thousands of wights, White Walker lieutenants",
+        "casualties": "Negligible — every fallen enemy joins their ranks"
+      },
+      "defenders": {
+        "name": "Free Folk and Night's Watch",
+        "houses": ["Free Folk", "Night's Watch"],
+        "commanders": ["Jon Snow", "Tormund Giantsbane"],
+        "strength": "~50,000 wildling refugees, small Night's Watch escort",
+        "casualties": "Catastrophic — most of the wildling population killed and reanimated"
+      },
+      "victor": "Army of the Dead",
+      "outcome": "Only a fraction of the wildlings escape by ship. The dead gain thousands of new soldiers. The true scale of the threat is revealed.",
+      "significance": "The defining moment that proved the White Walker threat was existential. Revealed that Valyrian steel kills White Walkers. The Night King's mass resurrection remains the most terrifying display of power in the series.",
+      "keyMoments": [
+        "The dead pour over the cliffs in an avalanche of corpses",
+        "Jon Snow kills a White Walker with Longclaw — discovering Valyrian steel's power",
+        "The Night King locks eyes with Jon across the water",
+        "The Night King raises his arms and resurrects all the fallen as wights",
+        "The Thenn leader Loboda is killed by a White Walker"
+      ],
+      "casualties_estimate": 40000,
+      "importance": 10
+    },
+    {
+      "id": "battle_013",
+      "name": "Fall of Meereen (Siege by the Masters)",
+      "description": "The slavers of Yunkai, Astapor, and Volantis launch a massive naval bombardment of Meereen, hurling burning projectiles into the Great Pyramid and the city while Daenerys is absent. She returns riding Drogon just as the city seems lost. All three dragons take flight and incinerate the slaver fleet in the harbor. Simultaneously, the Dothraki horde rides in to annihilate the Sons of the Harpy ground forces. Grey Worm executes two of the three slaver ambassadors. Meereen is saved and the institution of slavery in Slaver's Bay is broken forever.",
+      "season": 6,
+      "episode": 9,
+      "episodeTitle": "Battle of the Bastards",
+      "locationName": "Meereen",
+      "locationCoords": { "lat": -45.49, "lng": 80.45 },
+      "type": "siege",
+      "attackers": {
+        "name": "Slaver Alliance",
+        "houses": ["Slavers of Yunkai", "Slavers of Astapor", "Slavers of Volantis"],
+        "commanders": ["Razdal mo Eraz", "Belicho Paenymion", "Yezzan zo Qaggaz"],
+        "strength": "Large fleet, Sons of the Harpy ground forces",
+        "casualties": "Devastating — fleet incinerated"
+      },
+      "defenders": {
+        "name": "Targaryen forces",
+        "houses": ["House Targaryen"],
+        "commanders": ["Daenerys Targaryen", "Tyrion Lannister", "Grey Worm", "Missandei"],
+        "strength": "Unsullied garrison, 3 dragons, Dothraki cavalry",
+        "casualties": "Moderate city damage; minimal military losses"
+      },
+      "victor": "Targaryen",
+      "outcome": "The slaver fleet destroyed. The Masters' alliance shattered. Daenerys now commands an overwhelming force of Unsullied, Dothraki, and three dragons.",
+      "significance": "Ended the slave trade in Slaver's Bay permanently. Cleared the way for Daenerys to sail for Westeros.",
+      "keyMoments": [
+        "Daenerys returns on Drogon during the bombardment",
+        "All three dragons fly together for the first time and burn the slaver fleet",
+        "The Dothraki horde annihilates the Sons of the Harpy",
+        "Grey Worm executes two of the three slaver envoys",
+        "Tyrion secures the surrender of the remaining masters"
+      ],
+      "casualties_estimate": 5000,
+      "importance": 7
+    },
+    {
+      "id": "battle_014",
+      "name": "Battle of the Bastards",
+      "description": "Jon Snow's ragged army of wildlings, minor houses, and loyalists faces Ramsay Bolton's larger, better-equipped force on the frozen fields outside Winterfell. Ramsay executes Rickon Stark to bait Jon into a reckless charge, and it works — Jon rides alone toward the Bolton lines. The battle devolves into a nightmarish killing field as Bolton's shield wall encircles the Stark forces in a tightening ring of death. Bodies pile so high men suffocate beneath them. Jon is nearly trampled to death in the crush. Just as all seems lost, the Knights of the Vale charge over the ridge under Littlefinger and Sansa Stark, shattering the Bolton encirclement. Ramsay retreats to Winterfell, where Wun Wun the giant breaches the gates. Jon beats Ramsay bloody in the courtyard. Sansa later feeds Ramsay to his own hounds.",
+      "season": 6,
+      "episode": 9,
+      "episodeTitle": "Battle of the Bastards",
+      "locationName": "Winterfell",
+      "locationCoords": { "lat": 66.25, "lng": -123.33 },
+      "type": "field",
+      "attackers": {
+        "name": "Stark loyalists",
+        "houses": ["House Stark", "Free Folk", "House Mormont", "House Hornwood", "House Mazin", "House Arryn"],
+        "commanders": ["Jon Snow", "Sansa Stark", "Tormund Giantsbane", "Davos Seaworth", "Wun Wun", "Petyr Baelish"],
+        "strength": "~2,400 initially; ~2,000 Knights of the Vale as reinforcement",
+        "casualties": "Heavy — most of the initial force killed before the Vale arrives"
+      },
+      "defenders": {
+        "name": "Bolton forces",
+        "houses": ["House Bolton", "House Karstark", "House Umber"],
+        "commanders": ["Ramsay Bolton", "Smalljon Umber", "Harald Karstark"],
+        "strength": "~6,000 soldiers",
+        "casualties": "Catastrophic — army destroyed, Ramsay captured and executed"
+      },
+      "victor": "Stark",
+      "outcome": "Winterfell reclaimed by House Stark. Ramsay Bolton executed. Jon Snow proclaimed King in the North. House Bolton extinguished.",
+      "significance": "Restored Stark control of the North. One of the most brutal and visually stunning battles ever depicted. Jon Snow's resurrection arc reaches its culmination.",
+      "keyMoments": [
+        "Ramsay kills Rickon Stark with an arrow as Jon charges to save him",
+        "Jon faces the Bolton cavalry charge alone before his own forces catch up",
+        "The Bolton shield wall encircles and crushes the Stark army",
+        "Jon is nearly suffocated beneath piles of the dead and dying",
+        "The Knights of the Vale arrive and shatter the Bolton formation",
+        "Wun Wun breaks down Winterfell's gates and dies from Bolton arrows",
+        "Jon beats Ramsay with his fists in the courtyard",
+        "Sansa feeds Ramsay to his own starving hounds"
+      ],
+      "casualties_estimate": 7000,
+      "importance": 10
+    },
+    {
+      "id": "battle_015",
+      "name": "Destruction of the Great Sept of Baelor",
+      "description": "Facing her trial before the Faith Militant and certain humiliation, Cersei Lannister detonates massive caches of wildfire hidden beneath the Great Sept of Baelor. The resulting explosion obliterates the Sept, the surrounding district, and everyone inside — including the High Sparrow, Margaery and Loras Tyrell, Mace Tyrell, Kevan Lannister, and Lancel Lannister. Hundreds of bystanders and Faith Militant soldiers are vaporized. King Tommen, watching from the Red Keep, removes his crown and steps from his window to his death. Cersei crowns herself Queen of the Seven Kingdoms.",
+      "season": 6,
+      "episode": 10,
+      "episodeTitle": "The Winds of Winter",
+      "locationName": "King's Landing (Great Sept of Baelor)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "massacre",
+      "attackers": {
+        "name": "Cersei Lannister",
+        "houses": ["House Lannister"],
+        "commanders": ["Cersei Lannister", "Qyburn"],
+        "strength": "Wildfire caches beneath the Sept",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Faith Militant and assembled nobility",
+        "houses": ["House Tyrell", "Faith Militant", "House Lannister (loyalists)"],
+        "commanders": ["The High Sparrow", "Margaery Tyrell", "Loras Tyrell"],
+        "strength": "Hundreds of Faith Militant, assembled nobility",
+        "casualties": "Total — all inside the Sept killed"
+      },
+      "victor": "Cersei Lannister",
+      "outcome": "The Faith Militant destroyed. House Tyrell's leadership annihilated. Tommen commits suicide. Cersei takes the Iron Throne.",
+      "significance": "Eliminated all of Cersei's enemies in a single stroke. Destroyed one of Westeros's holiest sites. Led to Cersei's coronation and Tommen's death.",
+      "keyMoments": [
+        "Wildfire ignites beneath the Sept in a chain reaction",
+        "The Sept explodes in a column of green fire visible across King's Landing",
+        "Margaery realizes the trap too late and tries to evacuate",
+        "Tommen removes his crown and steps from the window",
+        "Cersei tortures Septa Unella with the Mountain",
+        "Cersei is crowned Queen of the Seven Kingdoms"
+      ],
+      "casualties_estimate": 1500,
+      "importance": 9
+    },
+    {
+      "id": "battle_016",
+      "name": "Loot Train Attack",
+      "description": "The Lannister-Tarly army is marching the spoils of Highgarden back to King's Landing along the Roseroad when the Dothraki horde crests the horizon. Before the Lannister forces can form a proper defense, Daenerys swoops in on Drogon, strafing the supply wagons and formations with dragonfire. The disciplined Lannister lines dissolve as men are burned alive in their armor. Bronn manages to wound Drogon with a scorpion bolt, but the dragon recovers. Jaime Lannister charges at Daenerys with a lance in a suicidal attempt to end the war in one stroke, only to be tackled into the river by Bronn as dragonfire scorches the air where he stood.",
+      "season": 7,
+      "episode": 4,
+      "episodeTitle": "The Spoils of War",
+      "locationName": "The Reach (Goldroad near Blackwater Rush)",
+      "locationCoords": { "lat": -8.0, "lng": -118.0 },
+      "type": "field",
+      "attackers": {
+        "name": "Targaryen-Dothraki forces",
+        "houses": ["House Targaryen"],
+        "commanders": ["Daenerys Targaryen"],
+        "strength": "~10,000 Dothraki screamers, 1 dragon (Drogon)",
+        "casualties": "Light; Drogon wounded by scorpion bolt"
+      },
+      "defenders": {
+        "name": "Lannister-Tarly forces",
+        "houses": ["House Lannister", "House Tarly"],
+        "commanders": ["Jaime Lannister", "Bronn", "Randyll Tarly", "Dickon Tarly"],
+        "strength": "~10,000 soldiers, supply train",
+        "casualties": "Devastating — most of the army incinerated or routed, all supply wagons destroyed"
+      },
+      "victor": "Targaryen",
+      "outcome": "The Lannister supply train destroyed. Lannister army shattered. Surviving soldiers given the choice to bend the knee or die. Randyll and Dickon Tarly are executed by dragonfire for refusing.",
+      "significance": "The first time a dragon was used in combat in Westeros in over a century. Demonstrated the overwhelming destructive power that Daenerys commands. The burning of the Tarlys foreshadows Daenerys's willingness to rule through fire.",
+      "keyMoments": [
+        "The Dothraki charge across the field in a terrifying wave",
+        "Drogon strafes the supply wagons, igniting them in a wall of flame",
+        "Bronn scores a hit on Drogon with the scorpion ballista",
+        "Jaime charges Daenerys with a lance and nearly dies",
+        "Bronn tackles Jaime into the river to save his life",
+        "Tyrion watches his brother nearly die from the opposing hillside"
+      ],
+      "casualties_estimate": 8000,
+      "importance": 9
+    },
+    {
+      "id": "battle_017",
+      "name": "Battle Beyond the Wall",
+      "description": "Jon Snow leads a small fellowship of warriors north of the Wall to capture a wight as proof of the undead threat. The group is surrounded by the Army of the Dead on a frozen lake and stranded on a rock outcropping. They hold for a day and a night as wights probe for a way across the cracking ice. When the lake refreezes, the dead charge in overwhelming numbers. Daenerys arrives on dragonback with all three dragons, incinerating swathes of the undead. But the Night King hurls an ice spear that kills Viserion in mid-flight. The dragon crashes into the lake. Jon is dragged under the ice but survives, rescued by Benjen Stark. The Night King later resurrects Viserion as an undead ice dragon.",
+      "season": 7,
+      "episode": 6,
+      "episodeTitle": "Beyond the Wall",
+      "locationName": "Beyond the Wall (frozen lake)",
+      "locationCoords": { "lat": 79.0, "lng": -108.0 },
+      "type": "field",
+      "attackers": {
+        "name": "Army of the Dead",
+        "houses": ["White Walkers"],
+        "commanders": ["The Night King"],
+        "strength": "Vast army of wights, White Walker officers",
+        "casualties": "Heavy wight losses (meaningless — they are replenished)"
+      },
+      "defenders": {
+        "name": "Jon Snow's expedition",
+        "houses": ["Night's Watch", "Free Folk", "Brotherhood Without Banners", "House Targaryen"],
+        "commanders": ["Jon Snow", "Jorah Mormont", "Tormund Giantsbane", "Beric Dondarrion", "Sandor Clegane"],
+        "strength": "7 warriors on the ground; 3 dragons as reinforcement",
+        "casualties": "Thoros of Myr killed. Viserion killed. Benjen Stark killed covering Jon's retreat"
+      },
+      "victor": "Pyrrhic draw — survivors escape but the Night King gains a dragon",
+      "outcome": "One wight captured for proof. But Viserion is killed and reanimated as an ice dragon, giving the Night King the weapon to breach the Wall.",
+      "significance": "The most costly strategic blunder of the war. Gave the Night King the means to destroy the Wall. Viserion's death tipped the balance of the Great War.",
+      "keyMoments": [
+        "The group is surrounded on the frozen lake",
+        "The Hound throws rocks at wights, accidentally showing the ice has refrozen",
+        "Daenerys arrives with three dragons and burns through the army of the dead",
+        "The Night King throws an ice spear that kills Viserion",
+        "Jon is dragged under the ice and given up for dead",
+        "Benjen Stark appears to save Jon and sacrifices himself",
+        "The Night King resurrects Viserion as an undead ice dragon"
+      ],
+      "casualties_estimate": 5,
+      "importance": 9
+    },
+    {
+      "id": "battle_018",
+      "name": "Destruction of the Wall",
+      "description": "The Night King, mounted on the undead dragon Viserion, attacks Eastwatch-by-the-Sea at the eastern end of the Wall. Viserion unleashes blue dragonfire — a force that can shatter the magic-infused ice of the Wall itself. The ancient barrier cracks, groans, and collapses in an apocalyptic cascade of ice. Eastwatch is obliterated. Tormund and Beric Dondarrion barely survive on a remaining section. The Army of the Dead marches through the gap into the Seven Kingdoms for the first time in eight thousand years.",
+      "season": 7,
+      "episode": 7,
+      "episodeTitle": "The Dragon and the Wolf",
+      "locationName": "Eastwatch-by-the-Sea",
+      "locationCoords": { "lat": 76.17, "lng": -99.54 },
+      "type": "siege",
+      "attackers": {
+        "name": "Army of the Dead",
+        "houses": ["White Walkers"],
+        "commanders": ["The Night King (riding undead Viserion)"],
+        "strength": "Entire Army of the Dead, one undead dragon",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Night's Watch (Eastwatch garrison)",
+        "houses": ["Night's Watch", "Free Folk"],
+        "commanders": ["Tormund Giantsbane", "Beric Dondarrion"],
+        "strength": "Small garrison",
+        "casualties": "Most of the garrison killed; Tormund and Beric survive"
+      },
+      "victor": "Army of the Dead",
+      "outcome": "The Wall breached. Eastwatch destroyed. The dead march south into Westeros.",
+      "significance": "The eight-thousand-year-old barrier falls. The nightmare that the Night's Watch existed to prevent has come to pass.",
+      "keyMoments": [
+        "The Night King approaches on undead Viserion",
+        "Viserion's blue dragonfire begins melting and shattering the Wall",
+        "The Wall collapses in a cascading avalanche of ice",
+        "Tormund and Beric run for their lives along the crumbling top",
+        "The Army of the Dead marches through the breach in a column miles wide"
+      ],
+      "casualties_estimate": 500,
+      "importance": 8
+    },
+    {
+      "id": "battle_019",
+      "name": "The Long Night (Battle of Winterfell)",
+      "description": "The living make their stand at Winterfell against the full might of the Army of the Dead. The combined forces of the North, the Vale, the Unsullied, the Dothraki, the Free Folk, and Daenerys's two remaining dragons face an enemy that outnumbers them many times over. The Dothraki charge into the darkness with flaming arakhs and are annihilated in seconds. The dead crash against the battlements in waves. The Night King raises the fallen to fight for him, including the Stark dead in the crypts. All seems lost as the Night King reaches Bran in the Godswood, surrounded by his White Walker guards. Arya Stark, drawing on her assassin training, leaps from the shadows and plunges a Valyrian steel dagger into the Night King. He shatters — and with him, every wight and White Walker falls instantly. The Long Night ends.",
+      "season": 8,
+      "episode": 3,
+      "episodeTitle": "The Long Night",
+      "locationName": "Winterfell",
+      "locationCoords": { "lat": 66.25, "lng": -123.33 },
+      "type": "siege",
+      "attackers": {
+        "name": "Army of the Dead",
+        "houses": ["White Walkers"],
+        "commanders": ["The Night King"],
+        "strength": "~100,000+ wights, White Walker officers, one undead dragon (Viserion)",
+        "casualties": "Total — all destroyed when the Night King is killed"
+      },
+      "defenders": {
+        "name": "Alliance of the Living",
+        "houses": ["House Stark", "House Targaryen", "House Arryn", "House Mormont", "Free Folk", "Night's Watch", "Brotherhood Without Banners"],
+        "commanders": ["Jon Snow", "Daenerys Targaryen", "Sansa Stark", "Arya Stark", "Bran Stark", "Brienne of Tarth", "Jaime Lannister", "Theon Greyjoy", "Jorah Mormont", "Grey Worm", "Sandor Clegane", "Beric Dondarrion", "Melisandre"],
+        "strength": "~30,000 (Dothraki, Unsullied, Northern forces, Knights of the Vale, Free Folk), 2 dragons",
+        "casualties": "Catastrophic — Jorah Mormont, Theon Greyjoy, Lyanna Mormont, Beric Dondarrion, Edd Tollett, Melisandre killed; half the army destroyed"
+      },
+      "victor": "Alliance of the Living",
+      "outcome": "The Night King destroyed. The Army of the Dead annihilated forever. The threat that haunted humanity for eight thousand years ended in a single night.",
+      "significance": "The climactic battle of the war against the dead. The longest battle sequence in television history. Arya Stark delivers the killing blow, fulfilling an arc that began in Season 1.",
+      "keyMoments": [
+        "The Dothraki charge into the darkness — their lights extinguished one by one",
+        "Melisandre lights the Dothraki arakhs and the trench around Winterfell",
+        "The dead pile against the walls and overwhelm the battlements",
+        "The Night King raises the fallen, including the dead in the Winterfell crypts",
+        "Theon Greyjoy charges the Night King to protect Bran and is killed",
+        "Jorah Mormont dies defending Daenerys",
+        "Lyanna Mormont kills a wight giant even as it crushes her",
+        "Arya Stark kills the Night King with the Valyrian steel catspaw dagger",
+        "Every wight and White Walker collapses instantly"
+      ],
+      "casualties_estimate": 50000,
+      "importance": 10
+    },
+    {
+      "id": "battle_020",
+      "name": "Battle of King's Landing",
+      "description": "Daenerys Targaryen launches her final assault on King's Landing. Despite Cersei positioning civilians as human shields throughout the city, Drogon systematically destroys the Iron Fleet and every scorpion ballista on the walls. The Golden Company is incinerated before they can form ranks. The Lannister garrison surrenders, the bells ring, and the city lays down its arms. Then Daenerys, consumed by grief and rage over Missandei's execution and the betrayals she has suffered, chooses to burn King's Landing anyway. Drogon strafes the streets and buildings in a systematic destruction that kills tens of thousands of innocent civilians. The city burns for hours as Stark and Targaryen ground forces — and some surrendered Lannister soldiers — devolve into looting and slaughter in the streets.",
+      "season": 8,
+      "episode": 5,
+      "episodeTitle": "The Bells",
+      "locationName": "King's Landing",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "siege",
+      "attackers": {
+        "name": "Targaryen forces",
+        "houses": ["House Targaryen", "House Stark"],
+        "commanders": ["Daenerys Targaryen", "Grey Worm", "Jon Snow"],
+        "strength": "~10,000 Unsullied and Northern soldiers, 1 dragon (Drogon)",
+        "casualties": "Light military casualties"
+      },
+      "defenders": {
+        "name": "Lannister-Golden Company forces",
+        "houses": ["House Lannister", "Golden Company"],
+        "commanders": ["Cersei Lannister", "Qyburn", "Harry Strickland", "Euron Greyjoy"],
+        "strength": "~20,000 Golden Company, Lannister garrison, Iron Fleet, scorpion ballistas",
+        "casualties": "Total military defeat; Golden Company annihilated; Iron Fleet destroyed"
+      },
+      "victor": "Targaryen",
+      "outcome": "King's Landing falls. Cersei and Jaime Lannister die beneath the Red Keep. The city is devastated. Daenerys's destruction of the city leads to her assassination by Jon Snow.",
+      "significance": "The fall of the capital and the destruction of the old order. Daenerys's transformation from liberator to destroyer. The defining tragedy of the series finale.",
+      "keyMoments": [
+        "Drogon destroys the Iron Fleet in a single pass",
+        "The Golden Company is obliterated before the gates",
+        "The Lannister army surrenders and the bells ring",
+        "Daenerys ignores the surrender and burns the city",
+        "The Hound fights the Mountain in Cleganebowl as the Red Keep collapses",
+        "Jaime and Cersei die together as the Red Keep caves in",
+        "Arya stumbles through the burning streets in horror",
+        "Jon Snow witnesses the devastation firsthand"
+      ],
+      "casualties_estimate": 500000,
+      "importance": 10
+    },
+    {
+      "id": "battle_021",
+      "name": "Battle of the Goldroad (Robb's campaign)",
+      "description": "During Robb Stark's invasion of the Westerlands, Northern forces ambush a Lannister column along the Goldroad, the major trade route connecting Casterly Rock to the rest of the realm. Exploiting the terrain and the element of surprise, the Stark forces scatter the Lannister patrol and seize control of the road, disrupting supply lines and further destabilizing Tywin Lannister's grip on his home territory.",
+      "season": 2,
+      "episode": 6,
+      "episodeTitle": "The Old Gods and the New",
+      "locationName": "The Goldroad (Westerlands)",
+      "locationCoords": { "lat": 7.0, "lng": -140.0 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Stark forces",
+        "houses": ["House Stark"],
+        "commanders": ["Robb Stark"],
+        "strength": "Northern cavalry raiders",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Lannister patrol",
+        "houses": ["House Lannister"],
+        "commanders": ["Lannister officers"],
+        "strength": "Lannister patrol forces",
+        "casualties": "Heavy — column scattered"
+      },
+      "victor": "Stark",
+      "outcome": "Lannister supply lines disrupted. The Westerlands raided for the first time in living memory.",
+      "significance": "Part of Robb's broader Westerlands campaign that threatened the Lannister heartland directly.",
+      "keyMoments": [
+        "Northern cavalry strikes from concealed positions",
+        "Lannister supply wagons captured or destroyed",
+        "Robb demonstrates his ability to fight a guerrilla campaign deep in enemy territory"
+      ],
+      "casualties_estimate": 1000,
+      "importance": 4
+    },
+    {
+      "id": "battle_022",
+      "name": "Sack of Winterfell",
+      "description": "Theon Greyjoy, holding Winterfell with a skeleton Ironborn garrison, is betrayed by Ramsay Snow (later Bolton) who arrives under the guise of being Theon's rescuer. After Theon's own men knock him unconscious to hand him over, the Bolton forces sack and burn Winterfell. The ancient castle is left a smoking ruin, its garrison put to the sword. Bran and Rickon Stark escape through the crypts with Hodor and Osha. The burning of Winterfell is a psychological blow that reverberates across the North.",
+      "season": 2,
+      "episode": 10,
+      "episodeTitle": "Valar Morghulis",
+      "locationName": "Winterfell",
+      "locationCoords": { "lat": 66.25, "lng": -123.33 },
+      "type": "siege",
+      "attackers": {
+        "name": "Bolton forces (disguised as allies)",
+        "houses": ["House Bolton"],
+        "commanders": ["Ramsay Snow"],
+        "strength": "~500 Bolton soldiers",
+        "casualties": "Minimal"
+      },
+      "defenders": {
+        "name": "Ironborn garrison",
+        "houses": ["House Greyjoy"],
+        "commanders": ["Theon Greyjoy"],
+        "strength": "~20 Ironborn",
+        "casualties": "Total — all Ironborn killed or captured; Theon taken prisoner"
+      },
+      "victor": "Bolton",
+      "outcome": "Winterfell sacked and burned. Theon captured and tortured by Ramsay. Bran and Rickon escape into the wild.",
+      "significance": "The destruction of the Stark ancestral home symbolized the collapse of the Northern cause. Set the stage for the Bolton occupation of the North.",
+      "keyMoments": [
+        "Theon gives a rousing speech to his Ironborn, who then knock him out",
+        "Ramsay's forces sack and burn Winterfell",
+        "Bran and Rickon escape through the crypts",
+        "Theon is taken as Ramsay's prisoner, beginning his transformation into Reek"
+      ],
+      "casualties_estimate": 200,
+      "importance": 7
+    },
+    {
+      "id": "battle_023",
+      "name": "Siege of Riverrun (Jaime's campaign)",
+      "description": "Jaime Lannister leads a siege of Riverrun, the last stronghold of Tully resistance, held by the obstinate Brynden 'Blackfish' Tully. Rather than waste men on a direct assault against the formidable river castle, Jaime threatens to catapult Edmure Tully's infant son over the walls and eventually convinces Edmure himself to order the garrison to surrender. Edmure enters the castle under a flag of parley and commands the drawbridge lowered. The Blackfish refuses to leave and dies fighting. Riverrun falls without a major battle, but through leverage and threat rather than honorable combat.",
+      "season": 6,
+      "episode": 8,
+      "episodeTitle": "No One",
+      "locationName": "Riverrun",
+      "locationCoords": { "lat": 22.29, "lng": -128.29 },
+      "type": "siege",
+      "attackers": {
+        "name": "Lannister-Frey forces",
+        "houses": ["House Lannister", "House Frey"],
+        "commanders": ["Jaime Lannister", "Bronn"],
+        "strength": "~8,000 Lannister soldiers, Frey levies",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Tully garrison",
+        "houses": ["House Tully"],
+        "commanders": ["Brynden 'Blackfish' Tully", "Edmure Tully"],
+        "strength": "~200 garrison troops",
+        "casualties": "Brynden Tully killed; garrison surrenders"
+      },
+      "victor": "Lannister",
+      "outcome": "Riverrun falls. The Blackfish dies fighting. The last organized Tully resistance is extinguished.",
+      "significance": "Ended Tully resistance in the Riverlands. Showcased Jaime's evolution from warrior to commander — winning through negotiation rather than bloodshed.",
+      "keyMoments": [
+        "Jaime threatens to catapult Edmure's infant son",
+        "Jaime and Brienne meet again and she fails to broker peace",
+        "Edmure orders the garrison to surrender from within",
+        "The Blackfish refuses to flee and dies sword in hand",
+        "Jaime watches Brienne row away from the battlements"
+      ],
+      "casualties_estimate": 10,
+      "importance": 5
+    },
+    {
+      "id": "battle_024",
+      "name": "Assault on Daznak's Pit",
+      "description": "During the great fighting games at Daznak's Pit in Meereen, the Sons of the Harpy launch a coordinated ambush against Daenerys Targaryen. Hundreds of masked insurgents reveal themselves throughout the crowd and begin slaughtering Unsullied guards and civilians. Daenerys's inner circle fights desperately to protect her as the trap closes. Jorah, Daario, Missandei, and Tyrion form a shrinking ring of defense in the center of the arena. Just as they are about to be overwhelmed, Drogon descends from the sky, incinerating the Harpy fighters. Daenerys climbs onto his back and takes flight for the first time, escaping the arena — leaving her stunned advisors below.",
+      "season": 5,
+      "episode": 9,
+      "episodeTitle": "The Dance of Dragons",
+      "locationName": "Meereen (Daznak's Pit)",
+      "locationCoords": { "lat": -45.49, "lng": 80.45 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Sons of the Harpy",
+        "houses": ["Sons of the Harpy (Slaver insurgency)"],
+        "commanders": ["Unknown (slaver conspiracy)"],
+        "strength": "Hundreds of disguised insurgents",
+        "casualties": "Heavy — many incinerated by Drogon"
+      },
+      "defenders": {
+        "name": "Targaryen forces",
+        "houses": ["House Targaryen"],
+        "commanders": ["Daenerys Targaryen", "Jorah Mormont", "Daario Naharis", "Grey Worm"],
+        "strength": "Unsullied guards, Daenerys's inner circle",
+        "casualties": "Moderate — Ser Barristan Selmy killed (earlier); many Unsullied killed in the pit"
+      },
+      "victor": "Targaryen (Daenerys escapes)",
+      "outcome": "Daenerys escapes on Drogon. The Sons of the Harpy attack fails to kill its target. The insurgency continues until the Masters' naval attack.",
+      "significance": "Daenerys rides a dragon for the first time. Demonstrated that the Sons of the Harpy could strike anywhere, even at the queen herself.",
+      "keyMoments": [
+        "Sons of the Harpy reveal themselves throughout the crowd",
+        "Jorah saves Daenerys by throwing a spear past her head into a Harpy",
+        "The group is surrounded in the center of the arena",
+        "Drogon descends and immolates the attackers",
+        "Daenerys climbs onto Drogon and flies away"
+      ],
+      "casualties_estimate": 500,
+      "importance": 7
+    },
+    {
+      "id": "battle_025",
+      "name": "Fall of Highgarden",
+      "description": "Following Cersei's alliance with Euron Greyjoy and the defection of House Tarly, the Lannister army marches on Highgarden, the seat of House Tyrell. Without their military strength — most of it destroyed in the Sept explosion — the Tyrells cannot mount a meaningful defense. The castle falls quickly. Jaime Lannister offers Olenna Tyrell a merciful death by poison rather than a public execution. In her final act of defiance, Olenna drinks the poison and then reveals that she was the one who poisoned Joffrey at his own wedding, ensuring Jaime knows the truth before she dies.",
+      "season": 7,
+      "episode": 3,
+      "episodeTitle": "The Queen's Justice",
+      "locationName": "Highgarden",
+      "locationCoords": { "lat": -23.97, "lng": -138.35 },
+      "type": "siege",
+      "attackers": {
+        "name": "Lannister-Tarly forces",
+        "houses": ["House Lannister", "House Tarly"],
+        "commanders": ["Jaime Lannister", "Randyll Tarly"],
+        "strength": "~10,000 soldiers",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Tyrell garrison",
+        "houses": ["House Tyrell"],
+        "commanders": ["Olenna Tyrell"],
+        "strength": "Minimal garrison (Tyrell military depleted)",
+        "casualties": "Total — garrison defeated, Olenna dies"
+      },
+      "victor": "Lannister",
+      "outcome": "Highgarden sacked. House Tyrell extinguished. Massive gold reserves seized to pay the Iron Bank.",
+      "significance": "Ended House Tyrell. Funded Cersei's alliance with the Golden Company. Olenna's parting confession about Joffrey's murder shattered Jaime's understanding of his family.",
+      "keyMoments": [
+        "Lannister forces overwhelm Highgarden's depleted garrison",
+        "Jaime offers Olenna poison rather than execution",
+        "Olenna drinks the poison and confesses to Joffrey's murder",
+        "Lannister forces loot the Tyrell treasury"
+      ],
+      "casualties_estimate": 500,
+      "importance": 7
+    },
+    {
+      "id": "battle_026",
+      "name": "Ambush at the Goldroad (Ned Stark era)",
+      "description": "During the early stages of the War of the Five Kings, Tywin Lannister sends Gregor Clegane — the Mountain — to ravage the Riverlands in retaliation for Catelyn's arrest of Tyrion. Clegane's raiders burn villages, slaughter civilians, and terrorize the countryside along the Goldroad and Trident. Ned Stark, as Hand of the King, dispatches Beric Dondarrion with a force to bring the Mountain to justice, setting in motion the creation of the Brotherhood Without Banners.",
+      "season": 1,
+      "episode": 6,
+      "episodeTitle": "A Golden Crown",
+      "locationName": "The Riverlands (Mummer's Ford)",
+      "locationCoords": { "lat": 13.94, "lng": -130.62 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Lannister raiders",
+        "houses": ["House Lannister"],
+        "commanders": ["Gregor Clegane (The Mountain)"],
+        "strength": "Raiding force of mounted soldiers",
+        "casualties": "None initially"
+      },
+      "defenders": {
+        "name": "Riverlands smallfolk / Dondarrion's force",
+        "houses": ["House Dondarrion", "Riverlands smallfolk"],
+        "commanders": ["Beric Dondarrion"],
+        "strength": "100 men sent by Ned Stark",
+        "casualties": "Heavy — Dondarrion's force is ambushed and scattered; Beric killed (the first time)"
+      },
+      "victor": "Lannister",
+      "outcome": "Beric's force is scattered at the Mummer's Ford. But the survivors reform as the Brotherhood Without Banners, waging guerrilla war for years.",
+      "significance": "Created the Brotherhood Without Banners. Established Gregor Clegane's reign of terror. Set the legal pretext for Lannister-Stark conflict.",
+      "keyMoments": [
+        "Ned Stark strips Gregor Clegane of all titles and lands",
+        "Ned sends Beric Dondarrion to bring the Mountain to justice",
+        "The Mountain ambushes Dondarrion's force at Mummer's Ford",
+        "Beric is killed but resurrected by Thoros of Myr"
+      ],
+      "casualties_estimate": 300,
+      "importance": 5
+    },
+    {
+      "id": "battle_027",
+      "name": "Capture of the Wight (Dragonpit demonstration)",
+      "description": "Following the capture of a single wight beyond the Wall, Jon Snow and his allies present it before the assembled leaders of Westeros at the Dragonpit in King's Landing. The wight is released from its box and charges at Cersei, terrifying the assembly. Sandor Clegane cuts it in half, and Jon demonstrates that only fire and dragonglass can destroy it. While not a battle in the traditional sense, this dramatic confrontation convinces most of the attendees that the threat is real. Cersei publicly pledges her forces to the fight, though she secretly plans to betray the alliance.",
+      "season": 7,
+      "episode": 7,
+      "episodeTitle": "The Dragon and the Wolf",
+      "locationName": "King's Landing (Dragonpit)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "duel",
+      "attackers": {
+        "name": "N/A (demonstration)",
+        "houses": [],
+        "commanders": [],
+        "strength": "One captured wight",
+        "casualties": "One wight destroyed"
+      },
+      "defenders": {
+        "name": "Assembled Westerosi leaders",
+        "houses": ["House Targaryen", "House Lannister", "House Stark"],
+        "commanders": ["Jon Snow", "Daenerys Targaryen", "Cersei Lannister", "Tyrion Lannister"],
+        "strength": "Guards and retainers",
+        "casualties": "None"
+      },
+      "victor": "Diplomatic — truce agreed (though Cersei later reneges)",
+      "outcome": "A temporary armistice declared. Cersei pledges forces to fight the dead (falsely). Jon bends the knee to Daenerys publicly.",
+      "significance": "The first and only time all major factions met face to face. Exposed Cersei's duplicity. Set the stage for the final two episodes of the war.",
+      "keyMoments": [
+        "The wight charges Cersei and is restrained",
+        "Jon demonstrates fire and dragonglass as the only weapons against the dead",
+        "Cersei agrees to a truce (deceptively)",
+        "Tyrion meets Cersei alone to negotiate",
+        "The Hound and the Mountain face each other for the first time since the Hound's childhood"
+      ],
+      "casualties_estimate": 0,
+      "importance": 6
+    },
+    {
+      "id": "battle_028",
+      "name": "Ambush of the Sand Snakes (Euron's attack)",
+      "description": "Euron Greyjoy's Iron Fleet ambushes Yara Greyjoy's fleet en route to Dorne, launching a devastating nighttime attack. Euron's flagship, the Silence, rams through the Targaryen fleet with fire ships and boarding parties. In the chaos, Euron personally kills two of the Sand Snakes — Obara and Nymeria — with their own weapons. He captures Yara Greyjoy and Ellaria Sand. Theon Greyjoy, overwhelmed by memories of Ramsay's torture, leaps overboard rather than fight to save his sister, leaving her in Euron's hands.",
+      "season": 7,
+      "episode": 2,
+      "episodeTitle": "Stormborn",
+      "locationName": "The Narrow Sea (near Dorne)",
+      "locationCoords": { "lat": -38.0, "lng": -80.0 },
+      "type": "naval",
+      "attackers": {
+        "name": "Iron Fleet (Euron's faction)",
+        "houses": ["House Greyjoy (Euron)"],
+        "commanders": ["Euron Greyjoy"],
+        "strength": "Iron Fleet — hundreds of warships",
+        "casualties": "Moderate"
+      },
+      "defenders": {
+        "name": "Targaryen-Greyjoy-Dornish fleet",
+        "houses": ["House Greyjoy (Yara)", "House Martell", "House Targaryen"],
+        "commanders": ["Yara Greyjoy", "Ellaria Sand", "Obara Sand", "Nymeria Sand", "Theon Greyjoy"],
+        "strength": "Fleet of warships, Sand Snake warriors",
+        "casualties": "Heavy — Obara and Nymeria Sand killed, Yara and Ellaria captured, most ships destroyed"
+      },
+      "victor": "Euron Greyjoy",
+      "outcome": "Yara captured. Ellaria Sand taken to Cersei. Two Sand Snakes killed. Theon escapes but is psychologically broken. Daenerys loses her Dornish allies.",
+      "significance": "Crippled Daenerys's naval power and eliminated the Dornish alliance. Established Euron as a genuinely dangerous adversary.",
+      "keyMoments": [
+        "Euron's fleet emerges from darkness to ambush the convoy",
+        "Euron kills Obara with her own spear and hangs Nymeria with her own whip",
+        "Euron captures Yara and taunts Theon",
+        "Theon jumps overboard, abandoning his sister",
+        "The Targaryen-Dornish fleet is shattered"
+      ],
+      "casualties_estimate": 2000,
+      "importance": 6
+    },
+    {
+      "id": "battle_029",
+      "name": "Sack of Astapor (by the Slave Masters)",
+      "description": "After Daenerys liberates Astapor and moves on to Yunkai, the city she left behind collapses into chaos. The council she appointed is overthrown and a butcher named Cleon seizes power. Eventually the Wise Masters of Yunkai recapture Astapor, sacking the city and re-enslaving its population. This offscreen event demonstrates the fragility of liberation without sustained governance.",
+      "season": 4,
+      "episode": 1,
+      "episodeTitle": "Two Swords",
+      "locationName": "Astapor",
+      "locationCoords": { "lat": -58.7, "lng": 71.79 },
+      "type": "siege",
+      "attackers": {
+        "name": "Yunkai slave masters",
+        "houses": ["Slavers of Yunkai"],
+        "commanders": ["Wise Masters of Yunkai"],
+        "strength": "Mercenary and slave armies",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Free Astapor (Cleon's regime)",
+        "houses": ["Free Astapor"],
+        "commanders": ["Cleon the Butcher King"],
+        "strength": "Poorly armed freedmen",
+        "casualties": "Heavy — city re-enslaved"
+      },
+      "victor": "Slaver Alliance",
+      "outcome": "Astapor falls back into slavery. The freedmen are re-enslaved or killed.",
+      "significance": "Showed that conquering slave cities was not enough — they needed sustained governance. Informed Daenerys's decision to stay and rule Meereen.",
+      "keyMoments": [
+        "Cleon's incompetent rule leads to Astapor's collapse",
+        "The Wise Masters retake the city",
+        "Refugees flee to Meereen, bringing disease and desperation",
+        "Daenerys decides she must stay and rule rather than simply conquer"
+      ],
+      "casualties_estimate": 3000,
+      "importance": 4
+    },
+    {
+      "id": "battle_030",
+      "name": "Massacre of the Stark Household (King's Landing)",
+      "description": "After Ned Stark's failed attempt to install Stannis as king following Robert's death, Cersei and Joffrey order the Lannister household guard to slaughter the Stark retainers in King's Landing. Lannister soldiers ambush the Stark men in the throne room and throughout the Red Keep. Ned's personal guard is cut down, including Jory Cassel who is killed by Jaime Lannister in an earlier confrontation. Ned is wounded, imprisoned, and ultimately executed on the steps of the Great Sept of Baelor.",
+      "season": 1,
+      "episode": 7,
+      "episodeTitle": "You Win or You Die",
+      "locationName": "King's Landing (Red Keep)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "massacre",
+      "attackers": {
+        "name": "Lannister forces / City Watch (betrayal)",
+        "houses": ["House Lannister", "City Watch (Littlefinger's betrayal)"],
+        "commanders": ["Cersei Lannister", "Petyr Baelish", "Meryn Trant"],
+        "strength": "Lannister household guard, City Watch (Gold Cloaks)",
+        "casualties": "Minimal"
+      },
+      "defenders": {
+        "name": "Stark household guard",
+        "houses": ["House Stark"],
+        "commanders": ["Eddard Stark"],
+        "strength": "~50 Stark retainers",
+        "casualties": "Total — all Stark men killed, Ned imprisoned"
+      },
+      "victor": "Lannister",
+      "outcome": "Ned Stark imprisoned and later executed. The Stark household in King's Landing destroyed. Sansa captured. Arya escapes with Syrio Forel's sacrifice.",
+      "significance": "Triggered the War of the Five Kings. Ned's execution set every subsequent conflict in motion.",
+      "keyMoments": [
+        "Littlefinger holds a knife to Ned's throat — 'I did warn you not to trust me'",
+        "The Gold Cloaks turn on the Stark men",
+        "Stark retainers are slaughtered in the throne room",
+        "Syrio Forel fights Meryn Trant with a wooden sword to let Arya escape",
+        "Ned is imprisoned in the Black Cells"
+      ],
+      "casualties_estimate": 50,
+      "importance": 8
+    },
+    {
+      "id": "battle_031",
+      "name": "Iron Islands Raid on Deepwood Motte",
+      "description": "As part of Balon Greyjoy's invasion of the North while its armies fight in the south, Ironborn forces under Yara Greyjoy seize Deepwood Motte, a Northern castle held by House Glover. The garrison, depleted by the war, cannot mount an effective defense. The capture gives the Ironborn a foothold deep in the North's western coast.",
+      "season": 2,
+      "episode": 3,
+      "episodeTitle": "What Is Dead May Never Die",
+      "locationName": "Deepwood Motte",
+      "locationCoords": { "lat": 70.19, "lng": -138.53 },
+      "type": "siege",
+      "attackers": {
+        "name": "Ironborn raiders",
+        "houses": ["House Greyjoy"],
+        "commanders": ["Yara Greyjoy"],
+        "strength": "~500 Ironborn warriors",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Glover garrison",
+        "houses": ["House Glover"],
+        "commanders": ["Robett Glover"],
+        "strength": "Skeleton garrison",
+        "casualties": "Castle taken, garrison subdued"
+      },
+      "victor": "Greyjoy",
+      "outcome": "Deepwood Motte captured. House Glover displaced. The Ironborn establish control over the western North.",
+      "significance": "Part of the broader Ironborn invasion that stretched the Northern war effort to breaking point while Robb campaigned in the south.",
+      "keyMoments": [
+        "Yara leads the Ironborn ashore",
+        "The depleted garrison cannot resist",
+        "Deepwood Motte falls to the Ironborn"
+      ],
+      "casualties_estimate": 100,
+      "importance": 3
+    },
+    {
+      "id": "battle_032",
+      "name": "Theon's Capture of Winterfell",
+      "description": "Theon Greyjoy, seeking to prove himself to his father Balon, seizes Winterfell with a small Ironborn force while the castle's garrison is away. Using his knowledge of Winterfell's defenses from his years as a ward, Theon scales the walls at night with grappling hooks and takes the castle virtually without a fight. He forces Bran Stark to yield the castle and declares himself Prince of Winterfell. When Bran and Rickon escape, Theon murders two farm boys and displays their burned corpses as the Stark children.",
+      "season": 2,
+      "episode": 6,
+      "episodeTitle": "The Old Gods and the New",
+      "locationName": "Winterfell",
+      "locationCoords": { "lat": 66.25, "lng": -123.33 },
+      "type": "siege",
+      "attackers": {
+        "name": "Ironborn raiders",
+        "houses": ["House Greyjoy"],
+        "commanders": ["Theon Greyjoy"],
+        "strength": "~20 Ironborn",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Winterfell skeleton garrison",
+        "houses": ["House Stark"],
+        "commanders": ["Bran Stark"],
+        "strength": "Minimal — mostly servants and elderly",
+        "casualties": "Ser Rodrik Cassel executed, several guards killed"
+      },
+      "victor": "Greyjoy",
+      "outcome": "Winterfell taken. Bran and Rickon fake their deaths and escape. Theon's position becomes untenable.",
+      "significance": "The symbolic fall of the Stark heartland. Theon's betrayal of the family that raised him became one of the war's defining moral tragedies.",
+      "keyMoments": [
+        "Theon scales the walls with grappling hooks at night",
+        "Bran yields Winterfell to Theon",
+        "Theon executes Ser Rodrik Cassel",
+        "Theon displays burned bodies claiming they are Bran and Rickon"
+      ],
+      "casualties_estimate": 20,
+      "importance": 6
+    },
+    {
+      "id": "battle_033",
+      "name": "Sack of the Targaryen Fleet (Casterly Rock & Euron)",
+      "description": "Daenerys sends the Unsullied, transported by the remnants of her fleet, to capture Casterly Rock while the Lannister army is presumed to be defending it. Grey Worm leads the Unsullied through the sewers — a secret passage Tyrion built during his time managing the drains — and the fortress falls with relative ease. But it is a trap: the Lannisters left only a skeleton garrison, having marched the bulk of their forces to sack Highgarden. Meanwhile, Euron Greyjoy's Iron Fleet sails around Westeros and destroys the Targaryen ships anchored outside Casterly Rock, stranding the Unsullied thousands of miles from their allies.",
+      "season": 7,
+      "episode": 3,
+      "episodeTitle": "The Queen's Justice",
+      "locationName": "Casterly Rock",
+      "locationCoords": { "lat": 6.32, "lng": -151.36 },
+      "type": "siege",
+      "attackers": {
+        "name": "Targaryen forces (Unsullied)",
+        "houses": ["House Targaryen"],
+        "commanders": ["Grey Worm"],
+        "strength": "~8,000 Unsullied, transport fleet",
+        "casualties": "Fleet destroyed; Unsullied stranded"
+      },
+      "defenders": {
+        "name": "Lannister skeleton garrison / Euron's fleet",
+        "houses": ["House Lannister", "House Greyjoy (Euron)"],
+        "commanders": ["Euron Greyjoy"],
+        "strength": "Small garrison at the Rock; Iron Fleet at sea",
+        "casualties": "Skeleton garrison lost (by design)"
+      },
+      "victor": "Lannister-Greyjoy (strategic)",
+      "outcome": "Casterly Rock taken but rendered worthless — stripped of gold and supplies. The Unsullied stranded without ships. Daenerys loses a major strategic asset.",
+      "significance": "Demonstrated Cersei and Jaime's cunning — sacrificing a worthless prize to destroy Daenerys's fleet and strand her best troops.",
+      "keyMoments": [
+        "Grey Worm leads Unsullied through Tyrion's sewer passage",
+        "The Unsullied discover only a skeleton garrison",
+        "Euron's fleet destroys the Targaryen ships in the harbor",
+        "Grey Worm realizes the trap as he watches his ships burn"
+      ],
+      "casualties_estimate": 3000,
+      "importance": 6
+    },
+    {
+      "id": "battle_034",
+      "name": "Assassination of Daenerys Targaryen",
+      "description": "In the aftermath of the destruction of King's Landing, Jon Snow ascends the steps of the ruined throne room to find Daenerys standing before the Iron Throne, triumphant amid the ashes of the city she burned. After a final conversation in which she speaks of building a new world, Jon kisses her — and drives a dagger into her heart. Drogon melts the Iron Throne in his grief, then carries Daenerys's body east, never to be seen again. Jon is imprisoned and eventually sent back to the Night's Watch.",
+      "season": 8,
+      "episode": 6,
+      "episodeTitle": "The Iron Throne",
+      "locationName": "King's Landing (Throne Room)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "duel",
+      "attackers": {
+        "name": "Jon Snow",
+        "houses": ["House Stark", "House Targaryen"],
+        "commanders": ["Jon Snow"],
+        "strength": "One man",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Daenerys Targaryen",
+        "houses": ["House Targaryen"],
+        "commanders": ["Daenerys Targaryen"],
+        "strength": "One queen, one dragon",
+        "casualties": "Daenerys killed"
+      },
+      "victor": "Jon Snow / the realm",
+      "outcome": "Daenerys killed. Drogon melts the Iron Throne and flies east with her body. Jon imprisoned. Bran Stark elected King.",
+      "significance": "Ended the Targaryen dynasty's bid for the throne forever. Destroyed the Iron Throne itself — the symbol that drove the entire conflict. The final act of the Game of Thrones.",
+      "keyMoments": [
+        "Daenerys speaks of liberating the world",
+        "Jon stabs Daenerys while kissing her",
+        "Drogon discovers Daenerys's body and melts the Iron Throne",
+        "Drogon carries Daenerys's body east over the sea",
+        "Jon is imprisoned by Grey Worm"
+      ],
+      "casualties_estimate": 1,
+      "importance": 10
+    },
+    {
+      "id": "battle_035",
+      "name": "Cleganebowl",
+      "description": "As King's Landing burns around them during Daenerys's assault, Sandor Clegane finally confronts his brother Gregor — the Mountain — on a crumbling staircase of the Red Keep. The Mountain, now an undead abomination kept alive by Qyburn's dark science, kills Qyburn with a casual swat when interrupted. The two brothers engage in a brutal fight. The Hound stabs the Mountain through the chest and skull to no effect — Gregor cannot die. Realizing that no weapon will kill his brother, the Hound tackles the Mountain through the crumbling wall, and both brothers plunge into the inferno below. Both die in fire — the element Sandor feared his entire life.",
+      "season": 8,
+      "episode": 5,
+      "episodeTitle": "The Bells",
+      "locationName": "King's Landing (Red Keep)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "duel",
+      "attackers": {
+        "name": "Sandor Clegane (The Hound)",
+        "houses": [],
+        "commanders": ["Sandor Clegane"],
+        "strength": "One man",
+        "casualties": "Sandor Clegane dies"
+      },
+      "defenders": {
+        "name": "Gregor Clegane (The Mountain)",
+        "houses": ["House Lannister"],
+        "commanders": ["Gregor Clegane"],
+        "strength": "One undead champion",
+        "casualties": "Gregor Clegane destroyed"
+      },
+      "victor": "Mutual destruction",
+      "outcome": "Both Clegane brothers die. Sandor conquers his fear of fire by choosing to die in flames to destroy his brother.",
+      "significance": "The resolution of one of the series' longest-running rivalries. Sandor Clegane's arc — from burned child to man who embraces fire to destroy evil — reaches its conclusion.",
+      "keyMoments": [
+        "The Hound tells Cersei to look at her protector and know what she has",
+        "Gregor kills Qyburn by smashing his skull against the wall",
+        "The Hound stabs the Mountain through the eye to no effect",
+        "The Hound tackles the Mountain through the wall into the fire below"
+      ],
+      "casualties_estimate": 2,
+      "importance": 7
+    },
+    {
+      "id": "battle_036",
+      "name": "Attack on the Kingsroad (Jaime vs. Ned)",
+      "description": "After Catelyn Stark seizes Tyrion Lannister at the Crossroads Inn, Jaime Lannister confronts Ned Stark on the streets of King's Landing, demanding his brother's release. When Ned refuses, Jaime's men kill Ned's retainers, including the loyal Jory Cassel — Jaime driving a dagger through his eye. Jaime and Ned cross swords in a brief but intense duel until a Lannister guard spears Ned through the leg from behind, ending the fight. Jaime punches the guard for interfering and rides away, leaving Ned crippled.",
+      "season": 1,
+      "episode": 5,
+      "episodeTitle": "The Wolf and the Lion",
+      "locationName": "King's Landing (streets)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Lannister guard",
+        "houses": ["House Lannister"],
+        "commanders": ["Jaime Lannister"],
+        "strength": "~20 Lannister soldiers",
+        "casualties": "Several killed"
+      },
+      "defenders": {
+        "name": "Stark retainers",
+        "houses": ["House Stark"],
+        "commanders": ["Eddard Stark"],
+        "strength": "~6 Stark guards",
+        "casualties": "All Stark guards killed including Jory Cassel; Ned wounded"
+      },
+      "victor": "Lannister",
+      "outcome": "Ned Stark wounded. All his guards killed. The open hostility between Stark and Lannister escalates beyond repair.",
+      "significance": "The first direct military confrontation between Stark and Lannister. Jory Cassel's death was deeply personal. Ned's injury limited his ability to act in the critical weeks that followed.",
+      "keyMoments": [
+        "Jaime demands the release of Tyrion",
+        "Lannister soldiers kill Jory Cassel — Jaime stabs him through the eye",
+        "Ned and Jaime duel in the street",
+        "A Lannister guard spears Ned through the leg",
+        "Jaime punches the guard and rides away"
+      ],
+      "casualties_estimate": 8,
+      "importance": 6
+    },
+    {
+      "id": "battle_037",
+      "name": "Frey Massacre (Arya's Revenge)",
+      "description": "Arya Stark, having learned the arts of the Faceless Men, infiltrates the Twins disguised as Walder Frey. She first feeds Lord Frey pies made from his own sons — Black Walder and Lothar Frey — then slits his throat. Later, she gathers all the male Freys for a feast, wearing Walder Frey's face. She poisons their wine and watches as every Frey man collapses and dies. She removes the face and tells the surviving Frey women to tell the world that the North remembers.",
+      "season": 7,
+      "episode": 1,
+      "episodeTitle": "Dragonstone",
+      "locationName": "The Twins",
+      "locationCoords": { "lat": 38.6, "lng": -128.73 },
+      "type": "massacre",
+      "attackers": {
+        "name": "Arya Stark",
+        "houses": ["House Stark"],
+        "commanders": ["Arya Stark"],
+        "strength": "One assassin",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "House Frey",
+        "houses": ["House Frey"],
+        "commanders": ["Walder Frey (already dead)"],
+        "strength": "Entire male line of House Frey",
+        "casualties": "Total — every Frey man poisoned"
+      },
+      "victor": "Stark",
+      "outcome": "House Frey exterminated. Justice for the Red Wedding. The Twins left to the surviving Frey women.",
+      "significance": "Vengeance for the Red Wedding. Demonstrated the terrifying capability Arya gained from the Faceless Men. One of the most satisfying moments of justice in the series.",
+      "keyMoments": [
+        "Arya (disguised as Walder) serves Frey pies made from his sons",
+        "Arya slits Walder Frey's throat (Season 6 finale)",
+        "Arya (wearing Walder's face) toasts the assembled Freys with poisoned wine",
+        "Every Frey man collapses and dies",
+        "Arya removes the face: 'Tell them the North remembers. Tell them winter came for House Frey.'"
+      ],
+      "casualties_estimate": 50,
+      "importance": 8
+    },
+    {
+      "id": "battle_038",
+      "name": "Raid on Craster's Keep (Jon's mission)",
+      "description": "Jon Snow leads a volunteer force of Night's Watch brothers to Craster's Keep to eliminate the mutineers who murdered Lord Commander Mormont. The mutineers under Karl Tanner must be silenced before they can reveal the Watch's weakness to Mance Rayder. Jon's force attacks the keep while Bran Stark — held captive by the mutineers — manages to send Hodor to break free. Locke, a Bolton spy among Jon's men, tries to abduct Bran but Hodor kills him while warged by Bran. Jon duels Karl Tanner and kills him. The keep is burned to the ground.",
+      "season": 4,
+      "episode": 5,
+      "episodeTitle": "First of His Name",
+      "locationName": "Craster's Keep",
+      "locationCoords": { "lat": 77.52, "lng": -111.53 },
+      "type": "ambush",
+      "attackers": {
+        "name": "Night's Watch loyalists",
+        "houses": ["Night's Watch"],
+        "commanders": ["Jon Snow"],
+        "strength": "~12 volunteers",
+        "casualties": "Light"
+      },
+      "defenders": {
+        "name": "Night's Watch mutineers",
+        "houses": ["Night's Watch (mutineers)"],
+        "commanders": ["Karl Tanner"],
+        "strength": "~11 mutineers",
+        "casualties": "Total — all mutineers killed"
+      },
+      "victor": "Night's Watch (loyalists)",
+      "outcome": "Mutineers killed. Craster's Keep burned. The security breach eliminated before Mance could exploit it.",
+      "significance": "Solidified Jon's leadership among the Watch. Eliminated a threat that could have doomed Castle Black.",
+      "keyMoments": [
+        "Jon's force attacks the keep at night",
+        "Locke tries to abduct Bran but is killed by Hodor (warged by Bran)",
+        "Jon duels Karl Tanner and kills him with a blade through the skull",
+        "Craster's Keep is burned to the ground",
+        "Bran chooses not to reveal himself to Jon and continues north"
+      ],
+      "casualties_estimate": 15,
+      "importance": 4
+    },
+    {
+      "id": "battle_039",
+      "name": "Execution of Ned Stark",
+      "description": "On the steps of the Great Sept of Baelor before a jeering crowd, King Joffrey Baratheon reneges on the agreement for Ned Stark to take the black and instead orders Ser Ilyn Payne to execute the former Hand of the King. Using Ned's own Valyrian steel greatsword Ice, Payne beheads Eddard Stark as Sansa screams and Arya is shielded by Yoren of the Night's Watch. The execution shatters any possibility of peace and plunges the realm into total war.",
+      "season": 1,
+      "episode": 9,
+      "episodeTitle": "Baelor",
+      "locationName": "King's Landing (Great Sept of Baelor)",
+      "locationCoords": { "lat": 1.32, "lng": -105.99 },
+      "type": "massacre",
+      "attackers": {
+        "name": "The Crown",
+        "houses": ["House Baratheon of King's Landing", "House Lannister"],
+        "commanders": ["Joffrey Baratheon", "Cersei Lannister"],
+        "strength": "City Watch, Kingsguard",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Eddard Stark (prisoner)",
+        "houses": ["House Stark"],
+        "commanders": [],
+        "strength": "None — unarmed prisoner",
+        "casualties": "Ned Stark executed"
+      },
+      "victor": "The Crown",
+      "outcome": "Ned Stark executed. The North rallies for war. Robb Stark declared King in the North. The War of the Five Kings ignites.",
+      "significance": "The inciting event of the entire war. Ned's death broke every rule and proved that no character was safe. Set the Stark children on their individual journeys across the world.",
+      "keyMoments": [
+        "Ned confesses to treason to protect his daughters",
+        "Joffrey orders the execution despite Cersei's counsel for mercy",
+        "Ser Ilyn Payne beheads Ned with his own sword Ice",
+        "Arya is hidden by Yoren in the crowd",
+        "Sansa faints on the steps"
+      ],
+      "casualties_estimate": 1,
+      "importance": 10
+    },
+    {
+      "id": "battle_040",
+      "name": "Battle of Moat Cailin",
+      "description": "Ramsay Bolton sends Theon Greyjoy — broken and conditioned as 'Reek' — to negotiate the surrender of the Ironborn garrison holding Moat Cailin, the strategic fortress that controls the only land passage between the North and the South. The Ironborn, sick, starving, and abandoned by Yara, initially resist but ultimately accept the offer of safe passage home. Ramsay flays them alive anyway. With Moat Cailin cleared, Roose Bolton's army marches north, and Roose is formally named Warden of the North.",
+      "season": 4,
+      "episode": 8,
+      "episodeTitle": "The Mountain and the Viper",
+      "locationName": "Moat Cailin",
+      "locationCoords": { "lat": 53.88, "lng": -122.36 },
+      "type": "siege",
+      "attackers": {
+        "name": "Bolton forces",
+        "houses": ["House Bolton"],
+        "commanders": ["Ramsay Bolton", "Theon Greyjoy (as Reek)"],
+        "strength": "Bolton army",
+        "casualties": "None"
+      },
+      "defenders": {
+        "name": "Ironborn garrison",
+        "houses": ["House Greyjoy"],
+        "commanders": ["Ralf Kenning"],
+        "strength": "~60 Ironborn (sick and starving)",
+        "casualties": "Total — all killed after surrender"
+      },
+      "victor": "Bolton",
+      "outcome": "Moat Cailin recaptured. The North opened to Bolton control. Roose Bolton named Warden of the North.",
+      "significance": "Secured Bolton control of the North. Demonstrated Ramsay's cruelty in flaying men who surrendered under a flag of truce.",
+      "keyMoments": [
+        "Theon/Reek negotiates with the dying Ironborn garrison",
+        "The Ironborn accept terms of surrender",
+        "Ramsay breaks his word and flays the surrendered Ironborn",
+        "Roose Bolton rides through Moat Cailin as Warden of the North"
+      ],
+      "casualties_estimate": 60,
+      "importance": 5
+    }
+  ]
+}
