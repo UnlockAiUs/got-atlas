@@ -317,6 +317,7 @@ export default function TimelineView() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeThread, setActiveThread] = useState<string | null>(null);
   const [visibleSeason, setVisibleSeason] = useState(1);
+  const [showThreads, setShowThreads] = useState(false);
 
   // Refs for scroll
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -508,7 +509,7 @@ export default function TimelineView() {
     <div className="timeline-view">
       {/* ---- TOP CONTROLS ---- */}
       <div className="timeline-controls">
-        {/* Season tabs */}
+        {/* Season tabs — horizontal scrollable on mobile */}
         <div className="timeline-season-tabs">
           {Array.from({ length: SEASON_COUNT }, (_, i) => i + 1).map((s) => (
             <SeasonTab
@@ -541,7 +542,7 @@ export default function TimelineView() {
           )}
         </div>
 
-        {/* Filter chips */}
+        {/* Filter chips — horizontal scrollable on mobile */}
         <div className="timeline-filters">
           {FILTER_CATEGORIES.map((cat) => (
             <FilterChip
@@ -596,8 +597,16 @@ export default function TimelineView() {
             />
           </div>
 
-          {/* Narrative threads */}
-          <div className="timeline-threads">
+          {/* Narrative threads — behind toggle on mobile */}
+          <button
+            type="button"
+            onClick={() => setShowThreads((prev) => !prev)}
+            className="timeline-threads-toggle"
+          >
+            Threads {activeThread ? "(1)" : ""}
+            <span className="timeline-threads-toggle__chevron">{showThreads ? "\u25B4" : "\u25BE"}</span>
+          </button>
+          <div className={`timeline-threads ${showThreads ? "timeline-threads--open" : ""}`}>
             <span className="timeline-threads__label">Threads:</span>
             {NARRATIVE_THREADS.map((thread) => (
               <button
@@ -629,6 +638,7 @@ export default function TimelineView() {
         ref={scrollContainerRef}
         className="timeline-scroll-container"
         onScroll={handleScroll}
+        style={{ touchAction: "pan-y" }}
       >
         <div className="timeline-track">
           {/* Season bands */}
@@ -1320,5 +1330,170 @@ const timelineStyles = /* css */ `
 .timeline-minimap__bar--active .timeline-minimap__label {
   color: var(--text-gold, #E8D08C);
   font-weight: 600;
+}
+
+/* ---- THREADS TOGGLE (visible on mobile only, inline on desktop) ---- */
+.timeline-threads-toggle {
+  display: none; /* hidden on desktop */
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #A8A5A0);
+  background: rgba(34, 34, 44, 0.6);
+  border: 1px solid rgba(200, 169, 81, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 200ms;
+  white-space: nowrap;
+  min-height: 44px;
+}
+.timeline-threads-toggle__chevron {
+  font-size: 10px;
+}
+
+/* ---- MOBILE RESPONSIVE ---- */
+@media (max-width: 767px) {
+  /* Controls: tighter padding */
+  .timeline-controls {
+    padding: 8px 12px 6px;
+    gap: 6px;
+  }
+
+  /* Season tabs: horizontal scroll, no wrap */
+  .timeline-season-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .timeline-season-tabs::-webkit-scrollbar { display: none; }
+  .timeline-season-tab {
+    flex-shrink: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Filter chips: horizontal scroll */
+  .timeline-filters {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .timeline-filters::-webkit-scrollbar { display: none; }
+  .timeline-filter-chip {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Controls row 2: stack vertically */
+  .timeline-controls__row2 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  /* Importance toggle: larger tap target */
+  .timeline-importance-toggle {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* Spoiler control: full width row */
+  .timeline-spoiler-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .timeline-spoiler-control__slider {
+    flex: 1;
+    min-width: 100px;
+    min-height: 44px;
+  }
+
+  /* Threads toggle: show on mobile */
+  .timeline-threads-toggle {
+    display: flex;
+  }
+
+  /* Threads: hidden by default on mobile, shown when toggled */
+  .timeline-threads {
+    display: none;
+    flex-wrap: wrap;
+  }
+  .timeline-threads--open {
+    display: flex;
+  }
+  .timeline-thread-chip {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Search: larger */
+  .timeline-search__input {
+    font-size: 14px;
+    padding: 10px 30px 10px 32px;
+    min-height: 44px;
+  }
+  .timeline-search__clear {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    right: 0;
+  }
+
+  /* Season band: narrower cards */
+  .timeline-episode-col {
+    min-width: 120px;
+  }
+  .timeline-season-band__title {
+    font-size: 12px;
+  }
+  .timeline-season-band__count {
+    font-size: 9px;
+  }
+
+  /* Event cards: slightly more compact */
+  .timeline-card {
+    padding: 5px 7px;
+  }
+  .timeline-card__name {
+    font-size: 10px;
+  }
+  .timeline-card__meta {
+    font-size: 9px;
+  }
+  .timeline-card__icon {
+    font-size: 12px;
+  }
+
+  /* Touch active states */
+  .timeline-card:active {
+    transform: scale(0.98);
+    background: rgba(34, 34, 44, 0.95);
+  }
+  .timeline-season-tab:active {
+    transform: scale(0.95);
+  }
+  .timeline-filter-chip:active {
+    transform: scale(0.95);
+  }
+  .timeline-thread-chip:active {
+    transform: scale(0.95);
+  }
 }
 `;

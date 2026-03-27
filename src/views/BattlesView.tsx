@@ -332,7 +332,7 @@ function BattleCard({
 
   return (
     <div
-      className="card"
+      className="card p-3 md:p-4"
       style={{
         position: "relative",
         borderTop: `2px solid ${borderColor}`,
@@ -345,9 +345,9 @@ function BattleCard({
 
       {/* Battle name */}
       <h3
+        className="text-[15px] md:text-[18px]"
         style={{
           fontFamily: "'Cinzel', serif",
-          fontSize: 18,
           fontWeight: 700,
           color: "var(--text-primary)",
           marginBottom: 4,
@@ -376,17 +376,8 @@ function BattleCard({
         {battle.location}
       </div>
 
-      {/* Attacker vs Defender */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          marginBottom: 16,
-          padding: "12px 0",
-          borderTop: "1px solid var(--border-subtle)",
-          borderBottom: "1px solid var(--border-subtle)",
-        }}
-      >
+      {/* Attacker vs Defender — stacks vertically on mobile */}
+      <div className="battles-vs-layout">
         <HouseColumn
           role="Attacker"
           house={battle.attackerHouse}
@@ -435,9 +426,10 @@ function BattleCard({
       {/* View Details button (disabled) — wrapper captures mouse events since
            disabled buttons do not fire pointer events in many browsers */}
       <div
-        style={{ position: "relative", display: "inline-block" }}
+        style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8 }}
         onMouseEnter={() => setTooltipVisible(true)}
         onMouseLeave={() => setTooltipVisible(false)}
+        onTouchStart={() => setTooltipVisible(true)}
       >
         <button
           disabled
@@ -448,12 +440,25 @@ function BattleCard({
             fontSize: 12,
             padding: "6px 16px",
             pointerEvents: "none",
+            minHeight: 44,
           }}
         >
           View Details
         </button>
+        <span
+          className="md:hidden"
+          style={{
+            fontFamily: "'Inter', sans-serif",
+            fontSize: 11,
+            color: "var(--text-tertiary)",
+            fontStyle: "italic",
+          }}
+        >
+          Coming Soon
+        </span>
         {tooltipVisible && (
           <div
+            className="hidden md:block"
             style={{
               position: "absolute",
               bottom: "calc(100% + 8px)",
@@ -735,6 +740,33 @@ function StatsSidebar({ stats, battles }: { stats: BattleStats; battles: BattleD
 }
 
 // ---------------------------------------------------------------------------
+// Responsive styles
+// ---------------------------------------------------------------------------
+
+const battlesResponsiveStyles = /* css */ `
+.battles-vs-layout {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 767px) {
+  .battles-vs-layout {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+  }
+  .battles-vs-layout > div:first-child,
+  .battles-vs-layout > div:last-child {
+    width: 100%;
+  }
+}
+`;
+
+// ---------------------------------------------------------------------------
 // Main BattlesView
 // ---------------------------------------------------------------------------
 
@@ -761,33 +793,16 @@ export default function BattlesView() {
         background: "var(--bg-base)",
       }}
     >
+      <style>{battlesResponsiveStyles}</style>
       {/* Hero section */}
-      <div
-        style={{
-          padding: "48px 32px 32px",
-          textAlign: "center",
-          borderBottom: "1px solid var(--border-subtle)",
-        }}
-      >
+      <div className="px-4 pt-8 pb-6 md:px-8 md:pt-12 md:pb-8 text-center border-b border-[var(--border-subtle)]">
         <h1
-          className="heading-gold"
-          style={{
-            fontSize: "var(--text-3xl)",
-            marginBottom: 8,
-          }}
+          className="heading-gold text-xl md:text-[var(--text-3xl)]"
+          style={{ marginBottom: 8 }}
         >
           The Campaigns
         </h1>
-        <p
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "var(--text-base)",
-            color: "var(--text-secondary)",
-            maxWidth: 560,
-            margin: "0 auto",
-            lineHeight: 1.6,
-          }}
-        >
+        <p className="font-['Inter',sans-serif] text-sm md:text-base text-[var(--text-secondary)] max-w-[560px] mx-auto leading-relaxed">
           Major battles and military engagements that shaped the fate of Westeros,
           from the Blackwater to the fall of King's Landing.
         </p>
@@ -795,25 +810,10 @@ export default function BattlesView() {
       </div>
 
       {/* Main content */}
-      <div
-        style={{
-          display: "flex",
-          gap: 24,
-          padding: "24px 32px 48px",
-          maxWidth: 1280,
-          margin: "0 auto",
-        }}
-      >
+      <div className="flex gap-4 md:gap-6 px-4 py-4 md:px-8 md:py-6 md:pb-12 max-w-[1280px] mx-auto">
         {/* Battle cards grid */}
-        <div
-          style={{
-            flex: 1,
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 420px), 1fr))",
-            gap: 20,
-            alignContent: "start",
-          }}
-        >
+        <div className="flex-1 grid grid-cols-1 md:grid-cols-[repeat(auto-fill,minmax(min(100%,420px),1fr))] gap-4 md:gap-5 content-start">
+
           {visibleBattles.length === 0 ? (
             <div
               style={{

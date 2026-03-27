@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useAppStore } from "../stores/atlasStore";
 import type {
@@ -48,6 +48,7 @@ const MAJOR_HOUSES: { id: string; label: string }[] = [
 const SEASONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 const ROW_HEIGHT = 64;
+const ROW_HEIGHT_MOBILE = 96;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -245,7 +246,7 @@ function FilterChip({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        padding: "4px 12px",
+        padding: "6px 12px",
         borderRadius: 16,
         fontSize: "var(--text-xs)",
         fontWeight: 600,
@@ -254,6 +255,9 @@ function FilterChip({
         border: active ? "1px solid var(--gold-bright)" : "1px solid var(--steel-mid)",
         background: active ? "var(--gold-primary)" : "transparent",
         color: active ? "var(--bg-abyss)" : "var(--steel-bright)",
+        minHeight: 44,
+        flexShrink: 0,
+        whiteSpace: "nowrap",
       }}
     >
       {label}
@@ -326,8 +330,18 @@ export default function DeathsView() {
   const [genderFilter, setGenderFilter] = useState<string | null>(null);
   const [sortKey, setSortKey] = useState<SortKey>("name");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
+  const [isMobile, setIsMobile] = useState(false);
 
   const scrollParentRef = useRef<HTMLDivElement>(null);
+
+  // Detect mobile viewport
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   // Build all death entries once
   const allDeaths = useMemo(() => {
@@ -441,10 +455,11 @@ export default function DeathsView() {
   }, [allDeaths, spoiler, search, houseFilter, seasonFilter, genderFilter, sortKey, sortDir]);
 
   // Virtualizer
+  const rowHeight = isMobile ? ROW_HEIGHT_MOBILE : ROW_HEIGHT;
   const virtualizer = useVirtualizer({
     count: filteredDeaths.length,
     getScrollElement: () => scrollParentRef.current,
-    estimateSize: () => ROW_HEIGHT,
+    estimateSize: () => rowHeight,
     overscan: 15,
   });
 
@@ -496,7 +511,7 @@ export default function DeathsView() {
           ================================================================ */}
       <header
         style={{
-          padding: "32px 32px 20px",
+          padding: isMobile ? "20px 16px 14px" : "32px 32px 20px",
           background: "linear-gradient(180deg, rgba(139,0,0,0.15) 0%, transparent 100%)",
           borderBottom: "1px solid var(--border-subtle)",
           flexShrink: 0,
@@ -505,7 +520,7 @@ export default function DeathsView() {
         <h1
           className="heading-gold"
           style={{
-            fontSize: "var(--text-3xl)",
+            fontSize: isMobile ? "var(--text-xl)" : "var(--text-3xl)",
             margin: 0,
             lineHeight: 1.1,
           }}
@@ -516,7 +531,7 @@ export default function DeathsView() {
           style={{
             fontFamily: "'Cormorant Garamond', 'Georgia', serif",
             fontStyle: "italic",
-            fontSize: "var(--text-lg)",
+            fontSize: isMobile ? "var(--text-base)" : "var(--text-lg)",
             color: "var(--text-secondary)",
             margin: "6px 0 0",
           }}
@@ -531,12 +546,14 @@ export default function DeathsView() {
       <section
         style={{
           display: "flex",
-          alignItems: "center",
-          gap: 16,
-          padding: "16px 32px",
+          alignItems: isMobile ? "stretch" : "center",
+          gap: isMobile ? 8 : 16,
+          padding: isMobile ? "12px 16px" : "16px 32px",
           borderBottom: "1px solid var(--border-subtle)",
           flexShrink: 0,
           overflowX: "auto",
+          flexWrap: isMobile ? "wrap" : "nowrap",
+          WebkitOverflowScrolling: "touch" as React.CSSProperties["WebkitOverflowScrolling"],
         }}
       >
         <StatCard label="Named Deaths" value={stats.total} accent />
@@ -601,11 +618,11 @@ export default function DeathsView() {
           ================================================================ */}
       <section
         style={{
-          padding: "12px 32px",
+          padding: isMobile ? "10px 16px" : "12px 32px",
           borderBottom: "1px solid var(--border-subtle)",
           display: "flex",
           flexDirection: "column",
-          gap: 10,
+          gap: isMobile ? 8 : 10,
           flexShrink: 0,
         }}
       >
@@ -618,24 +635,34 @@ export default function DeathsView() {
             onChange={(e) => setSearch(e.target.value)}
             style={{
               flex: 1,
-              maxWidth: 320,
-              padding: "6px 14px",
+              maxWidth: isMobile ? undefined : 320,
+              padding: isMobile ? "10px 14px" : "6px 14px",
               borderRadius: 8,
               border: "1px solid var(--steel-dark)",
               background: "var(--bg-surface)",
               color: "var(--text-primary)",
-              fontSize: "var(--text-sm)",
+              fontSize: isMobile ? "14px" : "var(--text-sm)",
               outline: "none",
+              minHeight: 44,
             }}
           />
-          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)" }}>
+          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", whiteSpace: "nowrap" }}>
             {filteredDeaths.length} result{filteredDeaths.length !== 1 ? "s" : ""}
           </span>
         </div>
 
-        {/* House chips */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", marginRight: 4 }}>
+        {/* House chips — horizontal scroll on mobile */}
+        <div style={{
+          display: "flex",
+          flexWrap: isMobile ? "nowrap" : "wrap",
+          gap: 6,
+          alignItems: "center",
+          overflowX: isMobile ? "auto" : undefined,
+          WebkitOverflowScrolling: "touch" as React.CSSProperties["WebkitOverflowScrolling"],
+          scrollbarWidth: "none" as const,
+          msOverflowStyle: "none" as React.CSSProperties["msOverflowStyle"],
+        }}>
+          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", marginRight: 4, flexShrink: 0 }}>
             House:
           </span>
           <FilterChip
@@ -653,9 +680,18 @@ export default function DeathsView() {
           ))}
         </div>
 
-        {/* Season + Gender chips */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", marginRight: 4 }}>
+        {/* Season + Gender chips — horizontal scroll on mobile */}
+        <div style={{
+          display: "flex",
+          flexWrap: isMobile ? "nowrap" : "wrap",
+          gap: 6,
+          alignItems: "center",
+          overflowX: isMobile ? "auto" : undefined,
+          WebkitOverflowScrolling: "touch" as React.CSSProperties["WebkitOverflowScrolling"],
+          scrollbarWidth: "none" as const,
+          msOverflowStyle: "none" as React.CSSProperties["msOverflowStyle"],
+        }}>
+          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", marginRight: 4, flexShrink: 0 }}>
             Season:
           </span>
           <FilterChip
@@ -678,10 +714,11 @@ export default function DeathsView() {
               height: 20,
               background: "var(--steel-dark)",
               margin: "0 8px",
+              flexShrink: 0,
             }}
           />
 
-          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", marginRight: 4 }}>
+          <span style={{ fontSize: "var(--text-xs)", color: "var(--text-tertiary)", marginRight: 4, flexShrink: 0 }}>
             Gender:
           </span>
           <FilterChip
@@ -701,11 +738,11 @@ export default function DeathsView() {
       </section>
 
       {/* ================================================================
-          Column Headers (sortable)
+          Column Headers (sortable) — hidden on mobile (cards are self-describing)
           ================================================================ */}
       <div
         style={{
-          display: "grid",
+          display: isMobile ? "none" : "grid",
           gridTemplateColumns: "48px 1fr 180px 1fr 120px",
           gap: 8,
           padding: "8px 32px",
@@ -805,6 +842,93 @@ export default function DeathsView() {
             const entry = filteredDeaths[virtualRow.index];
             const isEven = virtualRow.index % 2 === 0;
 
+            if (isMobile) {
+              // --- MOBILE CARD LAYOUT ---
+              return (
+                <div
+                  key={entry.character.id}
+                  data-index={virtualRow.index}
+                  ref={virtualizer.measureElement}
+                  onClick={() => handleRowClick(entry.character.id)}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: ROW_HEIGHT_MOBILE,
+                    transform: `translateY(${virtualRow.start}px)`,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 4,
+                    padding: "8px 16px",
+                    cursor: "pointer",
+                    background: isEven ? "var(--bg-surface)" : "var(--bg-elevated)",
+                    borderLeft: "3px solid var(--blood-primary)",
+                    transition: "background 120ms ease",
+                  }}
+                >
+                  {/* Row 1: Portrait + Name + House badge */}
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <PortraitCircle character={entry.character} />
+                    <div style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
+                      <div style={{
+                        color: "var(--text-primary)",
+                        fontSize: 14,
+                        fontWeight: 600,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}>
+                        {entry.character.displayName}
+                      </div>
+                    </div>
+                    {entry.houseName ? (
+                      <span style={{
+                        display: "inline-block",
+                        padding: "2px 8px",
+                        borderRadius: 12,
+                        fontSize: 11,
+                        fontWeight: 600,
+                        background: "rgba(200,169,81,0.12)",
+                        color: "var(--gold-light)",
+                        border: "1px solid var(--border-subtle)",
+                        whiteSpace: "nowrap",
+                        flexShrink: 0,
+                      }}>
+                        {shortHouseName(entry.houseName)}
+                      </span>
+                    ) : null}
+                    {entry.seasonNum !== null ? (
+                      <span style={{
+                        fontSize: 11,
+                        color: "var(--blood-bright)",
+                        fontWeight: 600,
+                        flexShrink: 0,
+                      }}>
+                        S{entry.seasonNum}{entry.episodeNum !== null ? `E${entry.episodeNum}` : ""}
+                      </span>
+                    ) : (
+                      <span style={{ fontSize: 11, color: "var(--text-disabled)", flexShrink: 0 }}>
+                        Book
+                      </span>
+                    )}
+                  </div>
+                  {/* Row 2: Cause of death */}
+                  <div style={{
+                    fontSize: 12,
+                    color: "var(--text-secondary)",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    paddingLeft: 46,
+                  }}>
+                    {entry.deathText || "\u2014"}
+                  </div>
+                </div>
+              );
+            }
+
+            // --- DESKTOP TABLE ROW ---
             return (
               <div
                 key={entry.character.id}

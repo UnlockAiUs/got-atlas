@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useNavigate } from "react-router-dom";
+import { Drawer } from "vaul";
 import { useAppStore } from "../stores/atlasStore";
 import type {
   AtlasCharacter,
@@ -25,6 +26,30 @@ import {
   getEventDetails,
   getBattleDetails,
 } from "../lib/enrichedData";
+
+// ===========================================================================
+// useIsMobile hook — matches Tailwind's md breakpoint (768px)
+// ===========================================================================
+
+const MOBILE_MQ = "(max-width: 767px)";
+
+function subscribeToMediaQuery(cb: () => void) {
+  const mql = window.matchMedia(MOBILE_MQ);
+  mql.addEventListener("change", cb);
+  return () => mql.removeEventListener("change", cb);
+}
+
+function getIsMobileSnapshot() {
+  return window.matchMedia(MOBILE_MQ).matches;
+}
+
+function getIsMobileServerSnapshot() {
+  return false; // SSR fallback
+}
+
+function useIsMobile() {
+  return useSyncExternalStore(subscribeToMediaQuery, getIsMobileSnapshot, getIsMobileServerSnapshot);
+}
 
 // ===========================================================================
 // SVG Icons (small, inline, typed entity icons)
@@ -1671,6 +1696,41 @@ function EmptyState() {
 // Main DetailPanel
 // ===========================================================================
 
+// ===========================================================================
+// Snap point type & constants
+// ===========================================================================
+
+type SnapPoint = number | string;
+
+const SNAP_PEEK: SnapPoint = "120px";
+const SNAP_HALF: SnapPoint = 0.5;
+const SNAP_FULL: SnapPoint = 0.9;
+const SNAP_POINTS: SnapPoint[] = [SNAP_PEEK, SNAP_HALF, SNAP_FULL];
+
+// ===========================================================================
+// Entity type icon for the peek header
+// ===========================================================================
+
+const ENTITY_TYPE_ICONS: Record<string, React.ReactNode> = {
+  character: <IconPerson size={11} />,
+  house: <IconShield size={11} />,
+  place: <IconCastle size={11} />,
+  event: <IconClock size={11} />,
+  battle: <IconSwords size={11} />,
+};
+
+const ENTITY_TYPE_LABELS: Record<string, string> = {
+  character: "Character",
+  house: "House",
+  place: "Location",
+  event: "Event",
+  battle: "Battle",
+};
+
+// ===========================================================================
+// Main DetailPanel
+// ===========================================================================
+
 export default function DetailPanel() {
   const atlas = useAppStore((s) => s.atlas);
   const enrichedData = useAppStore((s) => s.enrichedData);
@@ -1687,6 +1747,27 @@ export default function DetailPanel() {
   const enrichedStatus = useAppStore((s) => s.enrichedStatus);
 
   const canGoBack = breadcrumbs.length > 1;
+  const isMobile = useIsMobile();
+
+  // ----- Mobile bottom-sheet snap state -----
+  const [activeSnap, setActiveSnap] = useState<SnapPoint>(SNAP_HALF);
+  const prevEntityKeyRef = useRef<string | null>(null);
+
+  // Compute a stable key for the currently-selected entity so we know when it changes
+  const entityKey = selectedCharacterId
+    ?? selectedHouseId
+    ?? selectedPlaceId
+    ?? selectedEventId
+    ?? selectedBattleId
+    ?? null;
+
+  // Reset to half snap whenever the selected entity changes
+  useEffect(() => {
+    if (entityKey && entityKey !== prevEntityKeyRef.current) {
+      setActiveSnap(SNAP_HALF);
+    }
+    prevEntityKeyRef.current = entityKey;
+  }, [entityKey]);
 
   // Lazy-load enriched data on first open
   useEffect(() => {
@@ -1708,6 +1789,22 @@ export default function DetailPanel() {
     () => (atlas ? getPlace(atlas, selectedPlaceId) : null),
     [atlas, selectedPlaceId],
   );
+
+  // Derive entity name and type for the peek header
+  const entityMeta = useMemo(() => {
+    if (character) return { name: character.displayName, type: "character" };
+    if (house) return { name: house.name, type: "house" };
+    if (place) return { name: place.name, type: "place" };
+    if (selectedEventId && enrichedData) {
+      const evt = enrichedData.events.find((e) => e.id === selectedEventId);
+      if (evt) return { name: evt.name, type: "event" };
+    }
+    if (selectedBattleId && enrichedData) {
+      const battle = enrichedData.battles.find((b) => b.id === selectedBattleId);
+      if (battle) return { name: battle.name, type: "battle" };
+    }
+    return null;
+  }, [character, house, place, selectedEventId, selectedBattleId, enrichedData]);
 
   // Escape key: go back if there's history, otherwise close
   useEffect(() => {
@@ -1743,98 +1840,134 @@ export default function DetailPanel() {
     <EmptyState />
   );
 
-  return (
-    <>
-      {/* Mobile: bottom sheet overlay */}
-      <div className="md:hidden fixed inset-0 z-40 flex flex-col justify-end">
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0 bg-black/50"
-          onClick={closeDetailPanel}
-        />
-        {/* Sheet */}
-        <aside
-          aria-label="Detail panel"
-          className="relative z-10 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] rounded-t-2xl max-h-[70vh] flex flex-col animate-slide-up"
-        >
-          {/* Drag handle */}
-          <div className="flex justify-center pt-2 pb-1 shrink-0">
-            <div className="w-8 h-1 rounded-full bg-[var(--bg-highlight)]" />
-          </div>
-          {/* Navigation header */}
-          <div className="flex items-center gap-2 px-4 pb-2 shrink-0">
-            {/* Back button */}
-            {canGoBack && (
+  // ----- Determine which sections to show based on snap -----
+  const isAtPeek = activeSnap === SNAP_PEEK;
+  const isAtFull = activeSnap === SNAP_FULL;
+
+  // ----- Mobile: Vaul Drawer -----
+  if (isMobile) {
+    return (
+      <Drawer.Root
+        open={detailPanelOpen}
+        onOpenChange={(open) => {
+          if (!open) closeDetailPanel();
+        }}
+        snapPoints={SNAP_POINTS}
+        activeSnapPoint={activeSnap}
+        setActiveSnapPoint={setActiveSnap as (snapPoint: string | number | null) => void}
+        modal={false}
+      >
+        <Drawer.Portal>
+          <Drawer.Content
+            aria-label="Detail panel"
+            className="fixed inset-x-0 bottom-0 z-40 flex flex-col rounded-t-2xl bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] outline-none"
+            style={{ maxHeight: "90vh" }}
+          >
+            {/* ---- Drag handle ---- */}
+            <div className="flex justify-center pt-3 pb-2 shrink-0">
+              <div className="w-10 h-1 rounded-full bg-[var(--accent-primary)]" />
+            </div>
+
+            {/* ---- Peek header: always visible ---- */}
+            <div className="flex items-center gap-2 px-4 pb-2 shrink-0">
+              {canGoBack && (
+                <button
+                  type="button"
+                  onClick={goBack}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 border border-[var(--accent-primary)]/25 hover:border-[var(--accent-primary)]/40 transition-all duration-150 cursor-pointer"
+                  aria-label="Go back to previous item"
+                >
+                  <IconArrowLeft size={14} />
+                </button>
+              )}
+              {entityMeta && (
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <h2 className="font-[Cinzel] text-base font-semibold text-[var(--text-gold)] truncate leading-tight">
+                    {entityMeta.name}
+                  </h2>
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded-full bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)] shrink-0">
+                    {ENTITY_TYPE_ICONS[entityMeta.type]}
+                    {ENTITY_TYPE_LABELS[entityMeta.type]}
+                  </span>
+                </div>
+              )}
               <button
                 type="button"
-                onClick={goBack}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 border border-[var(--accent-primary)]/25 hover:border-[var(--accent-primary)]/40 transition-all duration-150 cursor-pointer"
-                aria-label="Go back to previous item"
+                onClick={closeDetailPanel}
+                className="p-1.5 rounded-lg hover:bg-white/[0.08] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors shrink-0"
+                aria-label="Close detail panel"
               >
-                <IconArrowLeft size={14} />
-                <span>Back</span>
+                <IconClose />
               </button>
-            )}
-            <div className="flex-1" />
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={closeDetailPanel}
-              className="p-1.5 rounded-lg hover:bg-white/[0.08] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
-              aria-label="Close detail panel"
-              title="Close (clears history)"
-            >
-              <IconClose />
-            </button>
-          </div>
-          <BreadcrumbTrail />
-          <div className="px-4 pb-6 overflow-y-auto">
-            {panelContent}
-          </div>
-        </aside>
-      </div>
+            </div>
 
-      {/* Desktop: side panel */}
-      <aside
-        aria-label="Detail panel"
-        className="hidden md:flex shrink-0 w-[400px] border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] flex-col overflow-hidden transition-all duration-200"
-      >
-        {/* Navigation header */}
-        <div className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0">
-          {/* Back button */}
-          {canGoBack && (
-            <button
-              type="button"
-              onClick={goBack}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 border border-[var(--accent-primary)]/25 hover:border-[var(--accent-primary)]/40 transition-all duration-150 cursor-pointer"
-              aria-label="Go back to previous item"
-              title="Go back (Esc)"
-            >
-              <IconArrowLeft size={14} />
-              <span>Back</span>
-            </button>
-          )}
-          {!canGoBack && (
-            <span className="text-[10px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Details</span>
-          )}
-          <div className="flex-1" />
-          {/* Close button */}
+            {/* ---- "Swipe up" hint at peek ---- */}
+            {isAtPeek && (
+              <div className="flex justify-center pb-2">
+                <span className="text-[10px] text-[var(--text-tertiary)] animate-pulse">
+                  Swipe up for more
+                </span>
+              </div>
+            )}
+
+            {/* ---- Main content: hidden at peek ---- */}
+            {!isAtPeek && (
+              <div
+                className={`flex flex-col min-h-0 flex-1 ${isAtFull ? "overflow-y-auto" : "overflow-hidden"}`}
+              >
+                <BreadcrumbTrail />
+                <div className="px-4 pb-6">
+                  {panelContent}
+                </div>
+              </div>
+            )}
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
+    );
+  }
+
+  // ----- Desktop: side panel (unchanged) -----
+  return (
+    <aside
+      aria-label="Detail panel"
+      className="hidden md:flex shrink-0 w-[400px] border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] flex-col overflow-hidden transition-all duration-200"
+    >
+      {/* Navigation header */}
+      <div className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0">
+        {/* Back button */}
+        {canGoBack && (
           <button
             type="button"
-            onClick={closeDetailPanel}
-            className="p-1.5 rounded-lg hover:bg-white/[0.08] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
-            aria-label="Close detail panel"
-            title="Close panel"
+            onClick={goBack}
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 border border-[var(--accent-primary)]/25 hover:border-[var(--accent-primary)]/40 transition-all duration-150 cursor-pointer"
+            aria-label="Go back to previous item"
+            title="Go back (Esc)"
           >
-            <IconClose />
+            <IconArrowLeft size={14} />
+            <span>Back</span>
           </button>
-        </div>
-        <BreadcrumbTrail />
-        {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto px-4 pb-6">
-          {panelContent}
-        </div>
-      </aside>
-    </>
+        )}
+        {!canGoBack && (
+          <span className="text-[10px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">Details</span>
+        )}
+        <div className="flex-1" />
+        {/* Close button */}
+        <button
+          type="button"
+          onClick={closeDetailPanel}
+          className="p-1.5 rounded-lg hover:bg-white/[0.08] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
+          aria-label="Close detail panel"
+          title="Close panel"
+        >
+          <IconClose />
+        </button>
+      </div>
+      <BreadcrumbTrail />
+      {/* Scrollable body */}
+      <div className="flex-1 overflow-y-auto px-4 pb-6">
+        {panelContent}
+      </div>
+    </aside>
   );
 }

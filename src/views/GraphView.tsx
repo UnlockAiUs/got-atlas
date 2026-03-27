@@ -284,6 +284,9 @@ interface ControlPanelProps {
   nodeCount: number;
   edgeCount: number;
   onFitView: () => void;
+  isMobile: boolean;
+  isOpen: boolean;
+  onToggle: () => void;
 }
 
 function ControlPanel({
@@ -294,6 +297,9 @@ function ControlPanel({
   nodeCount,
   edgeCount,
   onFitView,
+  isMobile,
+  isOpen,
+  onToggle,
 }: ControlPanelProps) {
   const FILTER_LABELS: Record<
     RelationshipCategory,
@@ -305,139 +311,208 @@ function ControlPanel({
     conflict: { label: "Conflict", color: EDGE_COLORS.conflict },
   };
 
-  return (
-    <div
-      className="absolute top-4 right-4 z-30 flex flex-col gap-3 p-4 rounded-xl border border-[var(--border-medium)]"
-      style={{
-        background: "rgba(17, 17, 22, 0.75)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        minWidth: 200,
-      }}
-    >
-      {/* View mode toggle */}
-      <div>
-        <label className="block text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 font-semibold">
-          View Mode
-        </label>
-        <div className="flex rounded-lg overflow-hidden border border-[var(--border-subtle)]">
-          <button
-            type="button"
-            onClick={() => onModeChange("dynasty")}
-            className={`flex-1 px-3 py-1.5 text-xs font-medium transition-colors ${
-              mode === "dynasty"
-                ? "bg-[var(--accent-primary)] text-[var(--bg-abyss)]"
-                : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
-            }`}
-          >
-            Dynasty
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange("ego")}
-            className={`flex-1 px-3 py-1.5 text-xs font-medium transition-colors ${
-              mode === "ego"
-                ? "bg-[var(--accent-primary)] text-[var(--bg-abyss)]"
-                : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
-            }`}
-          >
-            Ego Network
-          </button>
-        </div>
-      </div>
-
-      {/* Edge filters */}
-      <div>
-        <label className="block text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 font-semibold">
-          Edge Types
-        </label>
-        <div className="flex flex-col gap-1">
-          {ALL_CATEGORIES.map((cat) => {
-            const info = FILTER_LABELS[cat];
-            const checked = edgeFilter.has(cat);
-            return (
-              <label
-                key={cat}
-                className="flex items-center gap-2 cursor-pointer group"
-              >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => onToggleEdgeFilter(cat)}
-                  className="sr-only"
-                />
-                <span
-                  className="flex items-center justify-center w-3.5 h-3.5 rounded border transition-colors"
-                  style={{
-                    borderColor: checked ? info.color : "var(--text-disabled)",
-                    backgroundColor: checked ? info.color : "transparent",
-                  }}
-                >
-                  {checked && (
-                    <svg
-                      width="8"
-                      height="8"
-                      viewBox="0 0 8 8"
-                      fill="none"
-                      stroke="var(--bg-abyss)"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="1,4 3,6 7,2" />
-                    </svg>
-                  )}
-                </span>
-                <span
-                  className="flex items-center gap-1.5 text-xs transition-colors"
-                  style={{
-                    color: checked
-                      ? "var(--text-primary)"
-                      : "var(--text-disabled)",
-                  }}
-                >
-                  <span
-                    className="w-2.5 h-0.5 rounded-full inline-block"
-                    style={{ backgroundColor: info.color }}
-                  />
-                  {info.label}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Fit to view */}
+  // On mobile: FAB button when closed, bottom sheet when open
+  if (isMobile && !isOpen) {
+    return (
       <button
         type="button"
-        onClick={onFitView}
-        className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] transition-colors"
+        onClick={onToggle}
+        className="absolute bottom-4 right-4 z-30 flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-medium)]"
+        style={{
+          background: "rgba(17, 17, 22, 0.85)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          minWidth: 48,
+          minHeight: 48,
+        }}
+        aria-label="Open graph controls"
       >
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M8 3H5a2 2 0 00-2 2v3" />
-          <path d="M21 8V5a2 2 0 00-2-2h-3" />
-          <path d="M3 16v3a2 2 0 002 2h3" />
-          <path d="M16 21h3a2 2 0 002-2v-3" />
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
         </svg>
-        Fit to View
       </button>
+    );
+  }
 
-      {/* Stats */}
-      <div className="flex items-center justify-between text-[10px] text-[var(--text-tertiary)] tabular-nums pt-1 border-t border-[var(--border-subtle)]">
-        <span>{nodeCount} nodes</span>
-        <span>{edgeCount} edges</span>
+  const panelClasses = isMobile
+    ? "fixed bottom-0 left-0 right-0 z-40 flex flex-col gap-3 p-4 pt-2 rounded-t-2xl border-t border-[var(--border-medium)]"
+    : "absolute top-4 right-4 z-30 flex flex-col gap-3 p-4 rounded-xl border border-[var(--border-medium)]";
+
+  return (
+    <>
+      {/* Backdrop on mobile */}
+      {isMobile && isOpen && (
+        <div
+          className="fixed inset-0 z-30"
+          style={{ background: "rgba(0,0,0,0.4)" }}
+          onClick={onToggle}
+        />
+      )}
+      <div
+        className={panelClasses}
+        style={{
+          background: isMobile ? "rgba(17, 17, 22, 0.95)" : "rgba(17, 17, 22, 0.75)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          minWidth: isMobile ? undefined : 200,
+          maxHeight: isMobile ? "60vh" : undefined,
+          overflowY: isMobile ? "auto" : undefined,
+        }}
+      >
+        {/* Close button on mobile */}
+        {isMobile && (
+          <div className="flex justify-between items-center mb-1">
+            <span className="text-xs font-semibold text-[var(--text-gold)] uppercase tracking-wider">Graph Controls</span>
+            <button
+              type="button"
+              onClick={onToggle}
+              className="flex items-center justify-center w-11 h-11 rounded-lg text-[var(--text-secondary)]"
+              aria-label="Close controls"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+        )}
+
+        {/* View mode toggle */}
+        <div>
+          <label className="block text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 font-semibold">
+            View Mode
+          </label>
+          <div className="flex rounded-lg overflow-hidden border border-[var(--border-subtle)]">
+            <button
+              type="button"
+              onClick={() => onModeChange("dynasty")}
+              className={`flex-1 px-3 py-2.5 md:py-1.5 text-xs font-medium transition-colors ${
+                mode === "dynasty"
+                  ? "bg-[var(--accent-primary)] text-[var(--bg-abyss)]"
+                  : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
+              }`}
+            >
+              Dynasty
+            </button>
+            <button
+              type="button"
+              onClick={() => onModeChange("ego")}
+              className={`flex-1 px-3 py-2.5 md:py-1.5 text-xs font-medium transition-colors ${
+                mode === "ego"
+                  ? "bg-[var(--accent-primary)] text-[var(--bg-abyss)]"
+                  : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
+              }`}
+            >
+              Ego Network
+            </button>
+          </div>
+        </div>
+
+        {/* Edge filters */}
+        <div>
+          <label className="block text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5 font-semibold">
+            Edge Types
+          </label>
+          <div className={isMobile ? "flex flex-wrap gap-2" : "flex flex-col gap-1"}>
+            {ALL_CATEGORIES.map((cat) => {
+              const info = FILTER_LABELS[cat];
+              const checked = edgeFilter.has(cat);
+              return (
+                <label
+                  key={cat}
+                  className="flex items-center gap-2 cursor-pointer group"
+                  style={{ minHeight: isMobile ? 44 : undefined }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggleEdgeFilter(cat)}
+                    className="sr-only"
+                  />
+                  <span
+                    className="flex items-center justify-center w-5 h-5 md:w-3.5 md:h-3.5 rounded border transition-colors"
+                    style={{
+                      borderColor: checked ? info.color : "var(--text-disabled)",
+                      backgroundColor: checked ? info.color : "transparent",
+                    }}
+                  >
+                    {checked && (
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 8 8"
+                        fill="none"
+                        stroke="var(--bg-abyss)"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="1,4 3,6 7,2" />
+                      </svg>
+                    )}
+                  </span>
+                  <span
+                    className="flex items-center gap-1.5 text-xs transition-colors"
+                    style={{
+                      color: checked
+                        ? "var(--text-primary)"
+                        : "var(--text-disabled)",
+                    }}
+                  >
+                    <span
+                      className="w-2.5 h-0.5 rounded-full inline-block"
+                      style={{ backgroundColor: info.color }}
+                    />
+                    {info.label}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Fit to view */}
+        <button
+          type="button"
+          onClick={onFitView}
+          className="flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-1.5 text-xs font-medium rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] transition-colors"
+          style={{ minHeight: isMobile ? 44 : undefined }}
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M8 3H5a2 2 0 00-2 2v3" />
+            <path d="M21 8V5a2 2 0 00-2-2h-3" />
+            <path d="M3 16v3a2 2 0 002 2h3" />
+            <path d="M16 21h3a2 2 0 002-2v-3" />
+          </svg>
+          Fit to View
+        </button>
+
+        {/* Legend on mobile (since bottom legend is hidden) */}
+        {isMobile && (
+          <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-[var(--border-subtle)]">
+            {ALL_CATEGORIES.filter((cat) => edgeFilter.has(cat)).map((cat) => (
+              <div key={cat} className="flex items-center gap-1.5">
+                <span className="w-4 h-0.5 rounded-full" style={{ backgroundColor: EDGE_COLORS[cat] }} />
+                <span className="text-[10px] text-[var(--text-tertiary)] capitalize">{cat}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Stats */}
+        <div className="flex items-center justify-between text-[10px] text-[var(--text-tertiary)] tabular-nums pt-1 border-t border-[var(--border-subtle)]">
+          <span>{nodeCount} nodes</span>
+          <span>{edgeCount} edges</span>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -472,6 +547,20 @@ export default function GraphView() {
     () => new Set(),
   );
   const [graphError, setGraphError] = useState<string | null>(null);
+  const [controlsOpen, setControlsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile viewport
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+    const handler = (e: MediaQueryListEvent) => {
+      setIsMobile(e.matches);
+      if (!e.matches) setControlsOpen(false); // reset when switching to desktop
+    };
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   // Sync mode from URL/store
   useEffect(() => {
@@ -762,11 +851,14 @@ export default function GraphView() {
         nodeCount={nodeCount}
         edgeCount={edgeCount}
         onFitView={handleFitView}
+        isMobile={isMobile}
+        isOpen={controlsOpen}
+        onToggle={() => setControlsOpen((prev) => !prev)}
       />
 
-      {/* Mode indicator (bottom-left) */}
+      {/* Mode indicator (bottom-left) — hidden on mobile when controls open */}
       <div
-        className="absolute bottom-4 left-4 z-30 flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)]"
+        className={`absolute bottom-4 left-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] ${isMobile && controlsOpen ? "hidden" : ""}`}
         style={{
           background: "rgba(17, 17, 22, 0.75)",
           backdropFilter: "blur(16px)",
@@ -792,9 +884,9 @@ export default function GraphView() {
         </span>
       </div>
 
-      {/* Legend (bottom-center) */}
+      {/* Legend (bottom-center) — hidden on mobile (legend is in the control panel overlay) */}
       <div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-4 px-4 py-2 rounded-lg border border-[var(--border-subtle)]"
+        className="hidden md:flex absolute bottom-4 left-1/2 -translate-x-1/2 z-20 items-center gap-4 px-4 py-2 rounded-lg border border-[var(--border-subtle)]"
         style={{
           background: "rgba(17, 17, 22, 0.75)",
           backdropFilter: "blur(16px)",

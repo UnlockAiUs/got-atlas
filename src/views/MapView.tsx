@@ -2,6 +2,7 @@ import { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useAppStore } from "../stores/atlasStore";
+import { useIsMobile } from "../hooks/useIsMobile";
 import {
   describeRange,
   getCharacter,
@@ -261,18 +262,21 @@ function createPlaceIcon(
   place: AtlasPlace,
   isSelected: boolean,
   zoomLevel: number,
+  mobile = false,
 ): L.DivIcon {
   const locType = inferLocationType(place);
   const major = isMajorPlace(place);
   const markerDef = MARKER_SVG[locType] ?? MARKER_SVG.landmark;
 
-  // Size scales with zoom and importance
+  // Size scales with zoom and importance — ~30% larger on mobile for tap targets
+  const mobileScale = mobile ? 1.3 : 1;
   let baseSize: number;
   if (major) {
     baseSize = zoomLevel <= ZOOM_THRESHOLD_MAJOR ? 28 : zoomLevel <= ZOOM_THRESHOLD_MEDIUM ? 24 : 20;
   } else {
     baseSize = zoomLevel <= ZOOM_THRESHOLD_MEDIUM ? 16 : 18;
   }
+  baseSize = Math.round(baseSize * mobileScale);
   const size = isSelected ? baseSize + 6 : baseSize;
 
   const color = isSelected ? "var(--gold-glow)" : major ? "var(--gold-light)" : "var(--gold-primary)";
@@ -299,15 +303,19 @@ function createPlaceIcon(
       ">${place.name}</div>`
     : "";
 
+  // On mobile, ensure at least 44px tap target (invisible hit area around icon)
+  const hitSize = mobile ? Math.max(44, size) : size;
+  const hitPad = (hitSize - size) / 2;
+
   return L.divIcon({
     className: `got-place-marker ${pulseClass} ${selectedClass}`,
-    html: `<div class="got-marker-wrapper" style="color: ${color}; filter: drop-shadow(0 0 ${glowSize}px ${glowColor});">
+    html: `<div class="got-marker-wrapper" style="color: ${color}; filter: drop-shadow(0 0 ${glowSize}px ${glowColor});${hitPad > 0 ? ` padding: ${hitPad}px;` : ""}">
       <svg width="${size}" height="${size}" viewBox="${markerDef.viewBox}" xmlns="http://www.w3.org/2000/svg">
         ${markerDef.svg}
       </svg>
     </div>${labelHtml}`,
-    iconSize: [size, size + (showLabel ? 16 : 0)],
-    iconAnchor: [size / 2, size / 2],
+    iconSize: [hitSize, hitSize + (showLabel ? 16 : 0)],
+    iconAnchor: [hitSize / 2, hitSize / 2],
   });
 }
 
@@ -353,24 +361,28 @@ function createEmptyPlaceIcon(
 // Battle marker icon
 // ---------------------------------------------------------------------------
 
-function createBattleIcon(victorColor: string | undefined, isHovered: boolean): L.DivIcon {
+function createBattleIcon(victorColor: string | undefined, isHovered: boolean, mobile = false): L.DivIcon {
   const color = victorColor ?? "#E05A4A";
-  const size = isHovered ? 28 : 22;
+  const mobileScale = mobile ? 1.3 : 1;
+  const size = Math.round((isHovered ? 28 : 22) * mobileScale);
   const glow = isHovered ? 14 : 8;
   const markerDef = MARKER_SVG.battle;
+
+  const hitSize = mobile ? Math.max(44, size) : size;
+  const hitPad = (hitSize - size) / 2;
 
   return L.divIcon({
     className: "got-place-marker got-battle-marker",
     html: `<div class="got-marker-wrapper" style="
       color: ${color};
-      filter: drop-shadow(0 0 ${glow}px ${color});
+      filter: drop-shadow(0 0 ${glow}px ${color});${hitPad > 0 ? ` padding: ${hitPad}px;` : ""}
     ">
       <svg width="${size}" height="${size}" viewBox="${markerDef.viewBox}" xmlns="http://www.w3.org/2000/svg">
         ${markerDef.svg}
       </svg>
     </div>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
+    iconSize: [hitSize, hitSize],
+    iconAnchor: [hitSize / 2, hitSize / 2],
   });
 }
 
@@ -473,6 +485,11 @@ export default function MapView() {
   const loadEnrichedData = useAppStore((s) => s.loadEnrichedData);
   const mapFlyToPlaceId = useAppStore((s) => s.mapFlyToPlaceId);
   const clearFlyTo = useAppStore((s) => s.clearFlyTo);
+
+  const isMobile = useIsMobile();
+
+  // Mobile layer-controls modal state
+  const [mobileLayersOpen, setMobileLayersOpen] = useState(false);
 
   // Ensure enriched data is loaded (for content detection)
   useEffect(() => {
@@ -592,7 +609,10 @@ export default function MapView() {
       zoomControl: false,
     });
 
-    L.control.zoom({ position: "bottomright" }).addTo(map);
+    // Only add +/- zoom buttons on desktop; mobile uses pinch-to-zoom
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+    }
 
     markersGroupRef.current = L.layerGroup().addTo(map);
     battlesGroupRef.current = L.layerGroup().addTo(map);
@@ -749,32 +769,35 @@ export default function MapView() {
       if (hasContent) {
         // --- INTERACTIVE MARKER (place has content) ---
         const isSelected = place.id === selectedPlaceId;
-        const icon = createPlaceIcon(place, isSelected, currentZoom);
+        const icon = createPlaceIcon(place, isSelected, currentZoom, isMobile);
 
         const marker = L.marker([place.lat, place.lng], {
           icon,
           interactive: true,
         });
 
-        // Build rich tooltip content
-        const locType = inferLocationType(place);
-        const typeLabel = locType.charAt(0).toUpperCase() + locType.slice(1);
-        const houseStr = place.houseName ? ` &middot; ${place.houseName}` : "";
-        const titleStr = place.title && place.title !== place.name
-          ? `<div style="opacity:0.7; font-size:0.8em; margin-top:2px;">${place.title}</div>`
-          : "";
+        // On desktop, bind hover tooltip. On mobile, skip tooltips — tap goes
+        // straight to detail panel (no hover state on touch devices).
+        if (!isMobile) {
+          const locType = inferLocationType(place);
+          const typeLabel = locType.charAt(0).toUpperCase() + locType.slice(1);
+          const houseStr = place.houseName ? ` &middot; ${place.houseName}` : "";
+          const titleStr = place.title && place.title !== place.name
+            ? `<div style="opacity:0.7; font-size:0.8em; margin-top:2px;">${place.title}</div>`
+            : "";
 
-        marker.bindTooltip(
-          `<div style="font-family:'Cinzel',serif; font-size:12px; font-weight:600; color:var(--gold-light);">${place.name}</div>
-           <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">${typeLabel}${houseStr}</div>
-           ${titleStr}`,
-          {
-            className: "got-tooltip",
-            direction: "top",
-            offset: [0, -8],
-            opacity: 0.95,
-          },
-        );
+          marker.bindTooltip(
+            `<div style="font-family:'Cinzel',serif; font-size:12px; font-weight:600; color:var(--gold-light);">${place.name}</div>
+             <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">${typeLabel}${houseStr}</div>
+             ${titleStr}`,
+            {
+              className: "got-tooltip",
+              direction: "top",
+              offset: [0, -8],
+              opacity: 0.95,
+            },
+          );
+        }
 
         marker.on("click", () => {
           selectPlace(place.id, place.name);
@@ -787,27 +810,29 @@ export default function MapView() {
 
         const marker = L.marker([place.lat, place.lng], {
           icon,
-          interactive: true,   // must be true for tooltip to work
+          interactive: !isMobile,   // must be true for tooltip to work on desktop; skip on mobile
           bubblingMouseEvents: false,
         });
 
-        // Simple name-only tooltip on hover
-        marker.bindTooltip(
-          `<div style="font-family:'Cinzel',serif; font-size:11px; font-weight:400; color:#b0aca0;">${place.name}</div>`,
-          {
-            className: "got-tooltip got-tooltip-dim",
-            direction: "top",
-            offset: [0, -4],
-            opacity: 1,
-          },
-        );
+        // Simple name-only tooltip on hover — desktop only
+        if (!isMobile) {
+          marker.bindTooltip(
+            `<div style="font-family:'Cinzel',serif; font-size:11px; font-weight:400; color:#b0aca0;">${place.name}</div>`,
+            {
+              className: "got-tooltip got-tooltip-dim",
+              direction: "top",
+              offset: [0, -4],
+              opacity: 1,
+            },
+          );
+        }
 
         // No click handler — clicking does nothing for empty places
 
         marker.addTo(markersGroup);
       }
     }
-  }, [atlas, selectedPlaceId, selectPlace, showMarkers, currentZoom, placeIdsWithContent]);
+  }, [atlas, selectedPlaceId, selectPlace, showMarkers, currentZoom, placeIdsWithContent, isMobile]);
 
   // ----- Render battle markers -----
   useEffect(() => {
@@ -826,27 +851,30 @@ export default function MapView() {
     );
 
     for (const battle of visibleBattles) {
-      const icon = createBattleIcon(battle.victorHouseColor, false);
+      const icon = createBattleIcon(battle.victorHouseColor, false, isMobile);
       const marker = L.marker([battle.lat, battle.lng], { icon });
 
-      marker.bindTooltip(
-        `<div style="font-family:'Cinzel',serif; font-size:12px; font-weight:600; color:${battle.victorHouseColor};">${battle.name}</div>
-         <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">Season ${battle.season}, Episode ${battle.episode}</div>
-         <div style="font-size:10px; color:var(--text-tertiary); margin-top:2px;">Victor: ${battle.victor}</div>`,
-        {
-          className: "got-tooltip got-battle-tooltip",
-          direction: "top",
-          offset: [0, -8],
-          opacity: 0.95,
-        },
-      );
+      // Tooltips on desktop only; mobile goes straight to detail on tap
+      if (!isMobile) {
+        marker.bindTooltip(
+          `<div style="font-family:'Cinzel',serif; font-size:12px; font-weight:600; color:${battle.victorHouseColor};">${battle.name}</div>
+           <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">Season ${battle.season}, Episode ${battle.episode}</div>
+           <div style="font-size:10px; color:var(--text-tertiary); margin-top:2px;">Victor: ${battle.victor}</div>`,
+          {
+            className: "got-tooltip got-battle-tooltip",
+            direction: "top",
+            offset: [0, -8],
+            opacity: 0.95,
+          },
+        );
 
-      marker.on("mouseover", () => {
-        marker.setIcon(createBattleIcon(battle.victorHouseColor, true));
-      });
-      marker.on("mouseout", () => {
-        marker.setIcon(createBattleIcon(battle.victorHouseColor, false));
-      });
+        marker.on("mouseover", () => {
+          marker.setIcon(createBattleIcon(battle.victorHouseColor, true));
+        });
+        marker.on("mouseout", () => {
+          marker.setIcon(createBattleIcon(battle.victorHouseColor, false));
+        });
+      }
 
       // On click — select the closest place or log the battle (extend when detail panel supports battles)
       marker.on("click", () => {
@@ -867,7 +895,7 @@ export default function MapView() {
 
       marker.addTo(battlesGroup);
     }
-  }, [atlas, showBattles, currentZoom, spoiler.maxSeason, spoiler.maxEpisode, selectPlace]);
+  }, [atlas, showBattles, currentZoom, spoiler.maxSeason, spoiler.maxEpisode, selectPlace, isMobile]);
 
   // ----- Render character paths -----
   useEffect(() => {
@@ -1100,21 +1128,42 @@ export default function MapView() {
     [handleTimelineInteraction],
   );
 
+  // Touch support for timeline scrubber
+  const handleTimelineTouchStart = useCallback(
+    (e: React.TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      setIsDraggingTimeline(true);
+      handleTimelineInteraction(e.touches[0].clientX);
+    },
+    [handleTimelineInteraction],
+  );
+
   useEffect(() => {
     if (!isDraggingTimeline) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       handleTimelineInteraction(e.clientX);
     };
-    const handleMouseUp = () => {
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        handleTimelineInteraction(e.touches[0].clientX);
+      }
+    };
+    const handleEnd = () => {
       setIsDraggingTimeline(false);
     };
 
     window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("mouseup", handleEnd);
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    window.addEventListener("touchend", handleEnd);
+    window.addEventListener("touchcancel", handleEnd);
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("mouseup", handleEnd);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleEnd);
+      window.removeEventListener("touchcancel", handleEnd);
     };
   }, [isDraggingTimeline, handleTimelineInteraction]);
 
@@ -1177,8 +1226,14 @@ export default function MapView() {
         }}
       />
 
-      {/* Layer toggle controls — top-right glassmorphic panel */}
-      <div className="absolute top-3 right-3 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-xl p-3 min-w-[180px] shadow-2xl">
+      {/* ============================================================
+          LAYER TOGGLE CONTROLS
+          Desktop: floating glassmorphic panel (top-right)
+          Mobile:  single FAB that opens a compact modal
+          ============================================================ */}
+
+      {/* --- Desktop layer panel (hidden below md) --- */}
+      <div className="hidden md:block absolute top-3 right-3 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-xl p-3 min-w-[180px] shadow-2xl">
         <h3 className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-2" style={{ fontFamily: "'Cinzel', serif" }}>
           Layers
         </h3>
@@ -1249,9 +1304,132 @@ export default function MapView() {
         </div>
       </div>
 
+      {/* --- Mobile layers FAB + modal (shown below md) --- */}
+      <div className="md:hidden">
+        {/* FAB button — bottom-right, above the tab bar area */}
+        <button
+          type="button"
+          onClick={() => setMobileLayersOpen(true)}
+          className="fixed bottom-20 right-3 z-[1001] w-11 h-11 rounded-full backdrop-blur-xl bg-[var(--bg-base)]/85 border border-[var(--border-subtle)] shadow-2xl flex items-center justify-center active:scale-95 transition-transform"
+          aria-label="Open layer controls"
+        >
+          {/* Layers icon (stacked squares) */}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </button>
+
+        {/* Backdrop + compact modal */}
+        {mobileLayersOpen && (
+          <div className="fixed inset-0 z-[2000] flex items-end justify-center">
+            {/* Backdrop */}
+            <div
+              className="absolute inset-0 bg-black/50"
+              onClick={() => setMobileLayersOpen(false)}
+            />
+            {/* Modal content — slides up from bottom */}
+            <div className="relative w-full max-w-sm mx-3 mb-20 backdrop-blur-xl bg-[var(--bg-surface)]/95 border border-[var(--border-subtle)] rounded-2xl p-4 shadow-2xl animate-slide-up">
+              {/* Drag handle */}
+              <div className="flex justify-center mb-3">
+                <div className="w-10 h-1 rounded-full bg-[var(--text-tertiary)] opacity-40" />
+              </div>
+
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-3" style={{ fontFamily: "'Cinzel', serif" }}>
+                Map Layers
+              </h3>
+
+              {/* Layer toggles — larger tap targets for mobile */}
+              <label className="flex items-center gap-3 py-2.5 cursor-pointer active:opacity-70">
+                <input
+                  type="checkbox"
+                  checked={showMarkers}
+                  onChange={handleToggleMarkers}
+                  className="accent-[var(--gold-primary)] w-5 h-5"
+                />
+                <span className="text-sm text-[var(--text-secondary)]">Locations</span>
+              </label>
+
+              <label className="flex items-center gap-3 py-2.5 cursor-pointer active:opacity-70">
+                <input
+                  type="checkbox"
+                  checked={showBattles}
+                  onChange={handleToggleBattles}
+                  className="accent-[var(--blood-bright)] w-5 h-5"
+                />
+                <span className="text-sm text-[var(--text-secondary)]">Battles</span>
+              </label>
+
+              <label className="flex items-center gap-3 py-2.5 cursor-pointer active:opacity-70">
+                <input
+                  type="checkbox"
+                  checked={showPaths}
+                  onChange={handleTogglePaths}
+                  className="accent-[var(--gold-primary)] w-5 h-5"
+                />
+                <span className="text-sm text-[var(--text-secondary)]">
+                  Character paths
+                  {selectedCharacterId ? "" : " (none)"}
+                </span>
+              </label>
+
+              {/* Base map selector */}
+              <div className="border-t border-[var(--border-subtle)] pt-3 mt-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-2" style={{ fontFamily: "'Cinzel', serif" }}>
+                  Base Map
+                </h4>
+                <label className="flex items-center gap-3 py-2.5 cursor-pointer active:opacity-70">
+                  <input
+                    type="radio"
+                    name="baseLayerMobile"
+                    checked={activeBaseLayer === "labels"}
+                    onChange={() => handleBaseLayerChange("labels")}
+                    className="accent-[var(--gold-primary)] w-5 h-5"
+                  />
+                  <span className="text-sm text-[var(--text-secondary)]">Atlas Labels</span>
+                </label>
+                <label className="flex items-center gap-3 py-2.5 cursor-pointer active:opacity-70">
+                  <input
+                    type="radio"
+                    name="baseLayerMobile"
+                    checked={activeBaseLayer === "terrain"}
+                    onChange={() => handleBaseLayerChange("terrain")}
+                    className="accent-[var(--gold-primary)] w-5 h-5"
+                  />
+                  <span className="text-sm text-[var(--text-secondary)]">Terrain Only</span>
+                </label>
+              </div>
+
+              {/* Inline stats — mobile replacement for bottom stats bar */}
+              <div className="border-t border-[var(--border-subtle)] pt-3 mt-2 flex items-center gap-3 text-[11px] text-[var(--text-tertiary)]">
+                <span>{stats.locations} locations</span>
+                <span className="opacity-30">|</span>
+                <span>{stats.battles} battles</span>
+                <span className="opacity-30">|</span>
+                <span>{stats.paths} paths</span>
+                <span className="opacity-30">|</span>
+                <span className="text-[var(--gold-dim)]" style={{ fontFamily: "'Cinzel', serif" }}>
+                  S{spoiler.maxSeason}E{spoiler.maxEpisode}
+                </span>
+              </div>
+
+              {/* Close button */}
+              <button
+                type="button"
+                onClick={() => setMobileLayersOpen(false)}
+                className="mt-4 w-full py-2.5 rounded-lg bg-[var(--bg-elevated)] text-sm text-[var(--text-secondary)] active:bg-[var(--bg-overlay)] transition-colors"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Selected character indicator */}
       {selectedCharacter && (
-        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] rounded-xl px-4 py-2.5 flex items-center gap-3 max-w-md shadow-2xl">
+        <div className={`absolute left-1/2 -translate-x-1/2 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-2xl ${isMobile ? "bottom-24 max-w-[calc(100vw-1.5rem)]" : "bottom-16 max-w-md"}`}>
           {selectedCharacter.image.url ? (
             <img
               src={selectedCharacter.image.url}
@@ -1275,7 +1453,8 @@ export default function MapView() {
               </p>
             )}
           </div>
-          <div className="ml-auto pl-3 border-l border-[var(--border-subtle)]">
+          {/* Path info hidden on mobile to save space */}
+          <div className="hidden sm:block ml-auto pl-3 border-l border-[var(--border-subtle)]">
             <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-wider">Path</p>
             <p className="text-xs text-[var(--text-secondary)] tabular-nums">
               {getPathSegments(atlas, selectedCharacterId!).length} segments
@@ -1284,7 +1463,7 @@ export default function MapView() {
           <button
             type="button"
             onClick={handleClearCharacter}
-            className="ml-2 p-1 rounded hover:bg-[var(--bg-overlay)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
+            className="ml-2 p-2 -mr-1 rounded hover:bg-[var(--bg-overlay)] active:bg-[var(--bg-overlay)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="Clear character selection"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1297,14 +1476,18 @@ export default function MapView() {
 
       {/* ============================================================
           BOTTOM TIMELINE SCRUBBER
+          Desktop: absolute bottom-0
+          Mobile:  positioned above tab bar (~bottom-14) with taller
+                   thumb for 44px tap target
           ============================================================ */}
-      <div className="absolute bottom-0 left-0 right-0 z-[1000]">
+      <div className={`absolute left-0 right-0 z-[1000] ${isMobile ? "bottom-14" : "bottom-0"}`}>
         <div className="backdrop-blur-xl bg-[var(--bg-base)]/80 border-t border-[var(--border-subtle)]">
           {/* Timeline bar */}
           <div
             ref={timelineRef}
-            className="relative h-8 mx-3 cursor-pointer select-none group"
+            className={`relative mx-3 cursor-pointer select-none group ${isMobile ? "h-11" : "h-8"}`}
             onMouseDown={handleTimelineMouseDown}
+            onTouchStart={handleTimelineTouchStart}
             role="slider"
             aria-label="Timeline scrubber"
             aria-valuemin={1}
@@ -1366,12 +1549,15 @@ export default function MapView() {
               />
             ))}
 
-            {/* Scrubber thumb */}
+            {/* Scrubber thumb — at least 44px on mobile for touch */}
             <div
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-[var(--gold-bright)] bg-[var(--bg-base)] shadow-lg transition-transform duration-75 group-hover:scale-125"
+              className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rounded-full border-2 border-[var(--gold-bright)] bg-[var(--bg-base)] shadow-lg transition-transform duration-75 group-hover:scale-125 ${
+                isMobile ? "w-6 h-6" : "w-3.5 h-3.5"
+              }`}
               style={{
                 left: `${timelinePercent}%`,
                 boxShadow: `0 0 8px rgba(200,169,81,0.4), 0 0 16px rgba(200,169,81,0.15)`,
+                ...(isMobile ? { minWidth: 24, minHeight: 24 } : {}),
               }}
             />
 
@@ -1389,9 +1575,10 @@ export default function MapView() {
       </div>
 
       {/* ============================================================
-          MAP STATS BAR — bottom-left
+          MAP STATS BAR — bottom-left (desktop only, hidden on mobile)
+          On mobile, stats are inside the mobile layer controls modal.
           ============================================================ */}
-      <div className="absolute bottom-10 left-3 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 hidden sm:flex items-center gap-2 text-[10px] text-[var(--text-tertiary)] shadow-lg">
+      <div className="absolute bottom-10 left-3 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 hidden md:flex items-center gap-2 text-[10px] text-[var(--text-tertiary)] shadow-lg">
         <span className="flex items-center gap-1">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><circle cx="12" cy="12" r="5"/></svg>
           {stats.locations} locations
