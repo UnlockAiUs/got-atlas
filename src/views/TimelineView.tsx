@@ -318,6 +318,7 @@ export default function TimelineView() {
   const [activeThread, setActiveThread] = useState<string | null>(null);
   const [visibleSeason, setVisibleSeason] = useState(1);
   const [showThreads, setShowThreads] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Refs for scroll
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -521,29 +522,44 @@ export default function TimelineView() {
           ))}
         </div>
 
-        {/* Search */}
-        <div className="timeline-search">
-          <span className="timeline-search__icon">{"\uD83D\uDD0D"}</span>
-          <input
-            type="text"
-            placeholder="Search events, characters, locations..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="timeline-search__input"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="timeline-search__clear"
-            >
-              \u2715
-            </button>
-          )}
+        {/* Search + mobile filter toggle row */}
+        <div className="timeline-search-row">
+          <div className="timeline-search">
+            <span className="timeline-search__icon">{"\uD83D\uDD0D"}</span>
+            <input
+              type="text"
+              placeholder="Search events, characters, locations..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="timeline-search__input"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="timeline-search__clear"
+              >
+                \u2715
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowMobileFilters((v) => !v)}
+            className="timeline-mobile-filter-toggle"
+            aria-label="Toggle filters"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            {activeCategory !== "all" || activeThread !== null ? (
+              <span className="timeline-mobile-filter-toggle__dot" />
+            ) : null}
+          </button>
         </div>
 
-        {/* Filter chips — horizontal scrollable on mobile */}
-        <div className="timeline-filters">
+        {/* Filter chips — horizontal scrollable on mobile, collapsible */}
+        <div className={`timeline-filters ${showMobileFilters ? "timeline-filters--mobile-open" : ""}`}>
           {FILTER_CATEGORIES.map((cat) => (
             <FilterChip
               key={cat.key}
@@ -561,7 +577,7 @@ export default function TimelineView() {
         </div>
 
         {/* Second row: importance toggle + spoiler + narrative threads */}
-        <div className="timeline-controls__row2">
+        <div className={`timeline-controls__row2 ${showMobileFilters ? "timeline-controls__row2--mobile-open" : ""}`}>
           {/* Importance toggle */}
           <button
             type="button"
@@ -876,11 +892,51 @@ const timelineStyles = /* css */ `
   box-shadow: 0 0 8px rgba(200, 169, 81, 0.15);
 }
 
+/* Search row (search + mobile filter toggle) */
+.timeline-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Mobile filter toggle button */
+.timeline-mobile-filter-toggle {
+  display: none; /* hidden on desktop */
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 169, 81, 0.15);
+  background: rgba(34, 34, 44, 0.6);
+  color: var(--text-secondary, #A8A5A0);
+  cursor: pointer;
+  transition: all 200ms;
+  position: relative;
+}
+.timeline-mobile-filter-toggle:hover,
+.timeline-mobile-filter-toggle:active {
+  background: rgba(200, 169, 81, 0.1);
+  color: var(--text-gold, #E8D08C);
+  border-color: rgba(200, 169, 81, 0.3);
+}
+.timeline-mobile-filter-toggle__dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary, #C8A951);
+}
+
 /* Search */
 .timeline-search {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1;
 }
 .timeline-search__icon {
   position: absolute;
@@ -1379,13 +1435,22 @@ const timelineStyles = /* css */ `
     justify-content: center;
   }
 
-  /* Filter chips: horizontal scroll */
+  /* Mobile filter toggle: show */
+  .timeline-mobile-filter-toggle {
+    display: flex;
+  }
+
+  /* Filter chips: hidden by default on mobile */
   .timeline-filters {
+    display: none;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     flex-wrap: nowrap;
     flex-shrink: 0;
+  }
+  .timeline-filters--mobile-open {
+    display: flex;
   }
   .timeline-filters::-webkit-scrollbar { display: none; }
   .timeline-filter-chip {
@@ -1395,11 +1460,15 @@ const timelineStyles = /* css */ `
     font-size: 12px;
   }
 
-  /* Controls row 2: stack vertically */
+  /* Controls row 2: hidden by default on mobile, shown with filters */
   .timeline-controls__row2 {
+    display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
+  }
+  .timeline-controls__row2--mobile-open {
+    display: flex;
   }
 
   /* Importance toggle: larger tap target */

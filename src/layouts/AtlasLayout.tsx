@@ -409,7 +409,7 @@ function MobileBottomTabs() {
 
       {/* Tab bar */}
       <nav
-        className="flex md:hidden shrink-0 items-end justify-around border-t border-[var(--border-subtle)] backdrop-blur-xl bg-[var(--bg-base)]/80"
+        className="flex md:hidden shrink-0 items-end justify-around border-t border-[var(--border-subtle)] backdrop-blur-xl bg-[var(--bg-base)]/80 relative z-40"
         style={{
           height: "calc(56px + env(safe-area-inset-bottom))",
           paddingBottom: "env(safe-area-inset-bottom)",
@@ -502,7 +502,7 @@ export default function AtlasLayout() {
   }, [toggleCommandPalette]);
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-[var(--bg-base)]">
+    <div className="flex flex-col h-screen overflow-hidden bg-[var(--bg-base)]" style={{ overflowX: "hidden" }}>
       {/* Atmospheric background particles */}
       <AtmosphericParticles />
 

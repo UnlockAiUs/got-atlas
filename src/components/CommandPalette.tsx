@@ -200,7 +200,7 @@ export default function CommandPalette() {
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh]"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-4 md:pt-[15vh]"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -215,7 +215,7 @@ export default function CommandPalette() {
       {/* Dialog */}
       <Command
         filter={filter}
-        className="relative w-full max-w-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg shadow-2xl overflow-hidden"
+        className="relative w-full mx-3 md:mx-0 max-w-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg shadow-2xl overflow-hidden"
         label="Command palette"
       >
         {/* Input */}
@@ -237,15 +237,15 @@ export default function CommandPalette() {
             value={search}
             onValueChange={setSearch}
             placeholder="Search characters, houses, places..."
-            className="w-full py-3 bg-transparent text-[var(--text-primary)] text-sm placeholder:text-[var(--text-tertiary)] placeholder:font-[Cinzel] focus:outline-none"
+            className="w-full py-3 bg-transparent text-[var(--text-primary)] text-base md:text-sm placeholder:text-[var(--text-tertiary)] placeholder:font-[Cinzel] focus:outline-none"
           />
-          <kbd className="shrink-0 ml-2 text-[10px] text-[var(--text-tertiary)] border border-[var(--border-subtle)] rounded px-1.5 py-0.5">
+          <kbd className="hidden md:inline shrink-0 ml-2 text-[10px] text-[var(--text-tertiary)] border border-[var(--border-subtle)] rounded px-1.5 py-0.5">
             ESC
           </kbd>
         </div>
 
         {/* Results list */}
-        <Command.List className="max-h-80 overflow-y-auto p-2">
+        <Command.List className="max-h-[60vh] md:max-h-80 overflow-y-auto p-2">
           {atlasStatus === "loading" && (
             <div className="px-4 py-8 text-center text-sm text-[var(--text-tertiary)] animate-pulse">
               Loading atlas data...
@@ -272,7 +272,7 @@ export default function CommandPalette() {
                   key={character.id}
                   value={`character-${character.id}`}
                   onSelect={() => handleSelectCharacter(character.id)}
-                  className="flex items-center gap-3 px-4 py-2 rounded cursor-pointer text-[var(--text-primary)] hover:bg-[var(--bg-highlight)] aria-selected:bg-[var(--bg-highlight)] aria-selected:border-l-2 aria-selected:border-[var(--accent-primary)] transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 md:py-2 rounded cursor-pointer text-[var(--text-primary)] hover:bg-[var(--bg-highlight)] aria-selected:bg-[var(--bg-highlight)] aria-selected:border-l-2 aria-selected:border-[var(--accent-primary)] transition-colors"
                 >
                   {character.image?.url ? (
                     <img
@@ -312,7 +312,7 @@ export default function CommandPalette() {
                   key={house.id}
                   value={`house-${house.id}`}
                   onSelect={() => handleSelectHouse(house.id)}
-                  className="flex items-center gap-3 px-4 py-2 rounded cursor-pointer text-[var(--text-primary)] hover:bg-[var(--bg-highlight)] aria-selected:bg-[var(--bg-highlight)] aria-selected:border-l-2 aria-selected:border-[var(--accent-primary)] transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 md:py-2 rounded cursor-pointer text-[var(--text-primary)] hover:bg-[var(--bg-highlight)] aria-selected:bg-[var(--bg-highlight)] aria-selected:border-l-2 aria-selected:border-[var(--accent-primary)] transition-colors"
                 >
                   {house.coatOfArmsImageUrl ? (
                     <img
@@ -352,7 +352,7 @@ export default function CommandPalette() {
                   key={place.id}
                   value={`place-${place.id}`}
                   onSelect={() => handleSelectPlace(place.id)}
-                  className="flex items-center gap-3 px-4 py-2 rounded cursor-pointer text-[var(--text-primary)] hover:bg-[var(--bg-highlight)] aria-selected:bg-[var(--bg-highlight)] aria-selected:border-l-2 aria-selected:border-[var(--accent-primary)] transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 md:py-2 rounded cursor-pointer text-[var(--text-primary)] hover:bg-[var(--bg-highlight)] aria-selected:bg-[var(--bg-highlight)] aria-selected:border-l-2 aria-selected:border-[var(--accent-primary)] transition-colors"
                 >
                   <div className="w-8 h-8 rounded bg-[var(--bg-surface)] shrink-0 flex items-center justify-center">
                     <svg

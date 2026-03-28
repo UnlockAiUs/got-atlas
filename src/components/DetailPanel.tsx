@@ -724,7 +724,7 @@ function CharacterDetail({
     <div className="flex flex-col gap-3">
       {/* Portrait */}
       {imageUrl && !imgFailed ? (
-        <div className="w-full aspect-[4/5] rounded-lg overflow-hidden bg-[var(--bg-elevated)]">
+        <div className="w-full aspect-[4/5] md:aspect-[4/5] max-h-[200px] md:max-h-none rounded-lg overflow-hidden bg-[var(--bg-elevated)]">
           <img
             src={imageUrl}
             alt={character.displayName}
@@ -734,7 +734,7 @@ function CharacterDetail({
           />
         </div>
       ) : (
-        <div className="w-full aspect-[4/5] rounded-lg overflow-hidden bg-[var(--bg-elevated)] flex items-center justify-center">
+        <div className="w-full aspect-[4/5] md:aspect-[4/5] max-h-[200px] md:max-h-none rounded-lg overflow-hidden bg-[var(--bg-elevated)] flex items-center justify-center">
           <span className="font-[Cinzel] text-4xl text-[var(--text-tertiary)]">
             {character.displayName[0]?.toUpperCase() ?? "?"}
           </span>
@@ -1916,7 +1916,7 @@ export default function DetailPanel() {
                 className={`flex flex-col min-h-0 flex-1 ${isAtFull ? "overflow-y-auto" : "overflow-hidden"}`}
               >
                 <BreadcrumbTrail />
-                <div className="px-4 pb-6">
+                <div className="px-4 pb-6" style={{ paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }}>
                   {panelContent}
                 </div>
               </div>

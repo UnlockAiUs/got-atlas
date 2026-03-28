@@ -163,15 +163,16 @@ function StatCard({ label, value, accent }: { label: string; value: string | num
         background: "var(--bg-surface)",
         border: "1px solid var(--border-subtle)",
         borderRadius: 10,
-        padding: "12px 20px",
-        minWidth: 120,
+        padding: "8px 14px",
+        minWidth: 0,
+        flex: "1 1 0",
         textAlign: "center",
       }}
     >
       <div
         style={{
           fontFamily: "'Cinzel', serif",
-          fontSize: "var(--text-xl)",
+          fontSize: "var(--text-lg)",
           fontWeight: 700,
           color: accent ? "var(--blood-bright)" : "var(--gold-primary)",
           lineHeight: 1.2,
@@ -181,7 +182,7 @@ function StatCard({ label, value, accent }: { label: string; value: string | num
       </div>
       <div
         style={{
-          fontSize: "var(--text-xs)",
+          fontSize: 10,
           color: "var(--text-tertiary)",
           marginTop: 2,
           textTransform: "uppercase",
@@ -511,7 +512,7 @@ export default function DeathsView() {
           ================================================================ */}
       <header
         style={{
-          padding: isMobile ? "20px 16px 14px" : "32px 32px 20px",
+          padding: isMobile ? "14px 16px 10px" : "32px 32px 20px",
           background: "linear-gradient(180deg, rgba(139,0,0,0.15) 0%, transparent 100%)",
           borderBottom: "1px solid var(--border-subtle)",
           flexShrink: 0,
@@ -520,7 +521,7 @@ export default function DeathsView() {
         <h1
           className="heading-gold"
           style={{
-            fontSize: isMobile ? "var(--text-xl)" : "var(--text-3xl)",
+            fontSize: isMobile ? "var(--text-lg)" : "var(--text-3xl)",
             margin: 0,
             lineHeight: 1.1,
           }}
@@ -531,9 +532,9 @@ export default function DeathsView() {
           style={{
             fontFamily: "'Cormorant Garamond', 'Georgia', serif",
             fontStyle: "italic",
-            fontSize: isMobile ? "var(--text-base)" : "var(--text-lg)",
+            fontSize: isMobile ? "var(--text-sm)" : "var(--text-lg)",
             color: "var(--text-secondary)",
-            margin: "6px 0 0",
+            margin: "4px 0 0",
           }}
         >
           All Men Must Die
@@ -548,69 +549,73 @@ export default function DeathsView() {
           display: "flex",
           alignItems: isMobile ? "stretch" : "center",
           gap: isMobile ? 8 : 16,
-          padding: isMobile ? "12px 16px" : "16px 32px",
+          padding: isMobile ? "8px 16px" : "16px 32px",
           borderBottom: "1px solid var(--border-subtle)",
           flexShrink: 0,
           overflowX: "auto",
-          flexWrap: isMobile ? "wrap" : "nowrap",
+          flexWrap: isMobile ? "nowrap" : "nowrap",
           WebkitOverflowScrolling: "touch" as React.CSSProperties["WebkitOverflowScrolling"],
         }}
       >
         <StatCard label="Named Deaths" value={stats.total} accent />
         <StatCard label="Survival Rate" value={`${stats.survivalRate}%`} />
-        <div
-          style={{
-            background: "var(--bg-surface)",
-            border: "1px solid var(--border-subtle)",
-            borderRadius: 10,
-            padding: "8px 16px",
-            textAlign: "center",
-          }}
-        >
+        {!isMobile && (
           <div
             style={{
-              fontSize: "var(--text-xs)",
-              color: "var(--text-tertiary)",
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              marginBottom: 4,
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              borderRadius: 10,
+              padding: "8px 16px",
+              textAlign: "center",
             }}
           >
-            Deaths by Season
+            <div
+              style={{
+                fontSize: "var(--text-xs)",
+                color: "var(--text-tertiary)",
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+                marginBottom: 4,
+              }}
+            >
+              Deaths by Season
+            </div>
+            <SeasonMiniBar counts={stats.bySeason} maxCount={stats.maxSeasonDeaths} />
           </div>
-          <SeasonMiniBar counts={stats.bySeason} maxCount={stats.maxSeasonDeaths} />
-        </div>
-        <div
-          style={{
-            background: "var(--bg-surface)",
-            border: "1px solid var(--border-subtle)",
-            borderRadius: 10,
-            padding: "12px 20px",
-            minWidth: 160,
-            textAlign: "center",
-          }}
-        >
+        )}
+        {!isMobile && (
           <div
             style={{
-              fontFamily: "'Cinzel', serif",
-              fontSize: "var(--text-sm)",
-              fontWeight: 700,
-              color: "var(--blood-flame)",
-              lineHeight: 1.3,
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
+              borderRadius: 10,
+              padding: "12px 20px",
+              minWidth: 160,
+              textAlign: "center",
             }}
           >
-            {stats.deadliestEp.title}
+            <div
+              style={{
+                fontFamily: "'Cinzel', serif",
+                fontSize: "var(--text-sm)",
+                fontWeight: 700,
+                color: "var(--blood-flame)",
+                lineHeight: 1.3,
+              }}
+            >
+              {stats.deadliestEp.title}
+            </div>
+            <div
+              style={{
+                fontSize: "var(--text-xs)",
+                color: "var(--text-tertiary)",
+                marginTop: 2,
+              }}
+            >
+              {stats.deadliestEp.label ? `${stats.deadliestEp.label} \u2014 ${stats.deadliestEp.count} deaths` : "Deadliest Episode"}
+            </div>
           </div>
-          <div
-            style={{
-              fontSize: "var(--text-xs)",
-              color: "var(--text-tertiary)",
-              marginTop: 2,
-            }}
-          >
-            {stats.deadliestEp.label ? `${stats.deadliestEp.label} \u2014 ${stats.deadliestEp.count} deaths` : "Deadliest Episode"}
-          </div>
-        </div>
+        )}
       </section>
 
       {/* ================================================================
@@ -618,11 +623,11 @@ export default function DeathsView() {
           ================================================================ */}
       <section
         style={{
-          padding: isMobile ? "10px 16px" : "12px 32px",
+          padding: isMobile ? "8px 16px" : "12px 32px",
           borderBottom: "1px solid var(--border-subtle)",
           display: "flex",
           flexDirection: "column",
-          gap: isMobile ? 8 : 10,
+          gap: isMobile ? 6 : 10,
           flexShrink: 0,
         }}
       >

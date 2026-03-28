@@ -271,22 +271,8 @@ function HouseColumn({
 
 function VsDivider() {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0 8px",
-      }}
-    >
-      <div
-        style={{
-          width: 1,
-          height: 16,
-          background: "var(--border-medium)",
-        }}
-      />
+    <div className="battles-vs-divider">
+      <div className="battles-vs-divider__line" />
       <div
         style={{
           fontFamily: "'Cinzel', serif",
@@ -299,13 +285,7 @@ function VsDivider() {
       >
         VS
       </div>
-      <div
-        style={{
-          width: 1,
-          height: 16,
-          background: "var(--border-medium)",
-        }}
-      />
+      <div className="battles-vs-divider__line" />
     </div>
   );
 }
@@ -753,6 +733,19 @@ const battlesResponsiveStyles = /* css */ `
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.battles-vs-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+.battles-vs-divider__line {
+  width: 1px;
+  height: 16px;
+  background: var(--border-medium);
+}
+
 @media (max-width: 767px) {
   .battles-vs-layout {
     flex-direction: column;
@@ -762,6 +755,17 @@ const battlesResponsiveStyles = /* css */ `
   .battles-vs-layout > div:first-child,
   .battles-vs-layout > div:last-child {
     width: 100%;
+  }
+  .battles-vs-divider {
+    flex-direction: row;
+    padding: 4px 0;
+    width: 100%;
+    gap: 8px;
+  }
+  .battles-vs-divider__line {
+    width: 100%;
+    height: 1px;
+    flex: 1;
   }
 }
 `;
@@ -790,12 +794,13 @@ export default function BattlesView() {
         width: "100%",
         height: "100%",
         overflowY: "auto",
+        overflowX: "hidden",
         background: "var(--bg-base)",
       }}
     >
       <style>{battlesResponsiveStyles}</style>
       {/* Hero section */}
-      <div className="px-4 pt-8 pb-6 md:px-8 md:pt-12 md:pb-8 text-center border-b border-[var(--border-subtle)]">
+      <div className="px-4 pt-5 pb-4 md:px-8 md:pt-12 md:pb-8 text-center border-b border-[var(--border-subtle)]">
         <h1
           className="heading-gold text-xl md:text-[var(--text-3xl)]"
           style={{ marginBottom: 8 }}
@@ -806,7 +811,7 @@ export default function BattlesView() {
           Major battles and military engagements that shaped the fate of Westeros,
           from the Blackwater to the fall of King's Landing.
         </p>
-        <hr className="divider-ornate" style={{ maxWidth: 240, margin: "24px auto 0" }} />
+        <hr className="divider-ornate" style={{ maxWidth: 240, margin: "16px auto 0" }} />
       </div>
 
       {/* Main content */}

@@ -75,15 +75,28 @@
   --space-12: 6rem;
 
   /* --- Z-index hierarchy --- */
+  /* Map tiles:             z-0                                     */
+  /* Map markers:           z-10 (Leaflet default)                  */
+  /* Map vignette/fog:      z-[1] (within map container)            */
+  /* Map overlays (scrubber, layers FAB, character indicator): z-25 */
+  /* Desktop header:        z-50                                    */
+  /* Bottom tab bar:        z-40                                    */
+  /* Detail panel (Vaul):   z-40 to z-50                            */
+  /* More drawer:           z-55/56                                 */
+  /* Mobile layers modal:   z-55                                    */
+  /* Mobile menu overlay:   z-60                                    */
+  /* Command palette:       z-100                                   */
   --z-base: 0;
   --z-overlay: 10;
   --z-sticky: 20;
+  --z-map-controls: 25;
   --z-header: 30;
+  --z-tabs: 40;
   --z-dropdown: 40;
   --z-modal: 50;
   --z-popover: 60;
   --z-tooltip: 70;
-  --z-command-palette: 80;
+  --z-command-palette: 100;
 }
 
 /* ==========================================================================
@@ -658,18 +671,13 @@ html, body {
 .safe-left { padding-left: env(safe-area-inset-left); }
 .safe-right { padding-right: env(safe-area-inset-right); }
 
-/* Mobile touch targets — minimum 44x44px */
+/* Mobile touch targets & helpers */
 @media (max-width: 768px) {
-  /* Increase all button/link tap targets */
-  button, a, [role="button"] {
+  /* Touch-target helper — opt-in rather than blanket, since many
+     inline chips/badges intentionally use smaller hit areas. */
+  .touch-target {
     min-height: 44px;
     min-width: 44px;
-  }
-
-  /* Add active states for touch (no hover on mobile) */
-  button:active, a:active, [role="button"]:active {
-    opacity: 0.7;
-    transition: opacity 0.1s;
   }
 
   /* Hide elements marked as desktop-only */

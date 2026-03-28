@@ -487,6 +487,7 @@ export default function MapView() {
   const clearFlyTo = useAppStore((s) => s.clearFlyTo);
 
   const isMobile = useIsMobile();
+  const detailPanelOpen = useAppStore((s) => s.detailPanelOpen);
 
   // Mobile layer-controls modal state
   const [mobileLayersOpen, setMobileLayersOpen] = useState(false);
@@ -1233,7 +1234,7 @@ export default function MapView() {
           ============================================================ */}
 
       {/* --- Desktop layer panel (hidden below md) --- */}
-      <div className="hidden md:block absolute top-3 right-3 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-xl p-3 min-w-[180px] shadow-2xl">
+      <div className="hidden md:block absolute top-3 right-3 z-[25] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-xl p-3 min-w-[180px] shadow-2xl">
         <h3 className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-2" style={{ fontFamily: "'Cinzel', serif" }}>
           Layers
         </h3>
@@ -1305,12 +1306,13 @@ export default function MapView() {
       </div>
 
       {/* --- Mobile layers FAB + modal (shown below md) --- */}
-      <div className="md:hidden">
+      {/* Hidden when the detail panel bottom sheet is open on mobile */}
+      <div className={`md:hidden${isMobile && detailPanelOpen ? " hidden" : ""}`}>
         {/* FAB button — bottom-right, above the tab bar area */}
         <button
           type="button"
           onClick={() => setMobileLayersOpen(true)}
-          className="fixed bottom-20 right-3 z-[1001] w-11 h-11 rounded-full backdrop-blur-xl bg-[var(--bg-base)]/85 border border-[var(--border-subtle)] shadow-2xl flex items-center justify-center active:scale-95 transition-transform"
+          className="absolute bottom-20 right-3 z-[25] w-11 h-11 rounded-full backdrop-blur-xl bg-[var(--bg-base)]/85 border border-[var(--border-subtle)] shadow-2xl flex items-center justify-center active:scale-95 transition-transform"
           aria-label="Open layer controls"
         >
           {/* Layers icon (stacked squares) */}
@@ -1323,7 +1325,7 @@ export default function MapView() {
 
         {/* Backdrop + compact modal */}
         {mobileLayersOpen && (
-          <div className="fixed inset-0 z-[2000] flex items-end justify-center">
+          <div className="fixed inset-0 z-[55] flex items-end justify-center">
             {/* Backdrop */}
             <div
               className="absolute inset-0 bg-black/50"
@@ -1427,9 +1429,9 @@ export default function MapView() {
         )}
       </div>
 
-      {/* Selected character indicator */}
-      {selectedCharacter && (
-        <div className={`absolute left-1/2 -translate-x-1/2 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-2xl ${isMobile ? "bottom-24 max-w-[calc(100vw-1.5rem)]" : "bottom-16 max-w-md"}`}>
+      {/* Selected character indicator — hidden on mobile when detail panel is open */}
+      {selectedCharacter && !(isMobile && detailPanelOpen) && (
+        <div className={`absolute left-1/2 -translate-x-1/2 z-[25] backdrop-blur-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-2xl ${isMobile ? "bottom-24 max-w-[calc(100vw-1.5rem)]" : "bottom-16 max-w-md"}`}>
           {selectedCharacter.image.url ? (
             <img
               src={selectedCharacter.image.url}
@@ -1476,11 +1478,11 @@ export default function MapView() {
 
       {/* ============================================================
           BOTTOM TIMELINE SCRUBBER
-          Desktop: absolute bottom-0
-          Mobile:  positioned above tab bar (~bottom-14) with taller
-                   thumb for 44px tap target
+          Desktop: absolute bottom-0, z-25
+          Mobile:  positioned above tab bar (~bottom-14), z-25
+                   Hidden when detail panel bottom sheet is open.
           ============================================================ */}
-      <div className={`absolute left-0 right-0 z-[1000] ${isMobile ? "bottom-14" : "bottom-0"}`}>
+      <div className={`absolute left-0 right-0 z-[25] transition-opacity duration-150 ${isMobile ? "bottom-14" : "bottom-0"} ${isMobile && detailPanelOpen ? "pointer-events-none opacity-0" : ""}`}>
         <div className="backdrop-blur-xl bg-[var(--bg-base)]/80 border-t border-[var(--border-subtle)]">
           {/* Timeline bar */}
           <div
@@ -1578,7 +1580,7 @@ export default function MapView() {
           MAP STATS BAR — bottom-left (desktop only, hidden on mobile)
           On mobile, stats are inside the mobile layer controls modal.
           ============================================================ */}
-      <div className="absolute bottom-10 left-3 z-[1000] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 hidden md:flex items-center gap-2 text-[10px] text-[var(--text-tertiary)] shadow-lg">
+      <div className="absolute bottom-10 left-3 z-[25] backdrop-blur-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 hidden md:flex items-center gap-2 text-[10px] text-[var(--text-tertiary)] shadow-lg">
         <span className="flex items-center gap-1">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><circle cx="12" cy="12" r="5"/></svg>
           {stats.locations} locations

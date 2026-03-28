@@ -930,7 +930,7 @@
   }
 
   .ftv-person__name {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .ftv-person__title {
@@ -938,8 +938,8 @@
   }
 
   .ftv-person__house-badge {
-    font-size: 0.5rem;
-    padding: 0.0625rem 0.25rem;
+    font-size: 0.5625rem;
+    padding: 0.125rem 0.3125rem;
   }
 
   /* Tree layout: less padding/indentation */
